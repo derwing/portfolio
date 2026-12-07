@@ -1,0 +1,1 @@
+{"state":"DONE","lastJump":"21.2.27","commit":"de37633","notes":"Final target per user: Angular 21.2.27 / PrimeNG 21.1.10 (MIT). Jump 7 (Angular 22 / PrimeNG 22, needs Node 22.22.3 + PrimeUI license) intentionally skipped. Build OK; tests 11/15 fail as baseline. Visual check pending."}
