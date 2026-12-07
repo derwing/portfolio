@@ -1,5 +1,5 @@
 import { PagesModule } from './pages/pages.module';
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { SharedModule } from './shared/shared.module';
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
@@ -7,6 +7,18 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { TitleCasePipe } from '@angular/common';
+import { providePrimeNG } from 'primeng/config';
+import { definePreset } from '@primeng/themes';
+import Lara from '@primeng/themes/lara';
+
+const PortfolioPreset = definePreset(Lara, {
+  semantic: {
+    primary: {
+      50: '{teal.50}', 100: '{teal.100}', 200: '{teal.200}', 300: '{teal.300}', 400: '{teal.400}',
+      500: '{teal.500}', 600: '{teal.600}', 700: '{teal.700}', 800: '{teal.800}', 900: '{teal.900}', 950: '{teal.950}'
+    }
+  }
+});
 
 
 
@@ -15,22 +27,15 @@ import { TitleCasePipe } from '@angular/common';
 //   return new TranslateHttpLoader(http);
 // }
 
-@NgModule({
-  declarations: [
-    AppComponent,
-  ],
-  imports: [
-    PagesModule,
-    BrowserModule,
-    BrowserAnimationsModule,
-    AppRoutingModule,
-    SharedModule,
-    HttpClientModule,
-
-  ],
-  providers: [TitleCasePipe],
-  bootstrap: [AppComponent]
-})
+@NgModule({ declarations: [
+        AppComponent,
+    ],
+    bootstrap: [AppComponent], imports: [PagesModule,
+        BrowserModule,
+        BrowserAnimationsModule,
+        AppRoutingModule,
+        SharedModule], providers: [TitleCasePipe,
+        providePrimeNG({ theme: { preset: PortfolioPreset, options: { darkModeSelector: '.dark-mode' } } }), provideHttpClient(withInterceptorsFromDi())] })
 export class AppModule { }
 
 

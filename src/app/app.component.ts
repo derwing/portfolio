@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
 
 // Translations
 import { TranslateService } from '@ngx-translate/core';
-import { PrimeNGConfig } from 'primeng/api';
+import { PrimeNG } from 'primeng/config';
 
 @Component({
   selector: 'app-root',
@@ -18,7 +18,7 @@ export class AppComponent {
 
   constructor(
     private translate: TranslateService,
-    private primengConfig: PrimeNGConfig,
+    private primengConfig: PrimeNG,
     private themeService: ThemeService,
     private storageService: StorageService) {
     this.setAppLanguage();
@@ -26,7 +26,7 @@ export class AppComponent {
   }
 
   setAppLanguage() {
-    this.primengConfig.ripple = true;
+    this.primengConfig.ripple.set(true);
 
     if (localStorage.getItem('portfolio-language')) {
       let lang = localStorage.getItem('portfolio-language') || 'en';

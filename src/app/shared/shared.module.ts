@@ -8,25 +8,19 @@ import { NavbarComponent } from './navbar/navbar.component';
 // Translation
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import { HttpClientModule, HttpClient } from '@angular/common/http';
+import { HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 
-@NgModule({
-  declarations: [NavbarComponent],
-  imports: [
-    CommonModule,
-    PrimengModule,
-    HttpClientModule,
-    TranslateModule.forRoot({
-      loader: {
-        provide: TranslateLoader,
-        useFactory: (createTranslateLoader),
-        deps: [HttpClient]
-      }
-    })
-  ],
-  exports: [NavbarComponent, PrimengModule, TranslateModule]
-})
+@NgModule({ declarations: [NavbarComponent],
+    exports: [NavbarComponent, PrimengModule, TranslateModule], imports: [CommonModule,
+        PrimengModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useFactory: (createTranslateLoader),
+                deps: [HttpClient]
+            }
+        })], providers: [provideHttpClient(withInterceptorsFromDi())] })
 export class SharedModule { }
 
 export function createTranslateLoader(http: HttpClient) {
