@@ -4,9 +4,10 @@ import { Component, OnInit } from '@angular/core';
 import { PrimeIcons } from "primeng/api";
 
 @Component({
-  selector: 'app-work-experience',
-  templateUrl: './work-experience.component.html',
-  styleUrls: ['./work-experience.component.scss']
+    selector: 'app-work-experience',
+    templateUrl: './work-experience.component.html',
+    styleUrls: ['./work-experience.component.scss'],
+    standalone: false
 })
 export class WorkExperienceComponent implements OnInit {
   workExperiences = [{}];

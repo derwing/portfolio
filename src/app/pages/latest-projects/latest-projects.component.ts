@@ -5,9 +5,10 @@ import { PrimeIcons } from 'primeng/api';
 import { Component, OnInit, DoCheck } from '@angular/core';
 
 @Component({
-  selector: 'app-latest-projects',
-  templateUrl: './latest-projects.component.html',
-  styleUrls: ['./latest-projects.component.scss']
+    selector: 'app-latest-projects',
+    templateUrl: './latest-projects.component.html',
+    styleUrls: ['./latest-projects.component.scss'],
+    standalone: false
 })
 export class LatestProjectsComponent implements OnInit, DoCheck {
   darkMode: boolean = false;

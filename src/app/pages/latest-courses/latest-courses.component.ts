@@ -2,9 +2,10 @@ import { ThemeService } from './../../services/theme.service';
 import { Component, DoCheck } from '@angular/core';
 
 @Component({
-  selector: 'app-latest-courses',
-  templateUrl: './latest-courses.component.html',
-  styleUrls: ['./latest-courses.component.scss']
+    selector: 'app-latest-courses',
+    templateUrl: './latest-courses.component.html',
+    styleUrls: ['./latest-courses.component.scss'],
+    standalone: false
 })
 export class LatestCoursesComponent implements DoCheck {
   darkMode: boolean = false;

@@ -2,9 +2,10 @@ import { ThemeService } from './../../services/theme.service';
 import { Component, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-recomendations',
-  templateUrl: './recomendations.component.html',
-  styleUrls: ['./recomendations.component.scss']
+    selector: 'app-recomendations',
+    templateUrl: './recomendations.component.html',
+    styleUrls: ['./recomendations.component.scss'],
+    standalone: false
 })
 export class RecomendationsComponent implements OnInit {
   // Recomendations Section
