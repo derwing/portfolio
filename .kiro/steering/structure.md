@@ -26,7 +26,7 @@ src/environments/
 - Archivos en kebab-case: `latest-projects.component.ts`; clases en PascalCase; selector con prefijo `app-`.
 - Un componente = `.ts`, `.html`, `.scss`, `.spec.ts` (generar con `ng g c`, que ya usa scss).
 - Rutas: un archivo `*.route.ts` por feature exportando una constante `Route`.
-- Código nuevo: escribir componentes nuevos como **standalone** (soportado y estable en 15.2) y declararlos en `imports` donde se usen; no añadirlos a `declarations` de `PagesModule`. Migración completa: ver `angular-best-practices.md`.
+- Código nuevo: escribir componentes nuevos como **standalone** (valor por defecto en Angular 19+) y declararlos en `imports` donde se usen; no añadirlos a `declarations` de `PagesModule`. Los componentes existentes llevan `standalone: false`; su migración solo si el dueño la pide (ver `angular-best-practices.md`).
 - Imágenes en `src/assets/images/` con nombres kebab-case en minúsculas (hoy hay mezcla: `AidPassWeb.png`, `aidpass_alert_Watch.png`). No commitear fuentes de diseño (`hero-background.xcf`) ni archivos `*OLD*`.
 - Usar rutas `/assets/...` absolutas o `[src]` con `NgOptimizedImage`, no `../../../assets`.
 - Sin `console.log` ni código comentado en commits.

@@ -8,7 +8,7 @@ fileMatchPattern: "src/**/*.{html,scss,css},src/index.html,src/assets/**"
 Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 95. LCP < 2.5 s, CLS < 0.1, INP < 200 ms. Verificar con `npm run build` y Lighthouse sobre el build servido (p. ej. `npx http-server dist/portfolio`).
 
 ## Imágenes
-- Usar `NgOptimizedImage` (estable en 15): `<img ngSrc="assets/images/x.webp" width="600" height="400" alt="...">`; `priority` solo para la imagen LCP (hero).
+- Usar `NgOptimizedImage` (estable): `<img ngSrc="assets/images/x.webp" width="600" height="400" alt="...">`; `priority` solo para la imagen LCP (hero).
 - Convertir a WebP/AVIF y redimensionar. **Hallazgo:** `src/assets/images` contiene PNG/JPG pesados (hero-background.png, background.jpg, unsplash jpg, capturas de proyectos). Medir con `du -sh src/assets/images/*` y reducir.
 - Siempre `width`/`height` para evitar CLS; `loading="lazy"` en imágenes bajo el fold.
 - `alt` descriptivo; `alt=""` si es decorativa. Hoy los íconos sociales dependen de `alt`; revisar.
@@ -18,7 +18,7 @@ Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 95. LCP
 - Fuentes: `font-display: swap`, solo pesos usados (Sono 400/700). Considerar self-host.
 - Cargar analytics con `async` y sin bloquear render (ya `async`). Quitar el kit FontAwesome si PrimeIcons basta.
 - Animaciones: respetar `@media (prefers-reduced-motion: reduce)` (animate.css y carrusel).
-- SSR/prerender: el sitio es SPA pura, lo que perjudica el SEO y los previews. Con Angular 15 usar Angular Universal (`ng add @nguniversal/express-engine`) solo si se decide; la opción más rentable es actualizar Angular y usar prerender estático (SSG) de las rutas. No aplicar sin acuerdo del dueño.
+- SSR/prerender: el sitio es SPA pura, lo que perjudica el SEO y los previews. Con Angular 21 la opción más rentable es prerender estático de las rutas (builder `application` con `prerender`, requiere migrar el builder) o `@angular/ssr`. No aplicar sin acuerdo del dueño.
 
 ## SEO
 - `src/index.html` hoy solo tiene `<title>Portfolio</title>` y `lang="en"`. Añadir: `meta description`, `canonical`, Open Graph (`og:title`, `og:description`, `og:image` 1200x630, `og:url`, `og:type=website`), Twitter card, `theme-color`.
