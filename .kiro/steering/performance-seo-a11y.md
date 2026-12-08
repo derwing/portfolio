@@ -9,7 +9,7 @@ Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 95. LCP
 
 ## Imágenes
 - Usar `NgOptimizedImage` (estable): `<img ngSrc="assets/images/x.webp" width="600" height="400" alt="...">`; `priority` solo para la imagen LCP (hero).
-- Convertir a WebP/AVIF y redimensionar. **Hallazgo:** `src/assets/images` contiene PNG/JPG pesados (hero-background.png, background.jpg, unsplash jpg, capturas de proyectos). Medir con `du -sh src/assets/images/*` y reducir.
+- Imágenes en WebP (resueltas, `src/assets/images`: ~10.6 MB -> ~1.2 MB en las referenciadas). Los originales pesados están en `design-src/images/` (fuera del build). Para añadir una imagen: `convert in.png -resize 1000x1000\> -quality 80 -define webp:method=6 out.webp` (ImageMagick) y referenciar el `.webp`. Medir con `du -sh dist/portfolio`.
 - Siempre `width`/`height` para evitar CLS; `loading="lazy"` en imágenes bajo el fold.
 - `alt` descriptivo; `alt=""` si es decorativa. Hoy los íconos sociales dependen de `alt`; revisar.
 
@@ -21,10 +21,9 @@ Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 95. LCP
 - SSR/prerender: el sitio es SPA pura, lo que perjudica el SEO y los previews. Con Angular 21 la opción más rentable es prerender estático de las rutas (builder `application` con `prerender`, requiere migrar el builder) o `@angular/ssr`. No aplicar sin acuerdo del dueño.
 
 ## SEO
-- `src/index.html` hoy solo tiene `<title>Portfolio</title>` y `lang="en"`. Añadir: `meta description`, `canonical`, Open Graph (`og:title`, `og:description`, `og:image` 1200x630, `og:url`, `og:type=website`), Twitter card, `theme-color`.
-- Título y descripción por ruta con `Title`/`Meta` (las rutas ya tienen `data.pageTitle`; falta un servicio que lo aplique y traduzca).
-- Actualizar `<html lang>` al cambiar idioma (`document.documentElement.lang`).
-- Añadir `robots.txt`, `sitemap.xml` y datos estructurados JSON-LD `Person` en `src/assets`/`index.html`. Favicon actual: `favicon.ico` referenciado, pero el repo tiene `coding.ico` y `faviconOLD.ico`; verificar que `favicon.ico` exista.
+- `src/index.html` ya incluye title, description, canonical, Open Graph, Twitter card, theme-color, favicon, apple-touch-icon y JSON-LD `Person`. El dominio de producción es un placeholder (`https://portfolio.example.com`): `grep -rn portfolio.example.com src` (index.html, robots.txt, sitemap.xml, `services/seo.config.ts`) y reemplazar al decidir dominio.
+- `SeoService` (`services/seo.service.ts`) aplica título, descripción, OG/Twitter, canonical y `<html lang>` por ruta (`data.seoKey` en `*.route.ts`) e idioma. Textos en `seo.<key>.title|description` de los 3 JSON. Para una ruta nueva: añadir `seoKey` en la ruta, el valor en `SeoKey`/`SEO_PATHS` y las claves i18n.
+- `robots.txt`, `sitemap.xml`, `favicon.ico`, `favicon-32x32.png` y `apple-touch-icon.png` viven en `src/` y se copian por `angular.json` (assets). Imagen social: `src/assets/og-image.jpg` (1200x630).
 - URLs con `PathLocationStrategy`: el hosting debe reescribir a `index.html` (fallback SPA).
 
 ## Accesibilidad (WCAG 2.2 AA)

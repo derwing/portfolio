@@ -6,6 +6,7 @@ export const EDUCATION_ROUTE: Route = {
   component: EducationComponent,
   data: {
     authorities: [],
-    pageTitle: 'navbar.menu.education'
+    pageTitle: 'navbar.menu.education',
+    seoKey: 'education'
   }
 };

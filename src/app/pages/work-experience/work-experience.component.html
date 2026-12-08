@@ -11,7 +11,7 @@
         <img
           [src]="'../../../assets/images/' + experience.img"
           [width]="experience.imgWidth"
-          [alt]="experience.name"
+          alt=""
           class="company-logo border-round p-1"
           [width]="100"
         />
@@ -29,6 +29,7 @@
           class="p-button-text"
           [href]="experience.link"
           target="_blank"
+          rel="noopener noreferrer"
         ></a>
       </div>
     </ng-template>

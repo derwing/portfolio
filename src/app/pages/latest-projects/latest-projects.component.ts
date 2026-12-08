@@ -18,7 +18,7 @@ export class LatestProjectsComponent implements DoCheck {
     {
       name: 'Finanzas con AI',
       icon: PrimeIcons.MONEY_BILL,
-      img: 'calculadora-financiera.png',
+      img: 'calculadora-financiera.webp',
       imgWidth: 150,
       imgHeight: 100,
       link: 'https://cuotas-tc.netlify.app/',
@@ -27,7 +27,7 @@ export class LatestProjectsComponent implements DoCheck {
     {
       name: 'LAES',
       icon: PrimeIcons.GLOBE,
-      img: 'laes-website.jpg',
+      img: 'laes-website.webp',
       imgWidth: 150,
       imgHeight: 100,
       link: 'https://laes.netlify.app',
@@ -36,7 +36,7 @@ export class LatestProjectsComponent implements DoCheck {
     {
       name: 'Consentimiento Informado',
       icon: PrimeIcons.GLOBE,
-      img: 'consentimiento-informado.jpg',
+      img: 'consentimiento-informado.webp',
       imgWidth: 150,
       imgHeight: 100,
       link: 'https://consentimientoinformado.com.co',
@@ -45,7 +45,7 @@ export class LatestProjectsComponent implements DoCheck {
     {
       name: 'AidPass',
       icon: PrimeIcons.GLOBE,
-      img: 'AidPassWeb.png',
+      img: 'AidPassWeb.webp',
       imgWidth: 150,
       imgHeight: 100,
       link: 'https://www.aidpass.com',
@@ -54,7 +54,7 @@ export class LatestProjectsComponent implements DoCheck {
     {
       name: 'AidPass Alert',
       icon: PrimeIcons.ANDROID,
-      img: 'aidPass-alert.jpeg',
+      img: 'aidPass-alert.webp',
       imgWidth: 150,
       imgHeight: 100,
       link: 'https://play.google.com/store/apps/,details?id=com.aidpass.alertapp&pli=1',
@@ -63,7 +63,7 @@ export class LatestProjectsComponent implements DoCheck {
     {
       name: 'AidPass Alert for Watch',
       icon: PrimeIcons.ANDROID,
-      img: 'aidpass_alert_Watch.png',
+      img: 'aidpass_alert_Watch.webp',
       imgWidth: 150,
       imgHeight: 100,
       link: 'https://play.google.com/store/apps/,details?id=com.aidpass.alertapp&pli=1',
@@ -72,7 +72,7 @@ export class LatestProjectsComponent implements DoCheck {
     {
       name: 'First Responder',
       icon: PrimeIcons.APPLE,
-      img: 'firstresponder-ios.jpg',
+      img: 'firstresponder-ios.webp',
       imgWidth: 150,
       imgHeight: 100,
       link: 'https://play.google.com/store/apps/,details?id=app.aidpass.firstresponder',
@@ -81,7 +81,7 @@ export class LatestProjectsComponent implements DoCheck {
     {
       name: 'Rest Api Countries FrontEndM',
       icon: PrimeIcons.GLOBE,
-      img: 'fm-task4.png',
+      img: 'fm-task4.webp',
       imgWidth: 150,
       imgHeight: 100,
       link: 'https://fm-rest-country-api.netlify.app/home',
@@ -90,7 +90,7 @@ export class LatestProjectsComponent implements DoCheck {
     {
       name: 'MultiStep Form FrontEndM',
       icon: PrimeIcons.GLOBE,
-      img: 'fm-task3.png',
+      img: 'fm-task3.webp',
       imgWidth: 150,
       imgHeight: 100,
       link: 'https://fm-multi-step-form.netlify.app/',
@@ -99,7 +99,7 @@ export class LatestProjectsComponent implements DoCheck {
     {
       name: 'Notification FrontEndMentor',
       icon: PrimeIcons.GLOBE,
-      img: 'fm-task2.png',
+      img: 'fm-task2.webp',
       imgWidth: 150,
       imgHeight: 100,
       link: 'https://fm-notifications-page.netlify.app/',
@@ -108,7 +108,7 @@ export class LatestProjectsComponent implements DoCheck {
     {
       name: 'QR Component FrontEndMentor',
       icon: PrimeIcons.GLOBE,
-      img: 'fm-task1.png',
+      img: 'fm-task1.webp',
       imgWidth: 150,
       imgHeight: 100,
       link: 'https://fm-qr-code-component-derwing.netlify.app/',
@@ -117,7 +117,7 @@ export class LatestProjectsComponent implements DoCheck {
     {
       name: 'UlaLovers IONIC',
       icon: PrimeIcons.GLOBE,
-      img: 'ulalovers.png',
+      img: 'ulalovers.webp',
       imgWidth: 150,
       imgHeight: 100,
       link: 'https://ulalovers.com/tabs/hometab',
@@ -126,7 +126,7 @@ export class LatestProjectsComponent implements DoCheck {
     {
       name: 'Rómulo Betancourt',
       icon: PrimeIcons.GLOBE,
-      img: 'romulobetancourt.png',
+      img: 'romulobetancourt.webp',
       imgWidth: 150,
       imgHeight: 100,
       link: 'https://www.romulobetancourt.edu.ve',
@@ -135,7 +135,7 @@ export class LatestProjectsComponent implements DoCheck {
     {
       name: 'GiftApp',
       icon: PrimeIcons.GLOBE,
-      img: 'gift-app.png',
+      img: 'gift-app.webp',
       imgWidth: 150,
       imgHeight: 100,
       link: 'https://dm-gift-app.netlify.app/',
@@ -144,7 +144,7 @@ export class LatestProjectsComponent implements DoCheck {
     {
       name: 'Angular Pipes',
       icon: PrimeIcons.GLOBE,
-      img: 'angular-pipes.png',
+      img: 'angular-pipes.webp',
       imgWidth: 150,
       imgHeight: 100,
       link: 'https://angular13-pipes.netlify.app/',
@@ -153,7 +153,7 @@ export class LatestProjectsComponent implements DoCheck {
     {
       name: 'Angular Bases',
       icon: PrimeIcons.GLOBE,
-      img: 'angular-bases.png',
+      img: 'angular-bases.webp',
       imgWidth: 150,
       imgHeight: 100,
       link: 'https://angular-example.netlify.app/',

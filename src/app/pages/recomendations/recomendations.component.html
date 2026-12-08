@@ -1,6 +1,8 @@
 <div class="grid justify-content-center">
   <div class="col-12 lg:col-10">
     <p-carousel
+      [prevButtonProps]="{ ariaLabel: 'a11y.previous' | translate }"
+      [nextButtonProps]="{ ariaLabel: 'a11y.next' | translate }"
       [value]="recomendations"
       class=""
       styleClass="custom-carousel"
@@ -21,6 +23,7 @@
             <div class="gradient">
               <p-avatar
                 [image]="'../../../assets/images/recomendations/' + recomendation.img"
+                [ariaLabel]="recomendation.name"
                 shape="circle"
                 class="avatar gradient-img"
                 size="xlarge"
@@ -55,8 +58,8 @@
         </div>
         <h2 class="mt-2">
           {{ recomendationName }}
-          <a [href]="recomendationLinkedin" target="_blank"
-            ><img src="../../../assets/images/linkedin-logo.png" alt="linkedin logo" width="28px"
+          <a [href]="recomendationLinkedin" target="_blank" rel="noopener noreferrer"
+            ><img src="../../../assets/images/linkedin-logo.webp" alt="linkedin logo" width="28px"
           /></a>
         </h2>
       </header>
@@ -71,7 +74,7 @@
         <div class="col-12 md:col-8 lg:col-8">
           <p class="review-text mt-1 text-left">{{ recomendationReview }}</p>
           <div class="text-right">
-            <a class="text-right" [href]="'https://' + recomendationCompany" target="_blank"
+            <a class="text-right" [href]="'https://' + recomendationCompany" target="_blank" rel="noopener noreferrer"
               ><img
                 [src]="'../../../assets/images/recomendations/' + recomendationCompanyLogo"
                 [alt]="recomendationCompany"
@@ -83,7 +86,7 @@
     </p-dialog>
   </div>
   <div class="col-12 md:col-2">
-    <h5 class="mb-0">{{ 'section6.title' | translate }}</h5>
+    <h5 role="heading" aria-level="2" class="mb-0">{{ 'section6.title' | translate }}</h5>
     <div class="col">
       <ul class="list-none pl-1">
         <li class="mb-2">
@@ -91,13 +94,9 @@
             href="https://www.workana.com/freelancer/e6979a6147593ff5fd0c122d0e2047a3"
             class="no-underline"
             target="_blank"
+            rel="noopener noreferrer"
           >
-            <img
-              class="vertical-align-bottom"
-              src="../../../assets/images/workana.png"
-              alt="web application"
-              width="25px"
-            />
+            <img class="vertical-align-bottom" src="../../../assets/images/workana.webp" alt="" width="25px" />
             Workana
           </a>
         </li>
@@ -106,23 +105,13 @@
             href="https://www.linkedin.com/in/derwing/details/skills/?profileUrn=urn%3Ali%3Afsd_profile%3AACoAABUoK5EB4c2JTiZa82GJ-QZfIKxOYoxY6ck"
             class="no-underline"
           >
-            <img
-              class="vertical-align-bottom"
-              src="../../../assets/images/linkedin-logo.png"
-              alt="web application"
-              width="25px"
-            />
+            <img class="vertical-align-bottom" src="../../../assets/images/linkedin-logo.webp" alt="" width="25px" />
             Linkedin
           </a>
         </li>
         <li>
           <a href="https://es.stackoverflow.com/users/95150/derwing-medina" class="no-underline">
-            <img
-              class="vertical-align-bottom"
-              src="../../../assets/images/stackOverflow.png"
-              alt="web application"
-              width="25px"
-            />
+            <img class="vertical-align-bottom" src="../../../assets/images/stackOverflow.webp" alt="" width="25px" />
             StackOF
           </a>
         </li>

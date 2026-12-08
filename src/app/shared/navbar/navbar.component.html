@@ -2,24 +2,26 @@
   [model]="items"
   class="noBorder animate__animated animate__fadeIn animate__slower"
   id="menu"
-  [hidden]="!showMenu"
+  [style.visibility]="showMenu ? 'visible' : 'hidden'"
 >
   <ng-template pTemplate="start">
     <!-- TODO: Change this icon with a photo cartoon of me -->
     <img
       *ngIf="!darkModeStatus"
-      src="../../../assets/images/derwingLogoLightGrey.png"
+      ngSrc="/assets/images/derwingLogoLightGrey.webp"
+      width="216"
       height="40"
       class="logo mr-2"
-      alt="Web page logo"
+      alt="{{ 'a11y.logo' | translate }}"
       title="this logo was made by an IA"
     />
     <img
       *ngIf="darkModeStatus"
-      src="../../../assets/images/derwingLogoBW.png"
+      ngSrc="/assets/images/derwingLogoBW.webp"
+      width="163"
       height="40"
       class="logo mr-2"
-      alt="Web page logo"
+      alt="{{ 'a11y.logo' | translate }}"
       title="this logo was made by an IA"
     />
   </ng-template>
@@ -29,6 +31,7 @@
     type="button"
     href="https://wa.me/+573208676721?text=Hello%20From%20the%20Website"
     target="_blank"
+    rel="noopener noreferrer"
     class="whatsapp-btn hidden-xs-down"
     >{{ 'navbar.lets-talk' | translate | titlecase }} <i class="ml-1 pi pi-whatsapp"></i
   ></a>
@@ -41,11 +44,12 @@
       'p-button-secondary hover:bg-yellow-500': darkModeStatus,
       'p-button-warn hover:bg-gray-500': !darkModeStatus
     }"
+    [attr.aria-label]="'a11y.toggle-theme' | translate"
     (click)="darkMode()"
     (mouseover)="changeIcon($event)"
     (mouseleave)="changeIcon($event)"
   >
-    <span class="pi" [ngClass]="{ 'pi-moon': iconMoon, 'pi-sun': !iconMoon }"></span>
+    <span aria-hidden="true" class="pi" [ngClass]="{ 'pi-moon': iconMoon, 'pi-sun': !iconMoon }"></span>
   </button>
   <!-- Mobile buttons -->
   <a
@@ -53,7 +57,9 @@
     type="button"
     href="https://wa.me/+573208676721?text=Hello%20From%20the%20Website"
     target="_blank"
+    rel="noopener noreferrer"
     class="whatsapp-btn p-button-rounded p-button-text p-button-icon-only hidden-sm-up"
+    [attr.aria-label]="'a11y.whatsapp' | translate"
     ><i class="pi pi-whatsapp p-button-secondary"></i
   ></a>
   <button
@@ -61,6 +67,7 @@
     type="button"
     class="p-button-rounded p-button-text p-button-icon-only hidden-sm-up"
     [ngClass]="{ 'p-button-secondary': !darkModeStatus, 'p-button-warn': darkModeStatus }"
+    [attr.aria-label]="'a11y.toggle-theme' | translate"
     (click)="darkMode()"
   >
     <i *ngIf="!darkModeStatus" class="pi pi-moon"></i><i class="pi pi-sun" *ngIf="darkModeStatus"></i>

@@ -5,10 +5,10 @@ inclusion: always
 
 ## Reglas verificables
 - Prohibido `[innerHTML]` con datos no controlados y `bypassSecurityTrust*`. Verificar: `grep -rn "innerHTML\|bypassSecurityTrust" src/app` (hoy sin resultados). Si hace falta HTML, dejar que Angular sanitice; no desactivar la sanitización.
-- Todo `<a target="_blank">` lleva `rel="noopener noreferrer"`. **Hallazgo:** `home.component.html` y `work-experience.component.html` tienen enlaces `target="_blank"` sin `rel` (los navegadores modernos ya aplican `noopener` implícito, pero se pide explícito).
+- Todo `<a target="_blank">` lleva `rel="noopener noreferrer"` (aplicado en todos los templates). Verificar: `grep -rn 'target="_blank"' src/app | grep -v noopener` (sin resultados).
 - Enlaces externos solo `https://`. No construir `href` desde parámetros de URL o JSON sin validar el esquema (bloquear `javascript:`).
 - Sin secretos, tokens ni claves en el repo, `environment*.ts`, JSON de i18n o `index.html`. Un build de frontend es público: lo que esté ahí lo ve cualquiera. IDs públicos (p. ej. gtag) son aceptables, pero documentarlos.
-- `localStorage` solo para preferencias (tema, idioma). Nunca guardar datos personales ni tokens. Validar lo leído (p. ej. `themeMode` ∈ {`lara-light`,`lara-dark`}, idioma ∈ {en,es,fr}) antes de usarlo; `AppComponent` hoy usa el valor de `portfolio-language` sin validar.
+- `localStorage` solo para preferencias (tema, idioma). Nunca guardar datos personales ni tokens. Validar lo leído antes de usarlo: el idioma se valida con `resolveLanguage` (`services/language.ts`, ∈ {en,es,fr}, con tests); `themeMode` ya solo acepta `lara-dark`.
 - Scripts de terceros: minimizar. Hoy se cargan FontAwesome kit, Google Fonts, animate.css (cdnjs) y Google Tag Manager desde `index.html`. Para animate.css y fuentes preferir paquete npm / self-host; si queda un CDN, usar `integrity` (SRI) y `crossorigin`.
 - Cualquier `fetch`/`HttpClient` nuevo: solo HTTPS, sin enviar datos personales, manejar errores.
 - Si se añade un formulario de contacto: usar un servicio externo con captcha/rate limit; nunca exponer claves privadas en el cliente.

@@ -2,31 +2,60 @@
   <div class="container col-8 md:col-10 md:col-offset-1">
     <div class="grid text-col">
       <div class="col md:col-6 img-col text-right hidden-xs-down">
-        <a *ngIf="!darkMode" href="https://github.com/derwing" target="_blank"
-          ><img src="../../../assets/images/git-hub.png" alt="git hub logo" width="28px"
+        <a *ngIf="!darkMode" href="https://github.com/derwing" target="_blank" rel="noopener noreferrer"
+          ><img ngSrc="/assets/images/git-hub.webp" alt="{{ 'a11y.github' | translate }}" width="28" height="28"
         /></a>
-        <a *ngIf="darkMode" href="https://github.com/derwing" target="_blank"
-          ><img src="../../../assets/images/git-hub-white.png" alt="git hub logo" width="28px"
+        <a *ngIf="darkMode" href="https://github.com/derwing" target="_blank" rel="noopener noreferrer"
+          ><img ngSrc="/assets/images/git-hub-white.png" alt="{{ 'a11y.github' | translate }}" width="28" height="28"
         /></a>
-        <a *ngIf="!darkMode" class="ml-2" href="https://twitter.com/derwing" target="_blank"
-          ><img src="../../../assets/images/twitter-logo.png" alt="twitter logo" width="30px"
+        <a *ngIf="!darkMode" class="ml-2" href="https://twitter.com/derwing" target="_blank" rel="noopener noreferrer"
+          ><img ngSrc="/assets/images/twitter-logo.webp" alt="{{ 'a11y.twitter' | translate }}" width="30" height="23"
         /></a>
-        <a *ngIf="darkMode" class="ml-2" href="https://twitter.com/derwing" target="_blank"
-          ><img src="../../../assets/images/twitter-logo-white.png" alt="twitter logo" width="30px"
+        <a *ngIf="darkMode" class="ml-2" href="https://twitter.com/derwing" target="_blank" rel="noopener noreferrer"
+          ><img
+            ngSrc="/assets/images/twitter-logo-white.webp"
+            alt="{{ 'a11y.twitter' | translate }}"
+            width="30"
+            height="28"
         /></a>
-        <!-- <a *ngIf="!darkMode" class="ml-2" href="https://www.freecodecamp.org/certification/derwing/responsive-web-design" target="_blank"><img src="../../../assets/images/free-code-camp.png" alt="free code camp certified" width="35px"></a>
-                <a *ngIf="darkMode" class="ml-2" href="https://www.freecodecamp.org/certification/derwing/responsive-web-design" target="_blank"><img src="../../../assets/images/free-code-camp-white.png" alt="free code camp certified" width="35px"></a> -->
-        <a *ngIf="!darkMode" class="ml-2" href="https://www.linkedin.com/in/derwing/" target="_blank"
-          ><img src="../../../assets/images/linkedin-logo.png" alt="linkedin logo" width="28px"
+        <!-- <a *ngIf="!darkMode" class="ml-2" href="https://www.freecodecamp.org/certification/derwing/responsive-web-design" target="_blank" rel="noopener noreferrer"><img src="../../../assets/images/free-code-camp.webp" alt="free code camp certified" width="35px"></a>
+                <a *ngIf="darkMode" class="ml-2" href="https://www.freecodecamp.org/certification/derwing/responsive-web-design" target="_blank" rel="noopener noreferrer"><img src="../../../assets/images/free-code-camp-white.webp" alt="free code camp certified" width="35px"></a> -->
+        <a
+          *ngIf="!darkMode"
+          class="ml-2"
+          href="https://www.linkedin.com/in/derwing/"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><img
+            ngSrc="/assets/images/linkedin-logo.webp"
+            alt="{{ 'a11y.linkedin' | translate }}"
+            width="28"
+            height="28"
         /></a>
-        <a *ngIf="darkMode" class="ml-2" href="https://www.linkedin.com/in/derwing/" target="_blank"
-          ><img src="../../../assets/images/linkedin-logo-white.png" alt="linkedin logo" width="28px"
+        <a
+          *ngIf="darkMode"
+          class="ml-2"
+          href="https://www.linkedin.com/in/derwing/"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><img
+            ngSrc="/assets/images/linkedin-logo-white.webp"
+            alt="{{ 'a11y.linkedin' | translate }}"
+            width="28"
+            height="28"
         /></a>
         <br />
-        <img src="../../../assets/images/angular-wbg.png" class="img-hero" alt="profile photo " loading="lazy" />
+        <img
+          ngSrc="/assets/images/angular-wbg.webp"
+          class="img-hero"
+          alt="{{ 'a11y.profile-photo' | translate }}"
+          width="287"
+          height="517"
+          priority
+        />
       </div>
       <div class="col-12 md:col-6 lg:col-6 text-center text-col-info">
-        <h2 class="display-5 fw-bold lh-1 mb-3">{{ 'home.hero-section.iam' | translate }} Derwing Medina</h2>
+        <h1 class="display-5 fw-bold lh-1 mb-3 hero-title">{{ 'home.hero-section.iam' | translate }} Derwing Medina</h1>
 
         <!-- Quickly design and customize responsive mobile-first sites with Bootstrap, the world's most popular front-end open source toolkit, featuring Sass variables and mixins, responsive grid system, extensive prebuilt components, and powerful JavaScript plugins. -->
 
@@ -103,7 +132,12 @@
     <p class="text-center mb-3">{{ 'home.presentation' | translate }}</p>
     <div class="grid justify-content-center">
       <div class="col-12 md:col-5 text-center">
-        <a href="https://www.youtube.com/watch?v=ZVKmNJpmAZI" target="_blank" class="no-underline">
+        <a
+          href="https://www.youtube.com/watch?v=ZVKmNJpmAZI"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="no-underline"
+        >
           <div class="flex align-items-center justify-content-center">
             <i class="fab fa-youtube text-red-600 text-2xl mr-2"></i>
             <span class="text-900">{{ 'home.presentations.iesa-presentation' | translate }}</span>
@@ -111,7 +145,12 @@
         </a>
       </div>
       <div class="col-12 md:col-5 text-center">
-        <a href="https://www.youtube.com/watch?v=NXbJOZAfbZE" target="_blank" class="no-underline">
+        <a
+          href="https://www.youtube.com/watch?v=NXbJOZAfbZE"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="no-underline"
+        >
           <div class="flex align-items-center justify-content-center">
             <i class="fab fa-youtube text-red-600 text-2xl mr-2"></i>
             <span class="text-900">{{ 'home.presentations.cuidatos-presentation' | translate }}</span>

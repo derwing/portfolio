@@ -14,7 +14,7 @@ inclusion: always
 | RxJS | 7.8 |
 | TypeScript | 5.9.x |
 | zone.js | 0.16.x |
-| Tests | Karma + Jasmine (28 tests, sin e2e) |
+| Tests | Karma + Jasmine (38 tests, sin e2e) |
 | Lint | ESLint 9 + angular-eslint 21 + typescript-eslint (flat config `eslint.config.js`) |
 | Formato | Prettier 3 (`.prettierrc`, `.prettierignore`) |
 | Estilos | SCSS (por componente) + `src/styles.scss` + `src/theme-customizations.css` |
@@ -44,3 +44,8 @@ No existen scripts e2e. No hay CI propio en el repo (`.github/workflows` ausente
 - TypeScript estricto ya activo (`strict`, `noImplicitReturns`, `noPropertyAccessFromIndexSignature`, `strictTemplates`). No relajarlo.
 - Presupuestos de build (angular.json): initial 500kb warning / 1.5mb error (el error subió de 1mb a 1.5mb con la migración a PrimeNG 21; hoy el initial pesa ~1.28 MB, por lo que el aviso de 500kb sigue apareciendo); estilo por componente 2kb/4kb. No subirlos más para silenciar avisos: reducir el bundle (lazy routes, quitar módulos PrimeNG no usados).
 - Entornos: `src/environments/environment(.prod).ts` solo contiene `production`. Nunca guardar secretos ahí.
+
+## Imágenes y diseño
+- ImageMagick (`convert`) se usa localmente para generar WebP, favicon y `og-image.jpg`; no es dependencia del proyecto.
+- `design-src/` guarda originales pesados fuera del build. `*.xcf` y `*OLD*` están en `.gitignore`.
+- Lighthouse: `npm run build`, servir `dist/portfolio` (p. ej. `npx http-server dist/portfolio -g`) y `npx lighthouse http://localhost:8080 --only-categories=performance,accessibility,best-practices,seo`.

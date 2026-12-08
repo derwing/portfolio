@@ -5,6 +5,8 @@ import { Component } from '@angular/core';
 // Translations
 import { TranslateService } from '@ngx-translate/core';
 import { PrimeNG } from 'primeng/config';
+import { LANGUAGE_STORAGE_KEY, resolveLanguage } from './services/language';
+import { SeoService } from './services/seo.service';
 
 @Component({
   selector: 'app-root',
@@ -21,8 +23,10 @@ export class AppComponent {
     private translate: TranslateService,
     private primengConfig: PrimeNG,
     private themeService: ThemeService,
-    private storageService: StorageService
+    private storageService: StorageService,
+    private seoService: SeoService
   ) {
+    this.seoService.init();
     this.setAppLanguage();
     this.setTheme();
   }
@@ -30,18 +34,14 @@ export class AppComponent {
   setAppLanguage() {
     this.primengConfig.ripple.set(true);
 
-    if (localStorage.getItem('portfolio-language')) {
-      const lang = localStorage.getItem('portfolio-language') || 'en';
-      this.translate.setDefaultLang(lang);
-      this.translate.use(lang);
-    } else {
-      this.translate.setDefaultLang('fr');
-      this.translate.setDefaultLang('es');
-      this.translate.setDefaultLang('en');
-      this.translate.use(this.translate.getBrowserLang() || 'en');
-    }
+    const lang = resolveLanguage(this.storageService.getData(LANGUAGE_STORAGE_KEY), this.translate.getBrowserLang());
+    this.translate.setDefaultLang('en');
+    this.translate.use(lang);
   }
-
+  focusMain(event: Event) {
+    event.preventDefault();
+    document.getElementById('main')?.focus();
+  }
   setTheme() {
     const storageTheme = this.storageService.getData('themeMode');
     if (storageTheme === 'lara-dark') {

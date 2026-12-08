@@ -5,7 +5,7 @@ fileMatchPattern: "**/*.spec.ts,karma.conf.js,package.json,tsconfig*.json,.githu
 # Testing y calidad
 
 ## Estado actual
-- Karma + Jasmine con un `.spec.ts` por componente/servicio (28 tests, todos en verde). Sin cobertura mínima, sin e2e.
+- Karma + Jasmine con un `.spec.ts` por componente/servicio (38 tests, todos en verde). Sin cobertura mínima, sin e2e.
 - ESLint (`npm run lint`) y Prettier (`npm run format`, `npm run format:check`) configurados. `.editorconfig` (2 espacios, comillas simples en `.ts`) y `.prettierrc` deben mantenerse alineados.
 - No hay husky/lint-staged ni commitlint. No hay CI propio a propósito: Netlify despliega el preview por PR y producción al hacer merge a `main`.
 

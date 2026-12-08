@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { NavbarComponent } from './shared/navbar/navbar.component';
 import { TESTING_IMPORTS, TESTING_PROVIDERS } from '../testing/testing-providers';
 import { AppComponent } from './app.component';
+import { TranslateService } from '@ngx-translate/core';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
@@ -41,5 +42,21 @@ describe('AppComponent', () => {
     const fixture = TestBed.createComponent(AppComponent);
     expect(fixture.componentInstance.darkModeStatus).toBeTrue();
     expect(document.body.classList.contains('dark-mode')).toBeTrue();
+  });
+  it('uses the stored language when it is supported', () => {
+    localStorage.setItem('portfolio-language', 'fr');
+    const translate = TestBed.inject(TranslateService);
+    const spy = spyOn(translate, 'use').and.callThrough();
+    TestBed.createComponent(AppComponent);
+    expect(spy).toHaveBeenCalledWith('fr');
+  });
+
+  it('ignores an unsupported stored language and falls back to a supported one', () => {
+    localStorage.setItem('portfolio-language', '<script>alert(1)</script>');
+    const translate = TestBed.inject(TranslateService);
+    spyOn(translate, 'getBrowserLang').and.returnValue('de');
+    const spy = spyOn(translate, 'use').and.callThrough();
+    TestBed.createComponent(AppComponent);
+    expect(spy).toHaveBeenCalledWith('en');
   });
 });

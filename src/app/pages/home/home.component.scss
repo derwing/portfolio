@@ -1,7 +1,7 @@
 // Hero section
 .img-col {
   // <a href='https://pngtree.com/so/download'>download png from pngtree.com/</a>
-  background-image: url('../../../assets/images/background-hero1.png');
+  background-image: url('../../../assets/images/background-hero1.webp');
   background-position: left;
   background-repeat: no-repeat;
   background-size: contain;
@@ -10,7 +10,7 @@
 
 .text-col {
   // <a href='https://pngtree.com/so/download'>download png from pngtree.com/</a>
-  background-image: url('../../../assets/images/background-hero2.png');
+  background-image: url('../../../assets/images/background-hero2.webp');
   background-position: right;
   background-repeat: no-repeat;
   background-size: contain;
@@ -44,4 +44,8 @@
   .col-4 {
     max-height: 70px;
   }
+}
+.hero-title {
+  font-size: 1.5em;
+  margin-block-start: 0.83em;
 }

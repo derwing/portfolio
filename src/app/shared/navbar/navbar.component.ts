@@ -64,22 +64,30 @@ export class NavbarComponent implements OnInit, DoCheck {
       {
         label: this.titleCasePipe.transform(this.translate.instant('navbar.menu.language')),
         icon: 'pi pi-fw pi-language',
+        url: '#',
+        command: (event) => event.originalEvent?.preventDefault(),
         items: [
           {
             label: 'Spanish',
-            command: () => {
+            url: '#',
+            command: (event) => {
+              event.originalEvent?.preventDefault();
               this.changeLanguage('es');
             }
           },
           {
             label: 'English',
-            command: () => {
+            url: '#',
+            command: (event) => {
+              event.originalEvent?.preventDefault();
               this.changeLanguage('en');
             }
           },
           {
             label: 'French',
-            command: () => {
+            url: '#',
+            command: (event) => {
+              event.originalEvent?.preventDefault();
               this.changeLanguage('fr');
             }
           }

@@ -43,7 +43,6 @@
     "iot-programming": "Programmation IoT",
     "devops": "DevOps"
   },
-
   "section3": {
     "title": "Expérience professionnelle",
     "since": "Depuis:",
@@ -75,5 +74,32 @@
   },
   "footer": {
     "create-using": "créé en utilisant:"
+  },
+  "seo": {
+    "home": {
+      "title": "Derwing Medina | Portfolio de Développeur Logiciel",
+      "description": "Portfolio de Derwing Medina, développeur logiciel avec plus de 20 ans d'expérience en Angular, TypeScript, Ionic et DevOps. Projets, expérience, cours et recommandations."
+    },
+    "education": {
+      "title": "Formation | Derwing Medina",
+      "description": "Formation, cours et certifications de Derwing Medina, développeur logiciel."
+    },
+    "projects": {
+      "title": "Projets | Derwing Medina",
+      "description": "Projets logiciels sélectionnés de Derwing Medina, développeur logiciel."
+    }
+  },
+  "a11y": {
+    "skip-to-content": "Aller au contenu",
+    "toggle-theme": "Basculer le thème clair/sombre",
+    "whatsapp": "Discuter sur WhatsApp (s'ouvre dans un nouvel onglet)",
+    "external-link": "s'ouvre dans un nouvel onglet",
+    "logo": "Logo de Derwing Medina",
+    "profile-photo": "Photo de Derwing Medina",
+    "github": "Profil GitHub (s'ouvre dans un nouvel onglet)",
+    "linkedin": "Profil LinkedIn (s'ouvre dans un nouvel onglet)",
+    "twitter": "Profil Twitter (s'ouvre dans un nouvel onglet)",
+    "previous": "Précédent",
+    "next": "Suivant"
   }
 }

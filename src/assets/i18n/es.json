@@ -74,5 +74,32 @@
   },
   "footer": {
     "create-using": "creado usando:"
+  },
+  "seo": {
+    "home": {
+      "title": "Derwing Medina | Portafolio de Desarrollador de Software",
+      "description": "Portafolio de Derwing Medina, desarrollador de software con más de 20 años de experiencia en Angular, TypeScript, Ionic y DevOps. Proyectos, experiencia, cursos y recomendaciones."
+    },
+    "education": {
+      "title": "Educación | Derwing Medina",
+      "description": "Educación, cursos y certificaciones de Derwing Medina, desarrollador de software."
+    },
+    "projects": {
+      "title": "Proyectos | Derwing Medina",
+      "description": "Proyectos de software seleccionados de Derwing Medina, desarrollador de software."
+    }
+  },
+  "a11y": {
+    "skip-to-content": "Saltar al contenido",
+    "toggle-theme": "Cambiar tema claro/oscuro",
+    "whatsapp": "Chatear por WhatsApp (se abre en una pestaña nueva)",
+    "external-link": "se abre en una pestaña nueva",
+    "logo": "Logo de Derwing Medina",
+    "profile-photo": "Foto de Derwing Medina",
+    "github": "Perfil de GitHub (se abre en una pestaña nueva)",
+    "linkedin": "Perfil de LinkedIn (se abre en una pestaña nueva)",
+    "twitter": "Perfil de Twitter (se abre en una pestaña nueva)",
+    "previous": "Anterior",
+    "next": "Siguiente"
   }
 }

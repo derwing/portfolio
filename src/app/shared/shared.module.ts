@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgOptimizedImage } from '@angular/common';
 //
 import { PrimengModule } from './../primeng.module';
 //
@@ -15,6 +15,7 @@ import { HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/
   exports: [NavbarComponent, PrimengModule, TranslateModule],
   imports: [
     CommonModule,
+    NgOptimizedImage,
     PrimengModule,
     TranslateModule.forRoot({
       loader: {

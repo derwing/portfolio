@@ -74,5 +74,32 @@
   },
   "footer": {
     "create-using": "created using:"
+  },
+  "seo": {
+    "home": {
+      "title": "Derwing Medina | Software Developer Portfolio",
+      "description": "Portfolio of Derwing Medina, software developer with 20+ years of experience in Angular, TypeScript, Ionic and DevOps. Projects, experience, courses and recommendations."
+    },
+    "education": {
+      "title": "Education | Derwing Medina",
+      "description": "Education, courses and certifications of Derwing Medina, software developer."
+    },
+    "projects": {
+      "title": "Projects | Derwing Medina",
+      "description": "Selected software projects by Derwing Medina, software developer."
+    }
+  },
+  "a11y": {
+    "skip-to-content": "Skip to content",
+    "toggle-theme": "Toggle light/dark theme",
+    "whatsapp": "Chat on WhatsApp (opens in a new tab)",
+    "external-link": "opens in a new tab",
+    "logo": "Derwing Medina logo",
+    "profile-photo": "Photo of Derwing Medina",
+    "github": "GitHub profile (opens in a new tab)",
+    "linkedin": "LinkedIn profile (opens in a new tab)",
+    "twitter": "Twitter profile (opens in a new tab)",
+    "previous": "Previous",
+    "next": "Next"
   }
 }

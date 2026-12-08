@@ -7,6 +7,7 @@ export const PROJECTS_ROUTE: Route = {
   component: ProjectsComponent,
   data: {
     authorities: [],
-    pageTitle: 'navbar.menu.projects'
+    pageTitle: 'navbar.menu.projects',
+    seoKey: 'projects'
   }
 };

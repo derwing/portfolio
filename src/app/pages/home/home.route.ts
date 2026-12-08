@@ -7,6 +7,7 @@ export const HOME_ROUTE: Route = {
   component: HomeComponent,
   data: {
     authorities: [],
-    pageTitle: 'navbar.menu.home'
+    pageTitle: 'navbar.menu.home',
+    seoKey: 'home'
   }
 };

@@ -39,7 +39,7 @@ export class WorkExperienceComponent implements OnInit, DoCheck {
         date: `${this.translate.instant('section3.since')} 01/2012 ${this.translate.instant('section3.to')} 11/2019`,
         icon: PrimeIcons.WIFI,
         color: '#673AB7',
-        img: 'conexven-logo.png',
+        img: 'conexven-logo.webp',
         text: this.translate.instant('section3.conexven-info'),
         link: 'https://conexven.wixsite.com/stconexven'
       },
@@ -59,7 +59,7 @@ export class WorkExperienceComponent implements OnInit, DoCheck {
       //   date: `${this.translate.instant('section3.since')} 01/2004 ${this.translate.instant('section3.to')} 12/2005`,
       //   icon: PrimeIcons.WIFI,
       //   color: "#673AB7",
-      //   img: 'conexven-logo.png',
+      //   img: 'conexven-logo.webp',
       //   text: this.translate.instant('section3.conexven-info'),
       //   link: "https://conexven.wixsite.com/stconexven"
 
@@ -70,7 +70,7 @@ export class WorkExperienceComponent implements OnInit, DoCheck {
         date: `${this.translate.instant('section3.since')} 01/1999 ${this.translate.instant('section3.to')} 11/2003`,
         icon: PrimeIcons.BOOK,
         color: '#607D8B',
-        img: 'logo_umc.png',
+        img: 'logo_umc.webp',
         text: this.translate.instant('section3.umc-info'),
         link: 'http://umc.edu.ve/'
       }

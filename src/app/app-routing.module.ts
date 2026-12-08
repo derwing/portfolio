@@ -24,7 +24,8 @@ const routes: Routes = [HOME_ROUTE, EDUCATION_ROUTE, PROJECTS_ROUTE];
       // },
       {
         path: '',
-        component: HomeComponent
+        component: HomeComponent,
+        data: { seoKey: 'home' }
       },
       ...routes
     ])
