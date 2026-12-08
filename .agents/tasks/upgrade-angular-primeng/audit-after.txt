@@ -1,0 +1,235 @@
+# npm audit report
+
+brace-expansion  <=1.1.20
+Severity: high
+brace-expansion Regular Expression Denial of Service vulnerability - https://github.com/advisories/GHSA-v6h2-p8h4-qcjw
+brace-expansion: Zero-step sequence causes process hang and memory exhaustion - https://github.com/advisories/GHSA-f886-m6hf-6m8v
+brace-expansion: DoS via exponential-time expansion of consecutive non-expanding {} groups - https://github.com/advisories/GHSA-3jxr-9vmj-r5cp
+brace-expansion: DoS via unbounded expansion length causing an out-of-memory process crash - https://github.com/advisories/GHSA-mh99-v99m-4gvg
+brace-expansion: DoS via unbounded intermediate arrays, bypassing the CVE-2026-14257 mitigation - https://github.com/advisories/GHSA-rgw5-rvv9-x895
+brace-expansion: Quadratic-time expansion of the `{a},b}` rewrite causes CPU denial of service - https://github.com/advisories/GHSA-q2hr-2g5m-vwhr
+brace-expansion: DoS via uncontrolled recursion on nested brace groups causing stack exhaustion - https://github.com/advisories/GHSA-qhr7-859c-m2p7
+brace-expansion: DoS via uncontrolled recursion in parseCommaParts causing stack exhaustion - https://github.com/advisories/GHSA-6j4f-fj2g-mc7p
+fix available via `npm audit fix`
+node_modules/karma-coverage/node_modules/brace-expansion
+node_modules/karma/node_modules/brace-expansion
+node_modules/rimraf/node_modules/brace-expansion
+
+engine.io  <=6.6.12
+Severity: high
+Socket.IO: Engine.IO Polling Transport Connection Exhaustion - https://github.com/advisories/GHSA-r635-g3xr-vw7x
+Socket.IO: Engine.IO WebTransport SID DoS - https://github.com/advisories/GHSA-gr94-w7qr-f4j3
+Socket.IO: Engine.IO Protocol Revision Mismatch DoS - https://github.com/advisories/GHSA-2gc4-cqfq-p2gv
+Socket.IO: Engine.IO DoS via unhandled upgrade error - https://github.com/advisories/GHSA-v775-f652-7rv6
+Socket.IO: Engine.IO DoS via memory exhaustion - https://github.com/advisories/GHSA-c8pq-854x-25q2
+Depends on vulnerable versions of ws
+fix available via `npm audit fix`
+node_modules/engine.io
+
+flatted  <=3.4.1
+Severity: high
+flatted vulnerable to unbounded recursion DoS in parse() revive phase - https://github.com/advisories/GHSA-25h7-pfq9-p65f
+Prototype Pollution via parse() in NodeJS flatted - https://github.com/advisories/GHSA-rf6f-7fwh-wjgh
+fix available via `npm audit fix`
+node_modules/flatted
+
+follow-redirects  <=1.15.11
+Severity: moderate
+follow-redirects leaks Custom Authentication Headers to Cross-Domain Redirect Targets - https://github.com/advisories/GHSA-r4q5-vmmm-2653
+fix available via `npm audit fix`
+node_modules/follow-redirects
+
+glob  <=14.0.5
+Severity: moderate
+Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern` - https://github.com/advisories/GHSA-qxr8-q827-836c
+Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces - https://github.com/advisories/GHSA-c6wh-w8c3-cv3g
+Depends on vulnerable versions of minimatch
+fix available via `npm audit fix --force`
+Will install @angular-devkit/build-angular@19.2.8, which is a breaking change
+node_modules/glob
+node_modules/karma/node_modules/glob
+node_modules/rimraf/node_modules/glob
+  karma  *
+  Depends on vulnerable versions of glob
+  Depends on vulnerable versions of rimraf
+  node_modules/karma
+    @angular-devkit/build-angular  *
+    Depends on vulnerable versions of @angular-devkit/build-webpack
+    Depends on vulnerable versions of @angular/build
+    Depends on vulnerable versions of http-proxy-middleware
+    Depends on vulnerable versions of karma
+    Depends on vulnerable versions of terser
+    Depends on vulnerable versions of webpack-dev-server
+    node_modules/@angular-devkit/build-angular
+    @angular/build  >=19.2.0-next.0
+    Depends on vulnerable versions of karma
+    node_modules/@angular/build
+    karma-jasmine  <=0.3.5 || >=1.0.0
+    Depends on vulnerable versions of karma
+    node_modules/karma-jasmine
+    karma-jasmine-html-reporter  *
+    Depends on vulnerable versions of karma
+    Depends on vulnerable versions of karma-jasmine
+    node_modules/karma-jasmine-html-reporter
+  rimraf  2.3.0 - 3.0.2 || 4.2.0 - 6.1.3
+  Depends on vulnerable versions of glob
+  node_modules/rimraf
+    tmp  <=0.2.5
+    Depends on vulnerable versions of rimraf
+    node_modules/karma/node_modules/tmp
+
+http-proxy-middleware  3.0.0-beta.0 - 3.0.10
+Severity: high
+http-proxy-middleware smuggles a second request when fixRequestBody runs before body arrival - https://github.com/advisories/GHSA-vp89-2qrg-8fwc
+http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` request to a path outside `pathFilter` followed by a TCP RST (ws: true) - https://github.com/advisories/GHSA-hvp5-3mrg-q5hg
+fix available via `npm audit fix --force`
+Will install @angular-devkit/build-angular@19.2.8, which is a breaking change
+node_modules/http-proxy-middleware
+
+lodash  4.0.0 - 4.17.23
+Severity: high
+lodash vulnerable to Code Injection via `_.template` imports key names - https://github.com/advisories/GHSA-r5fr-rjxr-66jc
+Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions - https://github.com/advisories/GHSA-xxjr-mmjv-4gpg
+fix available via `npm audit fix`
+node_modules/lodash
+
+minimatch  <=3.1.3 || 7.0.0 - 11.0.7
+Severity: high
+minimatch has a ReDoS via repeated wildcards with non-matching literal in pattern - https://github.com/advisories/GHSA-3ppc-4f35-3m26
+minimatch has ReDoS: matchOne() combinatorial backtracking via multiple non-adjacent GLOBSTAR segments - https://github.com/advisories/GHSA-7r86-cg39-jmmj
+minimatch ReDoS: nested *() extglobs generate catastrophically backtracking regular expressions - https://github.com/advisories/GHSA-23c5-xmqv-rm74
+minimatch has potential denial of service via globparts amplification - https://github.com/advisories/GHSA-g3hv-75wg-m249
+minimatch: minimatch.escape() output matches more or less than the literal input - https://github.com/advisories/GHSA-c859-jr93-m5j4
+fix available via `npm audit fix --force`
+Will install @angular-devkit/build-angular@19.2.8, which is a breaking change
+node_modules/karma-coverage/node_modules/minimatch
+node_modules/karma/node_modules/minimatch
+node_modules/minimatch
+node_modules/rimraf/node_modules/minimatch
+  @tufjs/models  1.0.1 - 5.0.2
+  Depends on vulnerable versions of minimatch
+  node_modules/@tufjs/models
+    tuf-js  1.1.2 - 6.0.2
+    Depends on vulnerable versions of @tufjs/models
+    node_modules/tuf-js
+      @sigstore/tuf  <=4.0.2
+      Depends on vulnerable versions of tuf-js
+      node_modules/@sigstore/tuf
+        sigstore  1.6.0 - 4.1.1
+        Depends on vulnerable versions of @sigstore/tuf
+        node_modules/sigstore
+          pacote  17.0.2 - 21.5.3
+          Depends on vulnerable versions of npm-packlist
+          Depends on vulnerable versions of sigstore
+          node_modules/pacote
+            @angular/cli  19.0.0-next.0 - 22.1.0-rc.0
+            Depends on vulnerable versions of pacote
+            node_modules/@angular/cli
+  ignore-walk  6.0.2 - 9.0.0
+  Depends on vulnerable versions of minimatch
+  node_modules/ignore-walk
+    npm-packlist  8.0.1 - 10.0.4
+    Depends on vulnerable versions of ignore-walk
+    node_modules/npm-packlist
+
+picomatch  <=2.3.1
+Severity: high
+Picomatch: Method Injection in POSIX Character Classes causes incorrect Glob Matching - https://github.com/advisories/GHSA-3v7f-55p6-f55p
+Picomatch has a ReDoS vulnerability via extglob quantifiers - https://github.com/advisories/GHSA-c2c7-rcm5-vvqj
+fix available via `npm audit fix`
+node_modules/picomatch
+
+socket.io-parser  4.0.0 - 4.2.6
+Severity: high
+socket.io allows an unbounded number of binary attachments - https://github.com/advisories/GHSA-677m-j7p3-52f9
+Socket.IO: Zero-attachment Memory Exhaustion - https://github.com/advisories/GHSA-2m8v-j782-fhvr
+fix available via `npm audit fix`
+node_modules/socket.io-parser
+
+tar  <=8.0.1
+Severity: high
+node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance) - https://github.com/advisories/GHSA-25mm-r35j-6hgm
+node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check) - https://github.com/advisories/GHSA-mhqm-9wj8-w7r4
+node-tar: Symlink linkpath containment bypass via entry paths ending in '/.' - https://github.com/advisories/GHSA-jmj2-9c5q-vw73
+node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential - https://github.com/advisories/GHSA-hqgx-p3r3-2cfg
+node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory - https://github.com/advisories/GHSA-gvrf-jx37-rjv5
+node-tar: Nested symlink target can escape node-tar extraction root - https://github.com/advisories/GHSA-6wwr-g865-f46r
+node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain - https://github.com/advisories/GHSA-4pf9-5fpx-xmr6
+node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5) - https://github.com/advisories/GHSA-3wwj-8j6r-q339
+node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path - https://github.com/advisories/GHSA-98v3-7xjr-fg83
+node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes - https://github.com/advisories/GHSA-wpwg-r92p-fjjh
+node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection - https://github.com/advisories/GHSA-rgjp-p5j7-w36x
+node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies - https://github.com/advisories/GHSA-qv2w-fc3h-pm27
+node-tar: ReadEntry pending PAX size reapplication permits metadata-body file smuggling  - https://github.com/advisories/GHSA-p96f-8xj2-g85p
+node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite → npm postinstall RCE on Windows) - https://github.com/advisories/GHSA-mpg7-vg3p-wc3m
+node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation - https://github.com/advisories/GHSA-ffhw-4r4q-5cwv
+node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping - https://github.com/advisories/GHSA-7c32-79xj-j3jp
+node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd - https://github.com/advisories/GHSA-72fp-85cc-g945
+node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth — uncatchable OOM process kill - https://github.com/advisories/GHSA-xm6h-2993-3ch9
+node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound - https://github.com/advisories/GHSA-9hmx-4f52-v64x
+node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio - https://github.com/advisories/GHSA-9239-v992-p74f
+node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS - https://github.com/advisories/GHSA-5qxq-cgm8-6j7r
+node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS - https://github.com/advisories/GHSA-343g-5v7x-x325
+fix available via `npm audit fix`
+node_modules/tar
+
+terser  5.0.0 - 5.51.2
+Severity: moderate
+Terser: Input sourcemap sourcesContent leaks, revealing input source code - https://github.com/advisories/GHSA-6jpm-p5cq-9q44
+fix available via `npm audit fix --force`
+Will install @angular-devkit/build-angular@19.2.8, which is a breaking change
+node_modules/terser
+
+
+uuid  <11.1.1
+Severity: moderate
+uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided - https://github.com/advisories/GHSA-w5hq-g745-h8pq
+fix available via `npm audit fix --force`
+Will install @angular-devkit/build-angular@19.2.8, which is a breaking change
+node_modules/uuid
+  sockjs  >=0.3.17
+  Depends on vulnerable versions of uuid
+  Depends on vulnerable versions of websocket-driver
+  node_modules/sockjs
+    webpack-dev-server  2.0.0-beta - 5.2.7
+    Depends on vulnerable versions of sockjs
+    node_modules/webpack-dev-server
+      @angular-devkit/build-webpack  <=0.2202.0-rc.0
+      Depends on vulnerable versions of webpack-dev-server
+      node_modules/@angular-devkit/build-webpack
+
+websocket-driver  <=0.8.2
+Severity: critical
+websocket-driver: Denial of service triggered by malformed Sec-WebSocket-Key1 header - https://github.com/advisories/GHSA-c4gv-fww2-jp3r
+websocket-driver: Message corruption and denial of service triggered by crafted client message - https://github.com/advisories/GHSA-v36f-rjg3-3v46
+websocket-driver: Denial of service triggered by client sending a single pong frame - https://github.com/advisories/GHSA-9g4r-f5gq-qjrr
+websocket-driver: Memory exhaustion triggered by buffering of zero-length fragmented frames - https://github.com/advisories/GHSA-7487-9gcw-9w8w
+websocket-driver: Memory exhaustion triggered by buffering of data received after socket is closed - https://github.com/advisories/GHSA-v674-7268-hvqh
+websocket-driver: Memory exhaustion triggered by small fragment frames holding long-lived references to TCP reads - https://github.com/advisories/GHSA-j7r2-xppq-m353
+websocket-driver: Server crash triggered by client sending message data in the same TCP chunk as request headers - https://github.com/advisories/GHSA-mxfr-rg9v-vp3c
+websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame - https://github.com/advisories/GHSA-pgmr-8h6h-x8vv
+fix available via `npm audit fix --force`
+Will install @angular-devkit/build-angular@19.2.8, which is a breaking change
+node_modules/websocket-driver
+
+ws  8.0.0 - 8.22.2
+Severity: high
+ws: Uninitialized memory disclosure - https://github.com/advisories/GHSA-58qx-3vcg-4xpx
+ws: Memory exhaustion DoS from tiny fragments and data chunks - https://github.com/advisories/GHSA-96hv-2xvq-fx4p
+ws: Memory exhaustion DoS via unbounded automatic pong responses - https://github.com/advisories/GHSA-37g9-w4hg-h9qr
+fix available via `npm audit fix`
+node_modules/ws
+  socket.io-adapter  2.5.2 - 2.5.6
+  Depends on vulnerable versions of ws
+  node_modules/socket.io-adapter
+
+34 vulnerabilities (21 moderate, 12 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues possible (including breaking changes), run:
+  npm audit fix --force
+
+Some issues need review, and may require choosing
+a different dependency.
