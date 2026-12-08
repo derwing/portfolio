@@ -1,8 +1,5 @@
-/**
- * TODO(owner): production domain is not decided yet. Replace this placeholder
- * (also in index.html, robots.txt and sitemap.xml: `grep -rn portfolio.example.com src`).
- */
-export const SITE_URL = 'https://portfolio.example.com';
+/** Production domain. Also used in index.html, robots.txt and sitemap.xml. */
+export const SITE_URL = 'https://derwing-portfolio.netlify.app';
 export const OG_IMAGE_PATH = '/assets/og-image.jpg';
 
 export type SeoKey = 'home' | 'education' | 'projects';

@@ -21,7 +21,7 @@ Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 95. LCP
 - SSR/prerender: el sitio es SPA pura, lo que perjudica el SEO y los previews. Con Angular 21 la opción más rentable es prerender estático de las rutas (builder `application` con `prerender`, requiere migrar el builder) o `@angular/ssr`. No aplicar sin acuerdo del dueño.
 
 ## SEO
-- `src/index.html` ya incluye title, description, canonical, Open Graph, Twitter card, theme-color, favicon, apple-touch-icon y JSON-LD `Person`. El dominio de producción es un placeholder (`https://portfolio.example.com`): `grep -rn portfolio.example.com src` (index.html, robots.txt, sitemap.xml, `services/seo.config.ts`) y reemplazar al decidir dominio.
+- `src/index.html` ya incluye title, description, canonical, Open Graph, Twitter card, theme-color, favicon, apple-touch-icon y JSON-LD `Person`. El dominio de producción es `https://derwing-portfolio.netlify.app` (index.html, robots.txt, sitemap.xml y `services/seo.config.ts`); si cambia, actualizar los cuatro.
 - `SeoService` (`services/seo.service.ts`) aplica título, descripción, OG/Twitter, canonical y `<html lang>` por ruta (`data.seoKey` en `*.route.ts`) e idioma. Textos en `seo.<key>.title|description` de los 3 JSON. Para una ruta nueva: añadir `seoKey` en la ruta, el valor en `SeoKey`/`SEO_PATHS` y las claves i18n.
 - `robots.txt`, `sitemap.xml`, `favicon.ico`, `favicon-32x32.png` y `apple-touch-icon.png` viven en `src/` y se copian por `angular.json` (assets). Imagen social: `src/assets/og-image.jpg` (1200x630).
 - URLs con `PathLocationStrategy`: el hosting debe reescribir a `index.html` (fallback SPA).

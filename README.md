@@ -31,7 +31,7 @@ design-src/   imágenes originales fuera del build
 Los textos visibles van en `src/assets/i18n/*.json` (en, es y fr siempre juntos).
 
 ## SEO
-`SeoService` actualiza título, descripción, Open Graph, Twitter, canonical y `<html lang>` según ruta e idioma. El dominio de producción es un placeholder: `https://portfolio.example.com` (SITE_URL). Buscar y reemplazar con `grep -rn portfolio.example.com src`.
+`SeoService` actualiza título, descripción, Open Graph, Twitter, canonical y `<html lang>` según ruta e idioma. El dominio de producción es `https://derwing-portfolio.netlify.app` (constante SITE_URL en `seo.config.ts`, también en index.html, robots.txt y sitemap.xml).
 
 ## Despliegue (Netlify)
 `netlify.toml` define build `npm run build`, publish `dist/portfolio`, `NODE_VERSION = "22"`, `NPM_FLAGS = "--legacy-peer-deps"` y el redirect SPA `/* -> /index.html 200`. Cada PR genera un deploy preview y el merge a `main` despliega a producción.

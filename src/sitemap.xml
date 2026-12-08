@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- TODO(owner): replace portfolio.example.com with the production domain -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://portfolio.example.com/</loc></url>
-  <url><loc>https://portfolio.example.com/education</loc></url>
-  <url><loc>https://portfolio.example.com/projects</loc></url>
+  <url><loc>https://derwing-portfolio.netlify.app/</loc></url>
+  <url><loc>https://derwing-portfolio.netlify.app/education</loc></url>
+  <url><loc>https://derwing-portfolio.netlify.app/projects</loc></url>
 </urlset>

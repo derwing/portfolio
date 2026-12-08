@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # TODO(owner): replace the domain with the production one
-Sitemap: https://portfolio.example.com/sitemap.xml
+Sitemap: https://derwing-portfolio.netlify.app/sitemap.xml
