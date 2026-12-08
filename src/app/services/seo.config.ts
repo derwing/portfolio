@@ -2,10 +2,11 @@
 export const SITE_URL = 'https://derwing-portfolio.netlify.app';
 export const OG_IMAGE_PATH = '/assets/og-image.jpg';
 
-export type SeoKey = 'home' | 'education' | 'projects';
+export type SeoKey = 'chat' | 'home' | 'education' | 'projects';
 
 export const SEO_PATHS: Record<SeoKey, string> = {
-  home: '/',
+  chat: '/',
+  home: '/home',
   education: '/education',
   projects: '/projects'
 };

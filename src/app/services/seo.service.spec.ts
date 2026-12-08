@@ -21,7 +21,8 @@ describe('SeoService', () => {
       imports: [TranslateModule.forRoot({ loader: { provide: TranslateLoader, useClass: EmptyTranslateLoader } })],
       providers: [
         provideRouter([
-          { path: '', component: DummyComponent, data: { seoKey: 'home' } },
+          { path: '', pathMatch: 'full', component: DummyComponent, data: { seoKey: 'chat' } },
+          { path: 'home', component: DummyComponent, data: { seoKey: 'home' } },
           { path: 'education', component: DummyComponent, data: { seoKey: 'education' } },
           { path: 'projects', component: DummyComponent, data: { seoKey: 'projects' } }
         ])
@@ -30,6 +31,7 @@ describe('SeoService', () => {
     translate = TestBed.inject(TranslateService);
     translate.setTranslation('en', {
       seo: {
+        chat: { title: 'Chat EN', description: 'Chat description EN' },
         home: { title: 'Home EN', description: 'Home description EN' },
         education: { title: 'Education EN', description: 'Education description EN' },
         projects: { title: 'Projects EN', description: 'Projects description EN' }
@@ -52,13 +54,24 @@ describe('SeoService', () => {
     document.documentElement.lang = 'en';
   });
 
-  it('sets title, description and Open Graph tags for the home route', async () => {
+  const canonical = () => document.head.querySelector('link[rel="canonical"]')?.getAttribute('href');
+
+  it('sets title, description, og:url and canonical "/" for the chat route', async () => {
     await router.navigateByUrl('/');
+    expect(document.title).toBe('Chat EN');
+    expect(meta('meta[name="description"]')).toBe('Chat description EN');
+    expect(meta('meta[property="og:title"]')).toBe('Chat EN');
+    expect(meta('meta[property="og:url"]')).toBe(`${SITE_URL}/`);
+    expect(canonical()).toBe(`${SITE_URL}/`);
+    expect(meta('meta[name="twitter:title"]')).toBe('Chat EN');
+  });
+
+  it('sets title, og:url and canonical "/home" for the home route', async () => {
+    await router.navigateByUrl('/home');
     expect(document.title).toBe('Home EN');
     expect(meta('meta[name="description"]')).toBe('Home description EN');
-    expect(meta('meta[property="og:title"]')).toBe('Home EN');
-    expect(meta('meta[property="og:url"]')).toBe(`${SITE_URL}/`);
-    expect(meta('meta[name="twitter:title"]')).toBe('Home EN');
+    expect(meta('meta[property="og:url"]')).toBe(`${SITE_URL}/home`);
+    expect(canonical()).toBe(`${SITE_URL}/home`);
   });
 
   it('updates title and canonical per route', async () => {

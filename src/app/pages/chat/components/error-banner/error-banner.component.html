@@ -1,0 +1,17 @@
+<div class="error-banner" role="alert">
+  <p class="error-banner__text">{{ messageKey() | translate: params() }}</p>
+  <div class="error-banner__actions">
+    @if (action(); as act) {
+      <p-button
+        type="button"
+        size="small"
+        severity="secondary"
+        [label]="(act === 'regenerate' ? 'chat.actions.regenerate' : 'chat.errors.retry') | translate"
+        (onClick)="retry.emit()"
+      />
+    }
+    @if (error().showClassicLink) {
+      <a class="error-banner__link" routerLink="/home">{{ 'chat.footer.classic' | translate }}</a>
+    }
+  </div>
+</div>

@@ -42,3 +42,14 @@ testem.log
 Thumbs.db
 *.xcf
 *OLD*
+
+# Local secrets (never commit)
+.env
+.env.*
+!.env.example
+
+# Local Netlify folder
+.netlify
+
+# Evaluation_Suite results (local)
+netlify/evaluation/results/

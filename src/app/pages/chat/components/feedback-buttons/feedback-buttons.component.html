@@ -1,0 +1,24 @@
+<div class="feedback" role="group">
+  <p-button
+    type="button"
+    icon="pi pi-thumbs-up"
+    severity="secondary"
+    [text]="true"
+    [rounded]="true"
+    size="small"
+    [ariaLabel]="'chat.feedback.up' | translate"
+    [disabled]="locked()"
+    (onClick)="voted.emit('up')"
+  />
+  <p-button
+    type="button"
+    icon="pi pi-thumbs-down"
+    severity="secondary"
+    [text]="true"
+    [rounded]="true"
+    size="small"
+    [ariaLabel]="'chat.feedback.down' | translate"
+    [disabled]="locked()"
+    (onClick)="voted.emit('down')"
+  />
+</div>

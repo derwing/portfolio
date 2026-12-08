@@ -1,6 +1,9 @@
 import { StorageService } from './services/storage.service';
 import { ThemeService } from './services/theme.service';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRouteSnapshot, NavigationEnd, Router } from '@angular/router';
+import { filter, map } from 'rxjs';
 
 // Translations
 import { TranslateService } from '@ngx-translate/core';
@@ -19,6 +22,16 @@ export class AppComponent {
   theme = 'lara-light';
   darkModeStatus = false;
 
+  private readonly router = inject(Router);
+  /** true cuando la ruta activa declara `data.hideNavbar` (p. ej. el chat en `/`). */
+  readonly hideNavbar = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map(() => this.routeHidesNavbar(this.router.routerState.snapshot.root))
+    ),
+    { initialValue: false }
+  );
+
   constructor(
     private translate: TranslateService,
     private primengConfig: PrimeNG,
@@ -29,6 +42,17 @@ export class AppComponent {
     this.seoService.init();
     this.setAppLanguage();
     this.setTheme();
+  }
+
+  private routeHidesNavbar(route: ActivatedRouteSnapshot): boolean {
+    let current: ActivatedRouteSnapshot | null = route;
+    while (current) {
+      if (current.data['hideNavbar'] === true) {
+        return true;
+      }
+      current = current.firstChild;
+    }
+    return false;
   }
 
   setAppLanguage() {
@@ -84,8 +108,7 @@ export class AppComponent {
             blocker = true;
             return blocker;
           });
-      } catch (error) {
-        console.log(error);
+      } catch {
         blocker = true;
         return blocker;
       }

@@ -8,7 +8,7 @@ module.exports = tseslint.config(
     ignores: ['dist/**', '.angular/**', 'node_modules/**', 'coverage/**']
   },
   {
-    files: ['**/*.ts'],
+    files: ['**/*.ts', '**/*.mts'],
     extends: [
       eslint.configs.recommended,
       ...tseslint.configs.recommended,

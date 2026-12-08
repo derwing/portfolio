@@ -1,0 +1,82 @@
+<div class="chat-page">
+  <header class="chat-page__header">
+    <div class="chat-page__identity">
+      <h1 class="chat-page__title" id="chat-title">{{ 'chat.header.name' | translate }}</h1>
+      <p class="chat-page__role">{{ 'chat.header.role' | translate }}</p>
+    </div>
+    @if (chat.hasStarted()) {
+      <p-button
+        type="button"
+        icon="pi pi-plus"
+        size="small"
+        severity="secondary"
+        [text]="true"
+        [label]="'chat.actions.new' | translate"
+        (onClick)="chat.reset()"
+      />
+    }
+  </header>
+
+  <section class="chat-page__main" aria-labelledby="chat-title">
+    <p class="chat-page__about">{{ 'chat.about' | translate }}</p>
+
+    @if (disabledKey(); as key) {
+      <div class="chat-page__disabled" role="status">
+        <p>{{ key | translate }}</p>
+        <a class="chat-page__cta" routerLink="/home">{{ 'chat.footer.classic' | translate }}</a>
+      </div>
+    } @else {
+      @if (!chat.hasStarted()) {
+        <div class="chat-page__welcome">
+          <app-typewriter-text [text]="'chat.welcome' | translate" />
+          <app-suggestion-chips (chipSelected)="send($event)" />
+        </div>
+      } @else {
+        <app-message-list
+          [messages]="chat.messages()"
+          [actionsTemplate]="actions"
+          [feedbackTemplate]="feedback"
+          (regenerate)="retry()"
+        />
+      }
+
+      @if (chat.error(); as error) {
+        <app-error-banner [error]="error" (retry)="retry()" />
+      }
+
+      <div class="chat-page__composer">
+        <app-chat-input [busy]="busy()" (send)="send($event)" (stop)="chat.stop()" />
+        @if (chat.remaining(); as remaining) {
+          <p class="chat-page__remaining">{{ 'chat.remaining' | translate: { count: remaining } }}</p>
+        }
+      </div>
+    }
+  </section>
+
+  <footer class="chat-page__footer">
+    <app-privacy-notice />
+    <a class="chat-page__classic" routerLink="/home">{{ 'chat.footer.classic' | translate }}</a>
+  </footer>
+</div>
+
+<ng-template #actions let-message>
+  @for (action of message.actions; track $index) {
+    @switch (action.name) {
+      @case ('show_cv') {
+        <app-cv-download-card [args]="action.args" />
+      }
+      @case ('show_project') {
+        <app-project-card [args]="action.args" />
+      }
+      @case ('show_contact') {
+        <app-contact-card [args]="action.args" />
+      }
+    }
+  }
+</ng-template>
+
+<ng-template #feedback let-message>
+  @if (message.role === 'model' && message.status === 'complete') {
+    <app-feedback-buttons [vote]="message.vote" (voted)="vote(message.id, $event)" />
+  }
+</ng-template>

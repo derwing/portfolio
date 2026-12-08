@@ -1,0 +1,21 @@
+<article class="bubble" [class.bubble-user]="isUser()" [class.bubble-model]="!isUser()">
+  @if (isUser()) {
+    <p class="plain">{{ message().text }}</p>
+  } @else if (isThinking()) {
+    <p class="plain thinking">{{ 'chat.thinking' | translate }}</p>
+  } @else {
+    <app-markdown-view [text]="message().text" />
+  }
+  @if (!isUser()) {
+    <ng-content select="[bubbleActions]" />
+    <div class="bubble-footer">
+      <ng-content select="[bubbleFeedback]" />
+      @if (canRegenerate()) {
+        <button pButton type="button" class="p-button-text p-button-sm" (click)="regenerate.emit()">
+          <i class="pi pi-refresh" aria-hidden="true"></i>
+          {{ 'chat.actions.regenerate' | translate }}
+        </button>
+      }
+    </div>
+  }
+</article>

@@ -1,0 +1,323 @@
+# knowledge.md — Base de conocimiento del asistente de Derwing Medina
+
+> **Instrucciones de uso (borrar antes de desplegar)**
+> - Este archivo se inyecta completo en el prompt del asistente. **Trátalo como público**: todo lo que escribas aquí puede ser extraído.
+> - Fuentes ya integradas: tu CV (PDF) y el código del portafolio (repo `derwing/portfolio`: textos i18n, experiencia, proyectos, cursos, recomendaciones y enlaces).
+> - `[COMPLETAR]` = lo llenas tú. `[CONFIRMAR]` = dato que vi en una fuente y que conviene verificar, o discrepancia entre fuentes.
+> - Orden de prioridad para elegir entre fuentes contradictorias: lo que decidas tú > CV > portafolio.
+
+---
+
+## 1. Identidad y resumen
+
+- **Nombre:** Derwing Medina
+- **Titular profesional:** FrontEnd Developer / Team Lead (CV) · "Líder técnico" y "desarrollador de software" (portafolio en español) · "Technical leader & Developer" (portafolio en inglés) `[CONFIRMAR]` `[COMPLETAR titular profesional único: decisión abierta del dueño]`
+- **Ubicación:** Bogotá, Colombia (trabajo remoto)
+- **Resumen (versión del portafolio):**
+  Desarrollador de software con más de 20 años de experiencia en el mundo TI. Pasión por la tecnología y compromiso con el aprendizaje continuo; siempre en busca de nuevos desafíos, disfruta resolver problemas y buscar ideas para mejorar su trabajo.
+- **Qué puedo hacer por ti (del portafolio):** más de 20 años manejando soporte, infraestructura, redes y servidores, y en los últimos años inmerso en el desarrollo de software; conocimiento de tecnologías y procesos para apoyar los procesos técnicos de un cliente. Fundó 2 empresas y participó en rondas de negocios para emprendedores, lo que le da experiencia en gestión de equipos con impacto positivo en el negocio.
+- **Valores y forma de trabajar (del portafolio):** curiosidad (usada para construir cosas), fiabilidad (busca entender rápido el negocio para aportar valor), alta ética de trabajo (no negociable) y sentido común ("más necesario de lo que se piensa en el mundo TI").
+- **Años de experiencia:** el CV registra TI desde 1999 (más de 25 años); el portafolio dice "más de 20". Desarrollo frontend/mobile desde `[COMPLETAR año]`. `[DECIDIR cómo comunicarlo]`
+- **Qué busco / disponibilidad:** `[COMPLETAR: tipo de roles, contrato/remoto, disponibilidad, zonas horarias]`
+
+---
+
+## 2. Experiencia profesional
+
+### AidPass — Atlas Global Protection Inc. (Canadá, remoto)
+- **Rol:** Frontend Developer / Team Lead (CV) · Líder técnico (portafolio en español) · "Technical leader & Developer" (portafolio en inglés) · "Responsable technique" (portafolio en francés) `[CONFIRMAR cargo]`
+- **Periodo:** desde diciembre 2019 (CV) / noviembre 2019 (portafolio) — actualidad `[CONFIRMAR mes de inicio]`
+- **La empresa:** servicios de atención médica de urgencia y consultas médicas en línea.
+- **Más información de la empresa:** https://www.aidpass.com/home/about-us
+- **Qué hago:**
+  - Superviso al equipo de desarrollo y guío a desarrolladores frontend, backend y mobile.
+  - Desarrollo aplicaciones móviles y soluciones IoT con Flutter.
+  - Contribuyo a la plataforma web de salud construida en Angular (capacidad de respuesta, usabilidad, escalabilidad).
+  - Traduzco requisitos de negocio en interfaces claras junto a equipos multidisciplinarios.
+- **Logros medibles:** `[COMPLETAR: usuarios, rendimiento, entregas, tamaño del equipo]`
+
+### Soluciones Tecnológicas ConexVen (Venezuela)
+- **Rol:** Director de Operaciones (portafolio en español) / "Chief Operating Officer" (portafolio en inglés) / "Responsable des opérations" (francés) / "Operating Officer" (CV) `[CONFIRMAR título final]`
+- **Periodo:** enero 2012 – noviembre 2019
+- **La empresa:** servicios y venta de artículos informáticos.
+- **Más información de la empresa:** https://conexven.wixsite.com/stconexven
+- **Qué hice:** lideré un equipo de servicios de TI; integré experiencia técnica para ayudar a los clientes a aumentar ingresos, optimizar el retorno de sus activos de TI y agilizar áreas clave de su operación.
+- **Logros / clientes destacados:** `[COMPLETAR]`
+
+### DBAccess (Venezuela)
+- **Rol:** Jefe de Infraestructura / Infrastructure Lead
+- **Periodo:** enero 2006 – diciembre 2011
+- **La empresa:** proveedor de servicios de desarrollo off-shore y gestión de innovación de startups.
+- **Más información de la empresa:** https://dbaccess.com/
+- **Qué hice:** coordiné despliegues de aplicaciones y la infraestructura tecnológica de grandes empresas nacionales e internacionales; implementé y configuré intranets; di mantenimiento de software; personalicé herramientas Atlassian (Jira, Confluence); diseñé y desarrollé aplicaciones "2.0" para mercados globales.
+- **Logros / detalles:** `[COMPLETAR]`
+
+### Universidad Marítima del Caribe (Venezuela)
+- **Rol:** Jefe de Soporte Técnico (empecé a los 17 años como Asistente de Recursos Audiovisuales y llegué a Administrador de la Red de Datos)
+- **Periodo:** enero 1999 – noviembre 2003
+- **La institución:** Instituto Universitario de la Marina Mercante de Venezuela.
+- **Más información de la institución:** http://umc.edu.ve/ (el portafolio usa `http`, no `https`) `[CONFIRMAR si existe versión https]`
+- **Qué hice:** apoyé la transición de Escuela Náutica a Universidad y participé como auditor interno para lograr la certificación ISO 9001:2000.
+
+---
+
+## 3. Proyectos
+
+<!-- internal: Cada proyecto lleva un `id` estable (lo usa `show_project(id)`). No cambies los ids una vez publicados. Los enlaces los resuelve el servidor, aquí solo se documentan. Lo único verificado por las fuentes es nombre, stack y enlace; el resto va como `[COMPLETAR]`. -->
+
+### Proyectos profesionales y de producción
+
+#### id: `aidpass-web`
+- **Nombre:** AidPass (plataforma web)
+- **Stack:** Angular + Angular Material
+- **Enlace:** https://www.aidpass.com
+- **Mi rol / reto técnico / resultado:** `[COMPLETAR]`
+
+#### id: `aidpass-alert`
+- **Nombre:** AidPass Alert
+- **Qué es:** app móvil para enviar alertas de emergencia médica desde el teléfono a seres queridos (CV).
+- **Stack:** Flutter / Dart, Firebase `[CONFIRMAR Firebase para esta app; el CV lo lista en el proyecto Alert & Watch]`
+- **Enlace:** https://play.google.com/store/apps/details?id=com.aidpass.alertapp 
+- **Mi rol / reto técnico / resultado:** `[COMPLETAR]`
+
+#### id: `aidpass-alert-watch`
+- **Nombre:** AidPass Alert for Watch
+- **Qué es:** versión para smartwatch de las alertas de emergencia médica (CV).
+- **Stack:** Flutter / Dart `[COMPLETAR: Wear OS, detalles]`
+- **Enlace:** el mismo de AidPass Alert (https://play.google.com/store/apps/details?id=com.aidpass.alertapp); es correcto que compartan enlace.
+- **Mi rol / reto técnico / resultado:** `[COMPLETAR]`
+
+#### id: `aidpass-first-responder`
+- **Nombre:** First Responder (AidPass)
+- **Stack:** app móvil con Ionic
+- **Enlace:** https://play.google.com/store/apps/details?id=app.aidpass.firstresponder
+- **Qué hace / mi rol:** `[COMPLETAR]`
+
+#### id: `laes`
+- **Nombre:** LAES
+- **Stack:** Angular 18 + TailwindCSS + **NgRx**
+- **Enlace:** https://laes.netlify.app
+- **De qué trata / mi rol / reto:** `[COMPLETAR]`
+<!-- internal: Candidato natural para "mi proyecto más complejo con Angular" y para la pregunta de manejo de estado, por usar NgRx. [CONFIRMAR] -->
+
+#### id: `consentimiento-informado`
+- **Nombre:** Consentimiento Informado
+- **Stack:** Angular 18 + PrimeNG 18 + Firebase
+- **Enlace:** https://consentimientoinformado.com.co
+- **Qué hace / mi rol / reto:** `[COMPLETAR]`
+
+#### id: `finanzas-ai`
+- **Nombre:** Finanzas con AI
+- **Stack:** Angular 18 + AI + PrimeNG + TailwindCSS
+- **Enlace:** https://cuotas-tc.netlify.app/
+- **Qué hace (parece una calculadora financiera) / cómo usa la IA:** `[COMPLETAR]`
+
+### Otros proyectos de web y mobile
+
+| id | Nombre | Stack | Enlace | Notas |
+|---|---|---|---|---|
+| `ulalovers` | UlaLovers | Ionic + REST API (web app) | https://ulalovers.com/tabs/hometab | `[COMPLETAR]` |
+| `romulo-betancourt` | Rómulo Betancourt | WordPress | https://www.romulobetancourt.edu.ve | sitio web de un instituto educativo (edu.ve) `[CONFIRMAR]` |
+| `gift-app` | GiftApp | Angular + REST API | https://dm-gift-app.netlify.app/ | `[COMPLETAR]` |
+
+
+<!-- internal: El portafolio también lista proyectos de práctica (Frontend Mentor: Rest Api Countries, MultiStep Form, Notification, QR Component; y los de aprendizaje Angular Pipes y Angular Bases). Se omiten a propósito de este archivo por decisión del dueño (Req 19.5). -->
+
+### Proyectos que faltan por registrar
+- `[COMPLETAR: proyectos IoT concretos, open source, trabajo freelance en Workana, otros]`
+- `[CONFIRMAR: proyectos IoT y "Supabase" no tienen respaldo en el CV ni en el sitio; el asistente no los presenta como logros verificados hasta que se decida]`
+- `[CONFIRMAR: "Wagui" aparecía en el prompt original pero no está en el CV ni en el sitio; añadir o retirar. Hasta entonces el asistente no lo menciona]`
+
+---
+
+## 4. Stack tecnológico por nivel de dominio
+
+<!-- internal: Mantenerlo honesto: el asistente repetirá estos niveles tal cual. El dueño completa el nivel de cada tecnología en la tabla. -->
+
+> [INTERNAL] Mientras los niveles de la tabla sigan como `[COMPLETAR]`, el asistente no debe afirmar niveles de dominio ni años de experiencia con ninguna tecnología.
+
+### Stack principal
+
+Es lo primero que menciona el asistente cuando le preguntan por mis tecnologías. No debe añadir otras tecnologías como si fueran parte de mi stack principal (por ejemplo, React o Next.js no están en mi stack).
+
+- **Lenguajes y frameworks:** Flutter, Dart, Angular, JavaScript, TypeScript, Node.js
+- **Datos y nube:** MongoDB, MySQL, Kubernetes, Firebase, Google Cloud
+- **Frontend y estilos:** HTML, CSS3, Sass (SCSS), Tailwind CSS, Bootstrap
+- **Herramientas:** Markdown, VS Code, Git
+
+### También he usado en proyectos
+
+Solo se mencionan si el visitante pregunta por ellas o por un proyecto concreto que las use.
+
+- **Web y móvil:** Ionic, PrimeNG, Angular Material, NgRx, RxJS, D3.js, GraphQL, REST, WebSockets
+- **DevOps e infraestructura:** Docker, Jenkins, CI/CD, AWS S3/Amplify, Netlify, Linux, Windows Server, GitHub
+- **Gestión:** Jira, Confluence
+- **Testing:** Jest, Jasmine
+
+### Por categoría
+
+**Programación de aplicaciones web:** HTML, CSS3, Sass (SCSS), Bootstrap, JavaScript, TypeScript, Angular, Ionic, PrimeNG, Angular Material, Tailwind CSS, NgRx, RxJS, D3.js, GraphQL, REST, WebSockets.
+**Programación de aplicaciones móviles:** Ionic con Angular, Dart/Flutter.
+**Programación IoT:** Dart/Flutter.
+
+**DevOps:** Linux, Windows (Server), Cloud (Google Cloud, AWS S3/Amplify, Netlify), Confluence, Jira, GitHub, Kubernetes, Docker, Jenkins, CI/CD.
+**Backend y datos:** Node.js, Firebase (Auth, Firestore, Realtime Database, Cloud Functions), MySQL, MongoDB.
+**Testing:** Jest, Jasmine.
+
+| Tecnología | Nivel (experto / sólido / intermedio / básico) | Años / contexto |
+|---|---|---|
+| Angular | `[COMPLETAR]` | AidPass; LAES (v18); este portafolio |
+| TypeScript / JavaScript | `[COMPLETAR]` | |
+| Flutter / Dart | `[COMPLETAR]` | Apps móviles e IoT en AidPass |
+| Ionic | `[COMPLETAR]` | First Responder, UlaLovers |
+| NgRx / RxJS | `[COMPLETAR]` | LAES |
+| Node.js | `[COMPLETAR]` | |
+| Firebase | `[COMPLETAR]` | Consentimiento Informado, Alert |
+| PrimeNG / Material / Tailwind / Bootstrap | `[COMPLETAR]` | |
+| Kubernetes / Docker / CI-CD | `[COMPLETAR]` | |
+| Google Cloud / AWS | `[COMPLETAR]` | |
+| MySQL / MongoDB | `[COMPLETAR]` | |
+
+**Opiniones técnicas** (para preguntas como "¿cómo manejas el estado en Angular?"):
+- Estado en Angular: `[COMPLETAR: p. ej. NgRx en LAES, cuándo Signals, cuándo servicios con RxJS, por qué]`
+- Arquitectura y organización de proyectos: `[COMPLETAR]`
+- Pruebas y calidad: `[COMPLETAR]`
+- Rendimiento: `[COMPLETAR]`
+- Liderazgo técnico (code review, mentoring, entregas, equipos remotos): `[COMPLETAR]`
+
+---
+
+## 5. Educación, cursos y certificaciones
+
+- **Instituto Universitario de Nuevas Profesiones** (Caracas, Venezuela), 2005–2008 — Técnico Superior Universitario (TSU) en Informática. **No completado.**
+  - El asistente responde con exactitud: estudios incompletos, con trayectoria profesional sólida. `[COMPLETAR: cómo quieres enmarcarlo]`
+
+**Certificaciones (CV):**
+- Google Play Academy — Store Listing Certificate
+- Responsive Web Design — freeCodeCamp (verificable en freeCodeCamp)
+- Angular (Basic) — HackerRank
+- Angular (Intermediate) — HackerRank
+- JavaScript — HackerRank
+
+**Cursos y certificados adicionales (portafolio):**
+- Angular 14, Dart, Ionic, JavaScript, Programación Lógica
+- Series de JavaScript en Grasshopper (Fundamentals I y II, Arrays, Animations)
+- Google Activate: introducción al desarrollo web/programación
+- ESET: Remote Administrator, Server Solutions, Sales SA
+- `[COMPLETAR: plataforma/año de cada uno si quieres que el asistente lo diga; hoy solo constan los nombres]`
+
+**Formación en curso:** `[COMPLETAR, si aplica]`
+
+<!-- internal: La página /education del portafolio solo muestra el título (sin contenido); los cursos y certificados se muestran en el home como imágenes (sin enlaces ni fechas). Los enlaces verificables son los de freeCodeCamp y HackerRank de la sección 10. -->
+
+---
+
+## 6. Reconocimientos y presencia pública
+
+- **Presentaciones** (sección "Presentaciones" del home, videos en YouTube):
+  - Lanzamiento Empresarial IESA 2010 (presentación): https://www.youtube.com/watch?v=ZVKmNJpmAZI
+  - Presentación en televisión de la iniciativa de emprendimiento CUIDATOS: https://www.youtube.com/watch?v=NXbJOZAfbZE
+  - `[COMPLETAR: contexto de cada presentación (fecha, lugar, tema), si quieres que el asistente lo cuente]`
+- Blog técnico en Hashnode (https://derwing.hashnode.dev/); perfil en Stack Overflow en español; perfil freelance en Workana
+- Más de 20 años de trayectoria y 2 empresas fundadas (según el portafolio) `[CONFIRMAR: nombres de las empresas fundadas, si quieres que se mencionen]`
+- `[COMPLETAR: charlas, publicaciones, open source, comunidad en LinkedIn]`
+
+---
+
+## 7. Recomendaciones de colegas (públicas en el portafolio)
+
+Son testimonios de terceros visibles en el portafolio. El asistente los menciona solo de forma general, sin nombres ni cargos. `[DECIDIR si pueden citarse con nombre]`
+
+- Cuatro colegas de distintos países y áreas lo recomiendan públicamente en el portafolio.
+- Destacan: responsabilidad en infraestructura y despliegues, deseo constante de aprender (paso de infraestructura a desarrollo web), manejo de la relación con clientes, altos estándares, liderazgo natural, mentoría, empatía, humildad, capacidad técnica, resolución de problemas y calidad humana.
+- Algunos trabajaron con él cerca de 5 años en DBAccess y casi 15 años en total; otros en la Universidad Marítima del Caribe.
+
+**Tema común:** aprendizaje continuo, transición de infraestructura a desarrollo, liderazgo y trato humano.
+
+---
+
+## 7b. Mi estación de trabajo y productos
+
+- El portafolio tiene una sección "Mi estación de trabajo" (en inglés "My Setup", en francés "Ma station de travail") con una foto del puesto de trabajo y una lista de productos recomendados (enlaces de afiliado de Amazon).
+- Esa sección está desactivada en el home actual (comentada con un TODO). No hay nombres de productos en el sitio ni en el código.
+- El asistente no recomienda ni describe productos ni enlaces de afiliados. `[COMPLETAR: lista de equipo (nombre de cada producto) y si quieres que el asistente hable de tu estación de trabajo]`
+
+---
+
+## 8. Idiomas
+
+- Español: nativo
+- Inglés: `[COMPLETAR: nivel que quieres comunicar]`
+- Portafolio disponible en español, inglés y francés (nota para la UI bilingüe del asistente).
+
+---
+
+## 9. Preguntas frecuentes (respuestas modelo)
+
+<!-- internal: Escribe aquí respuestas en tus propias palabras; el asistente las usará como referencia de contenido y de tono. -->
+
+- **¿Cuál es tu proyecto más difícil / más complejo con Angular?** `[COMPLETAR]`
+- **¿Por qué pasaste de infraestructura y operaciones al desarrollo?** `[COMPLETAR]` (tema recurrente en las recomendaciones)
+- **¿Cómo lideras un equipo multidisciplinario y remoto?** `[COMPLETAR]`
+- **¿Cuál ha sido tu mayor error técnico y qué aprendiste?** `[COMPLETAR]`
+- **¿Estás disponible / abierto a nuevas oportunidades?** `[COMPLETAR]`
+- **¿Qué esperas de un nuevo rol?** `[COMPLETAR]`
+
+---
+
+## 10. Contacto y enlaces
+
+<!-- internal: Estos enlaces los resuelve el servidor (tabla fija); el modelo no los escribe. Aquí solo se documentan. -->
+
+- **Correo:** derwing.medina@gmail.com (CV)
+- **WhatsApp / teléfono:** no se incluyen en el asistente (decisión del dueño).
+- **LinkedIn:** https://www.linkedin.com/in/derwing/
+- **GitHub:** https://github.com/derwing
+- **Stack Overflow (es):** https://es.stackoverflow.com/users/95150/derwing-medina
+- **Blog (Hashnode):** https://derwing.hashnode.dev/
+- **Workana:** perfil freelance `[CONFIRMAR si sigue activo]`
+- **freeCodeCamp:** https://www.freecodecamp.org/certification/derwing/responsive-web-design
+- **HackerRank:** `[COMPLETAR URL]`
+- **Twitter/X:** https://twitter.com/derwing (enlazado en el home) `[CONFIRMAR si sigue activo]`
+- **Portafolio:** https://derwing-portfolio.netlify.app/
+- **Rutas de la versión clásica del portafolio:** `/home` (presentación, áreas de trabajo, experiencia, proyectos, cursos, recomendaciones y presentaciones), `/education` (sin contenido todavía) y `/projects` (marcador de posición sin contenido).
+- **CV (descarga):** `[COMPLETAR URL del PDF]`
+
+---
+
+## 11. Temas de los que el asistente no habla
+
+Si el visitante pregunta por alguno de estos temas, el asistente responde que no comparte esa información y ofrece hablar de mi experiencia, proyectos o contacto profesional:
+
+`[CONFIRMAR: la lista de temas prohibidos (Forbidden_Zone) está pendiente de revisión y aprobación del dueño]`
+
+- Salario o expectativas salariales.
+- Datos familiares (más allá de que la familia es lo más importante para mí).
+- Situación migratoria.
+- Números de documentos y direcciones personales.
+- Información financiera y datos médicos.
+- Detalles confidenciales de clientes o contratos, incluidos datos internos de usuarios o pacientes de AidPass.
+
+---
+
+## 12. Cosas que el asistente NO debe afirmar
+
+- Habilidades o tecnologías no listadas en la sección 4. No debe afirmar niveles de dominio mientras estén sin completar.
+- Títulos universitarios completados.
+- Cifras, resultados o descripciones de proyectos que no estén escritos aquí.
+- Experiencia en empresas que no aparezcan en la sección 2.
+- Que él es una persona en vivo: el asistente es una IA.
+
+---
+
+## 13. Discrepancias detectadas entre fuentes (resolver y borrar esta sección)
+
+1. `[CONFIRMAR]` **Inicio en AidPass:** noviembre 2019 (portafolio) vs diciembre 2019 (CV).
+2. `[CONFIRMAR]` **Cargo en AidPass:** "Líder técnico" (portafolio es), "Technical leader & Developer" (portafolio en), "Responsable technique" (portafolio fr) vs "Frontend Developer / Team Lead" (CV).
+3. `[CONFIRMAR]` **Cargo en ConexVen:** "Director de Operaciones" (portafolio es y descripción del CV), "Chief Operating Officer" (portafolio en), "Responsable des opérations" (portafolio fr) vs "Operating Officer" (título del CV).
+4. `[CONFIRMAR]` **Años de experiencia:** "más de 20" (portafolio) vs 1999 como inicio (CV) → más de 25.
+5. **Enlaces de Google Play** del portafolio llevan una coma mal puesta (`apps/,details`); en este archivo ya están corregidos, pero hay que corregirlos también en `latest-projects.component.ts`. Que "Alert for Watch" use el mismo enlace que "Alert" es correcto.
+6. **Stack:** resuelto. La sección 4 refleja la decisión del dueño (Stack principal y "También he usado en proyectos").
+7. `[CONFIRMAR]` **Zona prohibida (sección 11):** lista pendiente de aprobación del dueño.
+8. `[CONFIRMAR]` **Enlace de Universidad Marítima del Caribe:** el portafolio usa `http://umc.edu.ve/`; la Link_Table solo admite `https`.
+9. **Contenido que el CV no recoge pero el portafolio sí:** proyectos LAES, Consentimiento Informado, Finanzas con AI, First Responder, UlaLovers y los cursos ESET/Grasshopper (ya integrados aquí).

@@ -1,0 +1,48 @@
+<ng-template #inline let-nodes>
+  @for (node of nodes; track $index) {
+    @switch (node.kind) {
+      @case ('text') {
+        <ng-container>{{ node.value }}</ng-container>
+      }
+      @case ('strong') {
+        <strong><ng-container *ngTemplateOutlet="inline; context: { $implicit: node.children }" /></strong>
+      }
+      @case ('em') {
+        <em><ng-container *ngTemplateOutlet="inline; context: { $implicit: node.children }" /></em>
+      }
+      @case ('link') {
+        @if (safeHref(node.href); as href) {
+          <a [href]="href" target="_blank" rel="noopener noreferrer" class="md-link">
+            <ng-container *ngTemplateOutlet="inline; context: { $implicit: node.children }" />
+            <span class="sr-only"> ({{ 'chat.a11y.new-tab' | translate }})</span>
+          </a>
+        } @else {
+          <ng-container *ngTemplateOutlet="inline; context: { $implicit: node.children }" />
+        }
+      }
+    }
+  }
+</ng-template>
+
+@for (block of nodes(); track $index) {
+  @switch (block.kind) {
+    @case ('paragraph') {
+      <p><ng-container *ngTemplateOutlet="inline; context: { $implicit: block.children }" /></p>
+    }
+    @case ('list') {
+      @if (block.ordered) {
+        <ol>
+          @for (item of block.items; track $index) {
+            <li><ng-container *ngTemplateOutlet="inline; context: { $implicit: item }" /></li>
+          }
+        </ol>
+      } @else {
+        <ul>
+          @for (item of block.items; track $index) {
+            <li><ng-container *ngTemplateOutlet="inline; context: { $implicit: item }" /></li>
+          }
+        </ul>
+      }
+    }
+  }
+}

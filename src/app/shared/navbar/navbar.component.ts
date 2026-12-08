@@ -39,7 +39,7 @@ export class NavbarComponent implements OnInit, DoCheck {
       {
         label: this.titleCasePipe.transform(this.translate.instant('navbar.menu.home')),
         icon: 'pi pi-fw pi-home',
-        routerLink: 'home'
+        routerLink: '/home'
       },
       {
         label: this.titleCasePipe.transform(this.translate.instant('navbar.menu.projects')),

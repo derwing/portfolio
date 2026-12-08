@@ -1,0 +1,22 @@
+@if (project(); as p) {
+  <section class="chat-card" [attr.aria-label]="p.name">
+    <i class="pi pi-folder-open chat-card__icon" aria-hidden="true"></i>
+    <div class="chat-card__body">
+      <h3 class="chat-card__title">{{ p.name }}</h3>
+      <p class="chat-card__text">{{ p.description }}</p>
+      @if (p.stack.length > 0) {
+        <ul class="chat-card__tags">
+          @for (tech of p.stack; track tech) {
+            <li class="chat-card__tag">{{ tech }}</li>
+          }
+        </ul>
+      }
+      @if (href(); as url) {
+        <a class="chat-card__link" [href]="url" target="_blank" rel="noopener noreferrer">
+          {{ 'chat.cards.project.open' | translate }} {{ p.name }}
+          <span class="chat-card__sr">{{ 'chat.a11y.new-tab' | translate }}</span>
+        </a>
+      }
+    </div>
+  </section>
+}

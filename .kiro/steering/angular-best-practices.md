@@ -4,7 +4,7 @@ fileMatchPattern: "src/**/*.{ts,html}"
 ---
 # Angular 21: buenas prácticas
 
-El proyecto usa Angular **21.2.x** con NgModules (componentes existentes con `standalone: false`) y zone.js. Estas reglas aplican a código nuevo; no migrar el código existente sin que el dueño lo pida.
+El proyecto usa Angular **21.2.x** con NgModules (componentes existentes con `standalone: false`) y zone.js. El chat (`src/app/pages/chat/`) sigue estas reglas: standalone + OnPush + signals + control flow (`@if/@for` con `track`) + `inject()`. Estas reglas aplican a código nuevo; no migrar el código existente sin que el dueño lo pida.
 
 ## Reglas para código nuevo
 1. **Standalone** para componentes, directivas y pipes nuevos (por defecto en v19+, no hace falta `standalone: true`):
@@ -18,7 +18,7 @@ El proyecto usa Angular **21.2.x** con NgModules (componentes existentes con `st
    ```
 4. `inject()` en lugar de constructor para dependencias nuevas (`private readonly http = inject(HttpClient);`).
 5. Tipar todo: sin `any`; formularios con **typed forms** (`FormControl<string>`, `NonNullableFormBuilder`).
-6. Plantillas existentes usan `*ngFor`/`*ngIf`; mantener ese estilo en ellas. En componentes nuevos se permiten `@if/@for` (con `track`) y `signal()`. No convertir las plantillas actuales sin pedirlo.
+6. Plantillas existentes usan `*ngFor`/`*ngIf`; mantener ese estilo en ellas. En componentes nuevos usar `@if/@for` (con `track`), `signal()`/`computed()` y `input()`/`output()`. No convertir las plantillas actuales sin pedirlo.
 7. Evitar `subscribe` manual. Preferir `async` pipe; si es inevitable, cancelar con `takeUntil(this.destroy$)` y `ngOnDestroy` (o `takeUntilDestroyed` de `@angular/core/rxjs-interop`).
 8. Cero lógica pesada en plantillas: no llamar métodos en bindings; usar pipes puros o propiedades.
 9. Servicios `providedIn: 'root'`, sin estado mutable público: encapsular en `BehaviorSubject` privado y exponer `asObservable()`.

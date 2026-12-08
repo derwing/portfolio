@@ -1,0 +1,33 @@
+:host {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 0.75rem;
+}
+
+:host > :last-child {
+  margin-bottom: 0;
+}
+
+ul,
+ol {
+  padding-left: 1.5rem;
+}
+
+.md-link {
+  color: var(--p-primary-color);
+  text-decoration: underline;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

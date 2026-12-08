@@ -87,6 +87,10 @@
     "projects": {
       "title": "Proyectos | Derwing Medina",
       "description": "Proyectos de software seleccionados de Derwing Medina, desarrollador de software."
+    },
+    "chat": {
+      "title": "Derwing Medina | Asistente de IA del portafolio",
+      "description": "Habla con el asistente de IA de Derwing Medina, desarrollador de software: pregunta por su experiencia, proyectos y estudios, o descarga su CV."
     }
   },
   "a11y": {
@@ -108,5 +112,125 @@
     "typescript-logo": "Logo de TypeScript",
     "setup": "Puesto de trabajo del desarrollador",
     "linkedin-logo": "Logo de LinkedIn"
+  },
+  "chat": {
+    "header": {
+      "name": "Derwing Medina",
+      "role": "Desarrollador de software"
+    },
+    "about": "Derwing Medina es desarrollador de software. Este asistente de IA responde por él sobre su experiencia, sus trabajos, sus estudios y sus proyectos, y puede entregar su CV.",
+    "welcome": "Hola, soy Derwing Medina (bueno, su cerebro clonado: un asistente de IA que habla por él). Pregúntame por mi experiencia, los trabajos que he tenido, mis estudios, o pídeme mi CV actualizado.",
+    "chips": {
+      "0": "¿Cuál es tu proyecto más complejo con Angular?",
+      "1": "¿Cuáles son tus tecnologías principales?",
+      "2": "¿Cómo manejas el estado en Angular?",
+      "3": "Quiero descargar tu CV"
+    },
+    "input": {
+      "label": "Escribe tu pregunta",
+      "placeholder": "Pregúntame algo sobre mi experiencia",
+      "remaining": "Quedan {{count}} caracteres",
+      "send": "Enviar mensaje",
+      "stop": "Detener respuesta"
+    },
+    "actions": {
+      "regenerate": "Regenerar respuesta",
+      "new": "Nueva conversación"
+    },
+    "feedback": {
+      "up": "Respuesta útil",
+      "down": "Respuesta no útil"
+    },
+    "thinking": "Pensando…",
+    "remaining": "Te quedan {{count}} mensajes hoy",
+    "cards": {
+      "cv": {
+        "title": "Mi CV",
+        "download": "Descargar CV"
+      },
+      "contact": {
+        "title": "Contacto",
+        "email": "Enviar un correo",
+        "linkedin": "Perfil de LinkedIn",
+        "github": "Perfil de GitHub"
+      },
+      "project": {
+        "open": "Abrir"
+      }
+    },
+    "projects": {
+      "aidpass-web": {
+        "name": "AidPass (plataforma web)",
+        "description": "Plataforma web de AidPass.",
+        "stack": ["Angular", "Angular Material"]
+      },
+      "aidpass-alert": {
+        "name": "AidPass Alert",
+        "description": "App móvil para enviar alertas de emergencia médica a seres queridos.",
+        "stack": ["Flutter", "Dart"]
+      },
+      "aidpass-alert-watch": {
+        "name": "AidPass Alert for Watch",
+        "description": "Versión para smartwatch de las alertas de emergencia médica.",
+        "stack": ["Flutter", "Dart"]
+      },
+      "aidpass-first-responder": {
+        "name": "First Responder (AidPass)",
+        "description": "App móvil de AidPass para primeros respondientes.",
+        "stack": ["Ionic"]
+      },
+      "laes": {
+        "name": "LAES",
+        "description": "Aplicación web con manejo de estado centralizado.",
+        "stack": ["Angular 18", "TailwindCSS", "NgRx"]
+      },
+      "consentimiento-informado": {
+        "name": "Consentimiento Informado",
+        "description": "Aplicación web de consentimiento informado.",
+        "stack": ["Angular 18", "PrimeNG 18", "Firebase"]
+      },
+      "finanzas-ai": {
+        "name": "Finanzas con AI",
+        "description": "Aplicación web de finanzas personales con IA.",
+        "stack": ["Angular 18", "AI", "PrimeNG", "TailwindCSS"]
+      },
+      "ulalovers": {
+        "name": "UlaLovers",
+        "description": "Aplicación web construida con Ionic.",
+        "stack": ["Ionic", "REST API"]
+      },
+      "romulo-betancourt": {
+        "name": "Rómulo Betancourt",
+        "description": "Sitio web de un instituto educativo.",
+        "stack": ["WordPress"]
+      },
+      "gift-app": {
+        "name": "GiftApp",
+        "description": "Aplicación web de regalos.",
+        "stack": ["Angular", "REST API"]
+      }
+    },
+    "errors": {
+      "rate-limit": "Has enviado muchos mensajes seguidos. Espera un momento e inténtalo de nuevo.",
+      "rate-limit-wait": "Has enviado muchos mensajes seguidos. Inténtalo de nuevo en {{seconds}} s.",
+      "unavailable": "El asistente no está disponible ahora mismo. Puedes ver mi portafolio clásico mientras tanto.",
+      "disabled": "El asistente está desactivado temporalmente. Puedes ver mi portafolio clásico.",
+      "cap-reached": "El asistente ha alcanzado su límite de uso por hoy. Vuelve más tarde o consulta mi portafolio clásico.",
+      "forbidden": "No se pudo validar el origen de la petición. Recarga la página o consulta mi portafolio clásico.",
+      "network": "No hay conexión con el asistente. Revisa tu red e inténtalo de nuevo.",
+      "interrupted": "La respuesta se interrumpió antes de terminar. Puedes volver a generarla.",
+      "upstream": "El asistente tuvo un problema al responder. Inténtalo de nuevo en unos momentos.",
+      "blocked": "No puedo responder a eso. Prueba a reformular la pregunta o consulta mi experiencia, proyectos o estudios.",
+      "invalid": "No pude procesar ese mensaje. Revisa que no esté vacío ni supere los 500 caracteres.",
+      "retry": "Reintentar"
+    },
+    "footer": {
+      "classic": "Ver el portafolio clásico"
+    },
+    "privacy": "Soy una IA. Guardo una muestra anónima de algunas preguntas para mejorar el asistente. Tus mensajes (máximo 500 caracteres) se envían a Google (Gemini API, nivel gratuito), que puede usarlos para mejorar sus productos, y revisores humanos pueden leerlos. No escribas datos personales.",
+    "a11y": {
+      "skip": "Saltar al chat",
+      "new-tab": "(se abre en una pestaña nueva)"
+    }
   }
 }

@@ -3,6 +3,11 @@ import { NavbarComponent } from './shared/navbar/navbar.component';
 import { TESTING_IMPORTS, TESTING_PROVIDERS } from '../testing/testing-providers';
 import { AppComponent } from './app.component';
 import { TranslateService } from '@ngx-translate/core';
+import { Component } from '@angular/core';
+import { Router, provideRouter } from '@angular/router';
+
+@Component({ template: '', standalone: true })
+class DummyComponent {}
 
 describe('AppComponent', () => {
   beforeEach(async () => {
@@ -11,7 +16,13 @@ describe('AppComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [AppComponent, NavbarComponent],
       imports: TESTING_IMPORTS,
-      providers: TESTING_PROVIDERS
+      providers: [
+        ...TESTING_PROVIDERS,
+        provideRouter([
+          { path: '', pathMatch: 'full', component: DummyComponent, data: { hideNavbar: true } },
+          { path: 'home', component: DummyComponent }
+        ])
+      ]
     }).compileComponents();
   });
 
@@ -35,6 +46,21 @@ describe('AppComponent', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).querySelector('app-navbar')).not.toBeNull();
+  });
+
+  it('hides the navbar on routes with hideNavbar and shows it elsewhere', async () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    const router = TestBed.inject(Router);
+    const el = fixture.nativeElement as HTMLElement;
+    await router.navigateByUrl('/');
+    fixture.detectChanges();
+    expect(el.querySelector('app-navbar')).toBeNull();
+    expect(el.querySelector('main#main')).not.toBeNull();
+    expect(el.querySelector('.skip-link')).not.toBeNull();
+    await router.navigateByUrl('/home');
+    fixture.detectChanges();
+    expect(el.querySelector('app-navbar')).not.toBeNull();
+    expect(el.querySelector('main#main')).not.toBeNull();
   });
 
   it('should enable dark mode when the stored theme is lara-dark', () => {

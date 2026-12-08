@@ -1,0 +1,18 @@
+<div class="log" role="log" aria-live="off" [attr.aria-busy]="isStreaming()">
+  @for (message of messages(); track message.id; let last = $last) {
+    <app-message-bubble [message]="message" [isLast]="last" (regenerate)="regenerate.emit()">
+      @if (actionsTemplate(); as tpl) {
+        <ng-container bubbleActions>
+          <ng-container *ngTemplateOutlet="tpl; context: { $implicit: message }" />
+        </ng-container>
+      }
+      @if (feedbackTemplate(); as tpl) {
+        <ng-container bubbleFeedback>
+          <ng-container *ngTemplateOutlet="tpl; context: { $implicit: message }" />
+        </ng-container>
+      }
+    </app-message-bubble>
+  }
+  <div #anchor class="anchor"></div>
+</div>
+<div class="sr-only" aria-live="polite" aria-atomic="true">{{ announcement() }}</div>

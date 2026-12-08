@@ -7,9 +7,13 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "lint": "eslint \"src/**/*.{ts,html}\"",
+    "lint": "eslint --no-error-on-unmatched-pattern \"src/**/*.{ts,html}\" \"netlify/**/*.{ts,mts}\"",
+    "test:server": "vitest run --coverage",
+    "eval": "node netlify/evaluation/run-eval.mts",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "pending:checklist": "node scripts/pending-checklist.mjs",
+    "check:bundle": "node scripts/check-bundle-secrets.mjs"
   },
   "private": true,
   "engines": {
@@ -25,6 +29,8 @@
     "@angular/platform-browser": "^21.2.27",
     "@angular/platform-browser-dynamic": "^21.2.27",
     "@angular/router": "^21.2.27",
+    "@google/genai": "^3.8.0",
+    "@netlify/blobs": "^11.1.12",
     "@ngx-translate/core": "^16.0.4",
     "@ngx-translate/http-loader": "^16.0.1",
     "@primeuix/themes": "^2.0.3",
@@ -39,9 +45,12 @@
     "@angular-devkit/build-angular": "^21.2.32",
     "@angular/cli": "~21.2.32",
     "@angular/compiler-cli": "^21.2.27",
+    "@netlify/functions": "^6.2.0",
     "@types/jasmine": "~4.3.5",
+    "@vitest/coverage-v8": "^5.1.2",
     "angular-eslint": "^21.4.0",
     "eslint": "^9.39.5",
+    "fast-check": "^4.11.0",
     "jasmine-core": "~4.6.0",
     "karma": "~6.4.2",
     "karma-chrome-launcher": "~3.2.0",
@@ -50,6 +59,7 @@
     "karma-jasmine-html-reporter": "~2.1.0",
     "prettier": "^3.10.2",
     "typescript": "~5.9.3",
-    "typescript-eslint": "^8.75.0"
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
   }
 }

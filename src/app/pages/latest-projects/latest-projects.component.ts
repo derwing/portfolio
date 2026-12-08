@@ -57,7 +57,7 @@ export class LatestProjectsComponent implements DoCheck {
       img: 'aidPass-alert.webp',
       imgWidth: 150,
       imgHeight: 100,
-      link: 'https://play.google.com/store/apps/,details?id=com.aidpass.alertapp&pli=1',
+      link: 'https://play.google.com/store/apps/details?id=com.aidpass.alertapp&pli=1',
       title: 'Mobile APP Flutter'
     },
     {
@@ -66,7 +66,7 @@ export class LatestProjectsComponent implements DoCheck {
       img: 'aidpass_alert_Watch.webp',
       imgWidth: 150,
       imgHeight: 100,
-      link: 'https://play.google.com/store/apps/,details?id=com.aidpass.alertapp&pli=1',
+      link: 'https://play.google.com/store/apps/details?id=com.aidpass.alertapp&pli=1',
       title: 'Mobile APP Flutter'
     },
     {
@@ -75,7 +75,7 @@ export class LatestProjectsComponent implements DoCheck {
       img: 'firstresponder-ios.webp',
       imgWidth: 150,
       imgHeight: 100,
-      link: 'https://play.google.com/store/apps/,details?id=app.aidpass.firstresponder',
+      link: 'https://play.google.com/store/apps/details?id=app.aidpass.firstresponder',
       title: 'Mobile APP Ionic'
     },
     {

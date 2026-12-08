@@ -66,7 +66,7 @@ export class SeoService {
       key = route.data['seoKey'] ?? key;
       route = route.firstChild;
     }
-    return key === 'education' || key === 'projects' ? key : 'home';
+    return key === 'chat' || key === 'education' || key === 'projects' ? key : 'home';
   }
 
   private setCanonical(url: string): void {

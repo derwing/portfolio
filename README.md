@@ -35,3 +35,96 @@ Los textos visibles van en `src/assets/i18n/*.json` (en, es y fr siempre juntos)
 
 ## Despliegue (Netlify)
 `netlify.toml` define build `npm run build`, publish `dist/portfolio`, `NODE_VERSION = "22"`, `NPM_FLAGS = "--legacy-peer-deps"` y el redirect SPA `/* -> /index.html 200`. Cada PR genera un deploy preview y el merge a `main` despliega a producción.
+
+## Asistente de IA
+`/` es un chat con un asistente que responde sobre el perfil de Derwing (experiencia, proyectos, estudios, contacto, CV). `/home` es el sitio clásico (hero, experiencia, proyectos, cursos, recomendaciones); `/education` y `/projects` siguen igual. El chat está en un chunk lazy y no sube el presupuesto `initial`.
+
+### Arquitectura
+```
+Navegador (Angular SPA, src/app/pages/chat, contrato en src/shared/chat-contract)
+   │  fetch + SSE
+   ▼
+Netlify Functions v2 (netlify/functions)   /api/chat · /api/status · /api/feedback
+   │                                        cleanup (programada, @daily)
+   ├── Gemini API (@google/genai, solo en el servidor)
+   └── Netlify Blobs (contadores, flag de apagado, muestras, métricas)
+```
+- `/api/chat` valida origen y contrato, aplica Kill_Switch, límites por IP hasheada y Global_Cap, llama a Gemini y emite la respuesta por SSE. Las URLs de las tarjetas (proyecto, CV, contacto) salen de la Link_Table (`netlify/lib/link-table.ts`), nunca del modelo.
+- `/api/status` indica si el chat está activo y si se alcanzó el cap. `/api/feedback` recibe 👍/👎.
+- El conocimiento del asistente vive en `src/resources/knowledge.md`. Se incluye en las funciones con `included_files` y no entra al bundle del cliente.
+
+### Variables de entorno
+Se definen en el panel de Netlify con ámbito **Functions** (las de `netlify.toml` solo existen en el build). Los valores inválidos o ausentes caen al default. No pongas valores reales en el repo.
+
+| Variable | Descripción | Default | Secreto |
+|---|---|---|---|
+| `GEMINI_API_KEY` | Clave de Gemini API | ninguno (obligatoria) | Sí |
+| `CHAT_IP_SALT` | Sal del HMAC con que se hashea la IP | ninguno (obligatoria) | Sí |
+| `CHAT_ENABLED` | Kill_Switch por entorno: el chat solo funciona con `true` | `false` | No |
+| `GEMINI_MODEL` | Modelo de Gemini | `gemini-3.5-flash-lite` | No |
+| `GEMINI_MAX_OUTPUT_TOKENS` | Tokens de salida máximos | `600` | No |
+| `GEMINI_THINKING_LEVEL` | Razonamiento: `MINIMAL`, `LOW`, `MEDIUM` o `HIGH` | `MINIMAL` | No |
+| `GEMINI_TIMEOUT_MS` | Tiempo máximo de la llamada a Gemini (ms) | `25000` | No |
+| `ALLOWED_ORIGINS` | Orígenes permitidos, separados por coma (`https` o `http://localhost`) | `https://derwing-portfolio.netlify.app` | No |
+| `ALLOW_PREVIEW_ORIGINS` | Acepta `https://*--derwing-portfolio.netlify.app` (deploy previews) | `false` | No |
+| `RATE_SHORT_MAX` | Peticiones por IP en la ventana corta | `15` | No |
+| `RATE_SHORT_WINDOW_SECONDS` | Duración de la ventana corta (s) | `300` | No |
+| `RATE_DAILY_MAX` | Peticiones por IP al día | `60` | No |
+| `GLOBAL_DAILY_CAP` | Peticiones totales al día (Global_Cap); avisa en logs al 80 % | `200` | No |
+| `QUESTION_SAMPLE_RATE` | Fracción de preguntas que se guardan como muestra (0 a 1) | `0.2` | No |
+| `RETENTION_COUNTERS_DAYS` | Retención de contadores (días) | `2` | No |
+| `RETENTION_SAMPLES_DAYS` | Retención de muestras (días) | `30` | No |
+| `RETENTION_METRICS_DAYS` | Retención de métricas (días) | `90` | No |
+| `TURNSTILE_SECRET` | Reservada para la fase 2 (Turnstile). Hoy solo se lee como booleano, no se exige token | vacío | Sí |
+
+Genera la sal con `openssl rand -hex 32`. Cambiarla reinicia los límites por IP.
+
+### Ejecución local
+```bash
+nvm use 22                  # el backend se desarrolla y prueba con Node 22
+# crea .env en la raíz (ignorado por git) con:
+#   GEMINI_API_KEY=<tu clave>
+#   CHAT_IP_SALT=<salida de openssl rand -hex 32>
+#   CHAT_ENABLED=true
+#   ALLOWED_ORIGINS=http://localhost:8888
+npx netlify-cli dev         # sirve Angular (4200) y las funciones en http://localhost:8888
+```
+Sin `ALLOWED_ORIGINS` solo se acepta el origen de producción, así que una petición con `Origin: http://localhost:8888` recibe 403. Con la variable definida, solo se aceptan `https://` y `http://localhost` (cualquier puerto); el valor reemplaza al default, no se suma.
+
+Deploy previews: tienen otro origen (`https://deploy-preview-N--derwing-portfolio.netlify.app`). Para usar el chat en ellos, define `ALLOW_PREVIEW_ORIGINS=true` con ámbito Functions solo en el contexto deploy-preview (el default es `false`) y, si quieres el chat activo, `CHAT_ENABLED=true` en ese mismo contexto (en previews queda apagado por defecto).
+
+Para probar solo las funciones sin Angular: `npx netlify-cli dev --offline --dir src/assets --command 'sleep 100000' --skip-wait-port`. Los Blobs locales no son atómicos bajo concurrencia (spike S4): no sirven para validar la exactitud de los contadores.
+
+### Comandos del asistente
+```bash
+npm run test:server         # Vitest del backend, con cobertura (Node 22)
+npm run build && npm run check:bundle   # falla si el bundle contiene secretos, el SDK o texto de knowledge.md/System_Instruction
+npm run pending:checklist   # lista los Pending_Marker de knowledge.md con línea y sección
+```
+
+### Mantener `knowledge.md`
+- Es la única fuente del asistente. Se filtra al cargarse: se quitan el bloque de instrucciones de uso, la sección de discrepancias y las notas internas.
+- Notas internas: `<!-- internal: ... -->` o líneas `> [INTERNAL] ...`. Nunca llegan al modelo.
+- Pending_Markers: `[COMPLETAR]` (dato que falta), `[CONFIRMAR]` (fuentes discrepan, se anotan ambos valores) y `[DECIDIR]`. El asistente responde que no tiene ese dato. Se resuelven con `npm run pending:checklist`.
+- Los ids de proyecto (`#### id: ...`, sección 3) deben coincidir con los de la Link_Table y con `chat.projects.<id>.*` en i18n. Si añades o renombras un proyecto, actualiza los tres; `link-table.spec.ts` comprueba la coincidencia con `knowledge.md`.
+- Riesgo de divergencia: `knowledge.md` y `src/assets/i18n/*.json` contienen los mismos datos escritos a mano. Al cambiar experiencia, proyectos, cursos o enlaces, actualiza ambos.
+- Tamaño máximo tras el filtrado: 60 000 caracteres.
+
+### Kill_Switch
+El chat está activo solo si `CHAT_ENABLED=true` **y** el flag de Blobs no vale `off`. Si Blobs falla, el chat se considera apagado. La API responde 503 `CHAT_DISABLED` y la página ofrece el enlace a `/home`.
+- Inmediato (el flag se cachea hasta 30 s por instancia):
+  ```bash
+  npx netlify-cli blobs:set chat-flags kill-switch off   # apagar
+  npx netlify-cli blobs:delete chat-flags kill-switch    # volver a depender solo de CHAT_ENABLED
+  ```
+  Requiere la CLI enlazada al sitio (`netlify link`). En deploy previews y branch deploys las tiendas llevan el prefijo del contexto (p. ej. `deploy-preview-chat-flags`).
+- Con redeploy: `CHAT_ENABLED=false` en el panel de Netlify.
+
+### Retención y privacidad
+- Muestras de preguntas (`QUESTION_SAMPLE_RATE`): anónimas, sin IP ni cabeceras, texto de hasta 500 caracteres. Los logs no incluyen texto de mensajes, IP ni hash.
+- La IP solo se usa como HMAC con `CHAT_IP_SALT` para los límites.
+- `cleanup` se ejecuta a diario y borra contadores (2 días), muestras (30) y métricas (90) por la fecha de la clave. Solo corre en producción: las Scheduled Functions no se ejecutan en previews, y la función ignora cualquier contexto distinto de `production`.
+- La página muestra un aviso de privacidad. Con el nivel gratuito de la Gemini API, Google puede usar los mensajes para mejorar sus productos y revisarlos de forma humana. Los visitantes no deben escribir datos personales.
+
+### Antes de publicar
+No se hace merge a `main` hasta cerrar la Pending_Checklist: cada `[COMPLETAR]`, `[CONFIRMAR]` y `[DECIDIR]` de `knowledge.md` debe resolverse o aceptarse de forma explícita por el dueño (`npm run pending:checklist`). Antes del merge también: `npm run lint`, `npm run format:check`, `npm test`, `npm run test:server`, `npm run build` y `npm run check:bundle`.

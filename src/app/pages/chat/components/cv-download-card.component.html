@@ -1,0 +1,12 @@
+<section class="chat-card" [attr.aria-label]="'chat.cards.cv.title' | translate">
+  <i class="pi pi-file-pdf chat-card__icon" aria-hidden="true"></i>
+  <div class="chat-card__body">
+    <h3 class="chat-card__title">{{ 'chat.cards.cv.title' | translate }}</h3>
+    @if (href(); as url) {
+      <a class="chat-card__link" [href]="url" target="_blank" rel="noopener noreferrer">
+        {{ 'chat.cards.cv.download' | translate }}
+        <span class="chat-card__sr">{{ 'chat.a11y.new-tab' | translate }}</span>
+      </a>
+    }
+  </div>
+</section>
