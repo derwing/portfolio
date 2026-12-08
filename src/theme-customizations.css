@@ -1,5 +1,5 @@
 /* PrimeFlex 3 compatibility: maps legacy theme variables to PrimeNG 18 design tokens (--p-*). */
-:root {
+:root, body.dark-mode {
     --blue-50: var(--p-blue-50);
     --blue-100: var(--p-blue-100);
     --blue-200: var(--p-blue-200);
@@ -145,7 +145,7 @@
     --primary-color-text: var(--p-primary-contrast-color);
     --text-color: var(--p-text-color);
     --text-color-secondary: var(--p-text-muted-color);
-    --surface-ground: var(--p-content-background);
+    --surface-ground: var(--p-surface-100);
     --surface-section: var(--p-content-background);
     --surface-card: var(--p-content-background);
     --surface-overlay: var(--p-content-background);
@@ -156,4 +156,59 @@
 
 .p-component {
     font-family: 'Sono', sans-serif;
+}
+
+/* Recomendation photo animations */
+
+:root {
+    --viva-magenta: var(--cyan-500);
+    --viva-purple: #dbda8f;
+}
+
+@property --a {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 90deg;
+}
+
+.gradient {
+    --size: 4.5rem;
+    width: var(--size);
+    height: var(--size);
+    padding: 0.25rem;
+    border-radius: 50%;
+    background: linear-gradient(var(--a), var(--viva-magenta), var(--viva-purple));
+    animation: animation 2s linear infinite;
+    margin-top: -26px
+}
+
+.gradient img {
+    width: 100%;
+    border-radius: 50%;
+    border: 0.5rem solid var(--bg);
+}
+
+@keyframes animation {
+    from {
+        --a: 0deg;
+    }
+    to {
+        --a: 360deg;
+    }
+}
+body {
+    color: var(--text-color);
+}
+body.dark-mode {
+    --surface-ground: var(--p-surface-900);
+}
+.p-carousel .p-carousel-indicator-button {
+    width: 2rem !important;
+    height: 0.5rem !important;
+    border-radius: 0 !important;
+}
+body.dark-mode .p-menubar {
+    --p-menubar-item-color: var(--p-text-color);
+    --p-menubar-item-icon-color: var(--p-text-muted-color);
+    --p-menubar-submenu-icon-color: var(--p-text-muted-color);
 }
