@@ -8,7 +8,7 @@ import { Component, DoCheck } from '@angular/core';
     standalone: false
 })
 export class LatestCoursesComponent implements DoCheck {
-  darkMode: boolean = false;
+  darkMode = false;
 
   latesCourses = [
     {
@@ -97,9 +97,9 @@ export class LatestCoursesComponent implements DoCheck {
     },
   ]
 
-  display: boolean = false;
-  activeCourse: string = '';
-  activeCourseName: string = '';
+  display = false;
+  activeCourse = '';
+  activeCourseName = '';
 
   responsiveOptions;
 

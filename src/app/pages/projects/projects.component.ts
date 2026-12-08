@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
     selector: 'app-projects',
@@ -6,11 +6,5 @@ import { Component, OnInit } from '@angular/core';
     styleUrls: ['./projects.component.scss'],
     standalone: false
 })
-export class ProjectsComponent implements OnInit {
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
+export class ProjectsComponent {
 }

@@ -1,5 +1,5 @@
 import { TranslateService } from '@ngx-translate/core';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, DoCheck } from '@angular/core';
 
 import { PrimeIcons } from "primeng/api";
 
@@ -9,9 +9,9 @@ import { PrimeIcons } from "primeng/api";
     styleUrls: ['./work-experience.component.scss'],
     standalone: false
 })
-export class WorkExperienceComponent implements OnInit {
+export class WorkExperienceComponent implements OnInit, DoCheck {
   workExperiences = [{}];
-  lang: string = '';
+  lang = '';
 
 
   constructor(private translate: TranslateService) { }

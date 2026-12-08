@@ -15,7 +15,7 @@
                         <p-header>
                             <span [ngClass]="{'text-white': darkMode, 'text-blue-700': !darkMode}">{{project.name}} <i [ngClass]="project.icon"></i> </span>
                         </p-header>
-                        <img [src]="'../../../assets/images/projects/' + project.img" class="company-logo border-round p-1 shadow-4 mt-2" [height]="project.imgHeight" [title]="project.title">
+                        <img [src]="'../../../assets/images/projects/' + project.img" class="company-logo border-round p-1 shadow-4 mt-2" [height]="project.imgHeight" [title]="project.title" [alt]="project.name">
                         <br>
                         <small>{{project.title | titlecase }}</small>
                     </p-card>
@@ -30,7 +30,7 @@
                         <p-header>
                             <span [ngClass]="{'text-white': darkMode, 'text-blue-700': !darkMode}">{{project.name}} <i [ngClass]="project.icon"></i> </span>
                         </p-header>
-                        <img [src]="'../../../assets/images/projects/' + project.img" class="company-logo border-round p-1 shadow-4 mt-2" [height]="project.imgHeight">
+                        <img [src]="'../../../assets/images/projects/' + project.img" class="company-logo border-round p-1 shadow-4 mt-2" [height]="project.imgHeight" [alt]="project.name">
                     </p-card>
                 </a>
             </ng-template>

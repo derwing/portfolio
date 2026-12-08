@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
     selector: 'app-work-areas',
@@ -6,11 +6,5 @@ import { Component, OnInit } from '@angular/core';
     styleUrls: ['./work-areas.component.scss'],
     standalone: false
 })
-export class WorkAreasComponent implements OnInit {
-
-  constructor() { }
-
-  ngOnInit(): void {
-  }
-
+export class WorkAreasComponent {
 }

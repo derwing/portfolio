@@ -1,6 +1,6 @@
 import { StorageService } from './../../services/storage.service';
 import { ThemeService } from './../../services/theme.service';
-import { Component, Inject, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, DoCheck, OnInit } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 import { TranslateService } from '@ngx-translate/core';
 import { TitleCasePipe } from '@angular/common';
@@ -12,13 +12,13 @@ import { TitleCasePipe } from '@angular/common';
     styleUrls: ['./navbar.component.scss'],
     standalone: false
 })
-export class NavbarComponent implements OnInit {
-  darkModeStatus: boolean = false;
+export class NavbarComponent implements OnInit, DoCheck {
+  darkModeStatus = false;
   items: MenuItem[] = []
-  theme: string = 'lara-light';
-  iconMoon: boolean = false;
-  lang: string = 'en';
-  showMenu: boolean = false;
+  theme = 'lara-light';
+  iconMoon = false;
+  lang = 'en';
+  showMenu = false;
 
 
   constructor(
@@ -72,17 +72,17 @@ export class NavbarComponent implements OnInit {
         icon: 'pi pi-fw pi-language',
         items: [
           {
-            label: 'Spanish', command: (event) => {
+            label: 'Spanish', command: () => {
               this.changeLanguage('es');
             }
           },
           {
-            label: 'English', command: (event) => {
+            label: 'English', command: () => {
               this.changeLanguage('en');
             }
           },
           {
-            label: 'French', command: (event) => {
+            label: 'French', command: () => {
               this.changeLanguage('fr');
             }
           }
@@ -130,13 +130,13 @@ export class NavbarComponent implements OnInit {
     if (this.darkModeStatus) {
       this.theme = 'lara-dark';
       this.themeService.switchTheme(this.theme, this.darkModeStatus);
-      var element = document.getElementById('body') as HTMLElement;
+      const element = document.getElementById('body') as HTMLElement;
       element.classList.add('dark-mode');
       this.storageService.saveData('themeMode', 'lara-dark');
     } else {
       this.theme = 'lara-light';
       this.themeService.switchTheme(this.theme, this.darkModeStatus);
-      var element = document.getElementById('body') as HTMLElement;
+      const element = document.getElementById('body') as HTMLElement;
       element.classList.remove('dark-mode');
       this.storageService.saveData('themeMode', 'lara-light');
     }

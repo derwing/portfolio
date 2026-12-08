@@ -14,8 +14,8 @@ import { PrimeNG } from 'primeng/config';
 })
 export class AppComponent {
   title = 'portfolio';
-  theme: string = 'lara-light';
-  darkModeStatus: boolean = false;
+  theme = 'lara-light';
+  darkModeStatus = false;
 
   constructor(
     private translate: TranslateService,
@@ -30,7 +30,7 @@ export class AppComponent {
     this.primengConfig.ripple.set(true);
 
     if (localStorage.getItem('portfolio-language')) {
-      let lang = localStorage.getItem('portfolio-language') || 'en';
+      const lang = localStorage.getItem('portfolio-language') || 'en';
       this.translate.setDefaultLang(lang);
       this.translate.use(lang);
     } else {
@@ -42,14 +42,14 @@ export class AppComponent {
   }
 
   setTheme() {
-    let storageTheme = this.storageService.getData('themeMode');
+    const storageTheme = this.storageService.getData('themeMode');
     if (storageTheme === 'lara-dark') {
-      var element = document.getElementById('body') as HTMLElement;
+      const element = document.getElementById('body') as HTMLElement;
       element.classList.add('dark-mode');
       this.darkModeStatus = true;
       this.themeService.switchTheme(storageTheme, this.darkModeStatus);
     } else {
-      var element = document.getElementById('body') as HTMLElement;
+      const element = document.getElementById('body') as HTMLElement;
       element.classList.remove('dark-mode');
       this.darkModeStatus = false;
       this.themeService.switchTheme(this.theme, this.darkModeStatus);
@@ -75,10 +75,10 @@ export class AppComponent {
             method: 'HEAD',
             mode: 'no-cors'
           }))
-          .then(function (response) {
+          .then(function () {
             blocker = false;
             return blocker;
-          }).catch(function (e) {
+          }).catch(function () {
             blocker = true;
             return blocker;
           });

@@ -10,14 +10,14 @@ import { Component, DoCheck, OnInit } from '@angular/core';
     standalone: false
 })
 export class HomeComponent implements OnInit, DoCheck {
-  darkMode: boolean = false;
+  darkMode = false;
   // Hero section content
   personality: string[][] = [];
   filteredPersonality: string[][] = [];
-  lang: string = 'en';
+  lang = 'en';
 
   // setup section
-  adBlocker: boolean = false;
+  adBlocker = false;
 
   constructor(
     private ThemeService: ThemeService,

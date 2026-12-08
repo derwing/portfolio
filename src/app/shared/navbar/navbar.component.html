@@ -6,6 +6,7 @@
     </ng-template>
     <!-- Desktop buttons -->
     <a pButton type="button" href="https://wa.me/+573208676721?text=Hello%20From%20the%20Website" target="_blank" class="whatsapp-btn hidden-xs-down">{{'navbar.lets-talk' | translate | titlecase }} <i class="ml-1 pi pi-whatsapp"></i></a>
+    <!-- eslint-disable-next-line @angular-eslint/template/mouse-events-have-key-events -->
     <button pButton type="button" class="mr-6 ml-2 p-button-raised  p-button-rounded p-button-icon-only hidden-xs-down transition-colors transition-duration-500" [ngClass]="{'p-button-secondary hover:bg-yellow-500': darkModeStatus, 'p-button-warn hover:bg-gray-500': !darkModeStatus}"
         (click)="darkMode()" (mouseover)="changeIcon($event)" (mouseleave)="changeIcon($event)"><span class="pi" [ngClass]="{'pi-moon': iconMoon, 'pi-sun': !iconMoon}"></span></button>
     <!-- Mobile buttons -->

@@ -8,7 +8,7 @@
         </ng-template>
         <ng-template pTemplate="content" let-experience>
             <div class="content-card">
-                <img [src]="'../../../assets/images/' + experience.img" [width]="experience.imgWidth" class="company-logo border-round p-1" [width]="100">
+                <img [src]="'../../../assets/images/' + experience.img" [width]="experience.imgWidth" [alt]="experience.name" class="company-logo border-round p-1" [width]="100">
                 <br>
                 <small class="text-color-secondary">{{experience.name}}</small>
                 <br>
@@ -16,6 +16,7 @@
                 <br>
                 <small>{{experience.date}}</small>
                 <p>{{experience.text}}</p>
+                <!-- eslint-disable-next-line @angular-eslint/template/elements-content -->
                 <a pButton label="{{'section3.read-more' | translate}}" class="p-button-text" [href]="experience.link" target="_blank"></a>
             </div>
         </ng-template>

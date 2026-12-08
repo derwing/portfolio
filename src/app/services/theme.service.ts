@@ -5,8 +5,8 @@ import { Inject, Injectable, DOCUMENT } from '@angular/core';
   providedIn: 'root'
 })
 export class ThemeService {
-  darkMode: boolean = false;
-  adBlocker: boolean = false;
+  darkMode = false;
+  adBlocker = false;
   responsiveOptions = [
     {
       breakpoint: '1024px',
@@ -31,7 +31,7 @@ export class ThemeService {
   switchTheme(theme: string, darkModeStatus: boolean) {
     this.darkMode = darkModeStatus;
 
-    let themeLink = this.document.getElementById('app-theme') as HTMLLinkElement;
+    const themeLink = this.document.getElementById('app-theme') as HTMLLinkElement;
 
     if (themeLink) {
       themeLink.href = theme + '.css';

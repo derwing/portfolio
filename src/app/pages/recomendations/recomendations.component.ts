@@ -9,13 +9,13 @@ import { Component, OnInit } from '@angular/core';
 })
 export class RecomendationsComponent implements OnInit {
   // Recomendations Section
-  recomendationActive: boolean = false;
-  recomendationName: string = '';
-  recomendationImg: string = '';
-  recomendationReview: string = '';
-  recomendationCompany: string = '';
-  recomendationCompanyLogo: string = '';
-  recomendationLinkedin: string = '';
+  recomendationActive = false;
+  recomendationName = '';
+  recomendationImg = '';
+  recomendationReview = '';
+  recomendationCompany = '';
+  recomendationCompanyLogo = '';
+  recomendationLinkedin = '';
 
   responsiveOptions;
 
@@ -78,7 +78,7 @@ export class RecomendationsComponent implements OnInit {
   }
 
 
-  openRecomendation(recomendation: any) {
+  openRecomendation(recomendation: { img: string; name: string; review: string; company: string; companyLogo: string; linkedin: string }) {
     this.recomendationImg = recomendation.img;
     this.recomendationName = recomendation.name;
     this.recomendationReview = recomendation.review;

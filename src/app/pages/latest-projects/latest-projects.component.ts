@@ -2,7 +2,7 @@ import { Inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ThemeService } from './../../services/theme.service';
 import { PrimeIcons } from 'primeng/api';
-import { Component, OnInit, DoCheck } from '@angular/core';
+import { Component, DoCheck } from '@angular/core';
 
 @Component({
     selector: 'app-latest-projects',
@@ -10,9 +10,9 @@ import { Component, OnInit, DoCheck } from '@angular/core';
     styleUrls: ['./latest-projects.component.scss'],
     standalone: false
 })
-export class LatestProjectsComponent implements OnInit, DoCheck {
-  darkMode: boolean = false;
-  lang: string = 'en';
+export class LatestProjectsComponent implements DoCheck {
+  darkMode = false;
+  lang = 'en';
   // Last Work
   lastProjects = [
     {
@@ -170,9 +170,6 @@ export class LatestProjectsComponent implements OnInit, DoCheck {
     @Inject(TranslateService) private translate: TranslateService
   ) {
     this.responsiveOptions = this.ThemeService.responsiveOptions;
-  }
-
-  ngOnInit(): void {
   }
 
   ngDoCheck(): void {
