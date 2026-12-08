@@ -1,4 +1,3 @@
-
 import { Inject, Injectable, DOCUMENT } from '@angular/core';
 
 @Injectable({
@@ -25,8 +24,7 @@ export class ThemeService {
     }
   ];
 
-  constructor(
-    @Inject(DOCUMENT) private document: Document) { }
+  constructor(@Inject(DOCUMENT) private document: Document) {}
 
   switchTheme(theme: string, darkModeStatus: boolean) {
     this.darkMode = darkModeStatus;

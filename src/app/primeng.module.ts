@@ -14,8 +14,7 @@ import { RatingModule } from 'primeng/rating';
 
 @NgModule({
   declarations: [],
-  imports: [
-  ],
+  imports: [],
   exports: [
     AvatarModule,
     BadgeModule,
@@ -31,4 +30,4 @@ import { RatingModule } from 'primeng/rating';
     RatingModule
   ]
 })
-export class PrimengModule { }
+export class PrimengModule {}

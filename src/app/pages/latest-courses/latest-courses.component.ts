@@ -2,10 +2,10 @@ import { ThemeService } from './../../services/theme.service';
 import { Component, DoCheck } from '@angular/core';
 
 @Component({
-    selector: 'app-latest-courses',
-    templateUrl: './latest-courses.component.html',
-    styleUrls: ['./latest-courses.component.scss'],
-    standalone: false
+  selector: 'app-latest-courses',
+  templateUrl: './latest-courses.component.html',
+  styleUrls: ['./latest-courses.component.scss'],
+  standalone: false
 })
 export class LatestCoursesComponent implements DoCheck {
   darkMode = false;
@@ -94,8 +94,8 @@ export class LatestCoursesComponent implements DoCheck {
       img: 'sales-sa.png',
       imgWidth: 150,
       imgHeight: 150
-    },
-  ]
+    }
+  ];
 
   display = false;
   activeCourse = '';
@@ -103,17 +103,13 @@ export class LatestCoursesComponent implements DoCheck {
 
   responsiveOptions;
 
-
-
-  constructor(
-    private ThemeService: ThemeService
-  ) {
+  constructor(private ThemeService: ThemeService) {
     this.responsiveOptions = this.ThemeService.responsiveOptions;
   }
 
   ngDoCheck(): void {
     if (this.darkMode != this.ThemeService.darkMode) {
-      this.darkMode = this.ThemeService.darkMode
+      this.darkMode = this.ThemeService.darkMode;
     }
   }
 
@@ -122,5 +118,4 @@ export class LatestCoursesComponent implements DoCheck {
     this.activeCourse = img;
     this.activeCourseName = name;
   }
-
 }

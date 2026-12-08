@@ -5,30 +5,26 @@ import { MenuItem } from 'primeng/api';
 import { TranslateService } from '@ngx-translate/core';
 import { TitleCasePipe } from '@angular/common';
 
-
 @Component({
-    selector: 'app-navbar',
-    templateUrl: './navbar.component.html',
-    styleUrls: ['./navbar.component.scss'],
-    standalone: false
+  selector: 'app-navbar',
+  templateUrl: './navbar.component.html',
+  styleUrls: ['./navbar.component.scss'],
+  standalone: false
 })
 export class NavbarComponent implements OnInit, DoCheck {
   darkModeStatus = false;
-  items: MenuItem[] = []
+  items: MenuItem[] = [];
   theme = 'lara-light';
   iconMoon = false;
   lang = 'en';
   showMenu = false;
-
 
   constructor(
     public translate: TranslateService,
     private titleCasePipe: TitleCasePipe,
     private themeService: ThemeService,
     private storageService: StorageService
-  ) {
-
-  }
+  ) {}
 
   ngOnInit(): void {
     this.darkModeStatus = this.themeService.darkMode;
@@ -36,8 +32,6 @@ export class NavbarComponent implements OnInit, DoCheck {
     setTimeout(() => {
       this.loadMenu();
     }, 1000);
-
-
   }
 
   loadMenu() {
@@ -61,7 +55,7 @@ export class NavbarComponent implements OnInit, DoCheck {
       {
         label: 'GitHub',
         icon: 'pi pi-fw pi-github',
-        url: 'https://github.com/derwing',
+        url: 'https://github.com/derwing'
         // items: [
         //   { label: 'Angular', icon: 'fa-brands fa-angular', iconClass: 'fa-brands fa-angular' },
         //   { label: 'Ionic', icon: 'pi pi-fw pi-refresh' }
@@ -72,22 +66,25 @@ export class NavbarComponent implements OnInit, DoCheck {
         icon: 'pi pi-fw pi-language',
         items: [
           {
-            label: 'Spanish', command: () => {
+            label: 'Spanish',
+            command: () => {
               this.changeLanguage('es');
             }
           },
           {
-            label: 'English', command: () => {
+            label: 'English',
+            command: () => {
               this.changeLanguage('en');
             }
           },
           {
-            label: 'French', command: () => {
+            label: 'French',
+            command: () => {
               this.changeLanguage('fr');
             }
           }
         ]
-      },
+      }
     ];
     setTimeout(() => {
       this.showMenu = true;
@@ -121,7 +118,6 @@ export class NavbarComponent implements OnInit, DoCheck {
       this.lang = this.translate.currentLang;
       this.loadMenu();
     }
-
   }
 
   darkMode() {
@@ -159,7 +155,4 @@ export class NavbarComponent implements OnInit, DoCheck {
       }
     }
   }
-
-
-
 }

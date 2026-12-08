@@ -7,10 +7,10 @@ import { TranslateService } from '@ngx-translate/core';
 import { PrimeNG } from 'primeng/config';
 
 @Component({
-    selector: 'app-root',
-    templateUrl: './app.component.html',
-    styleUrls: ['./app.component.scss'],
-    standalone: false
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.scss'],
+  standalone: false
 })
 export class AppComponent {
   title = 'portfolio';
@@ -21,7 +21,8 @@ export class AppComponent {
     private translate: TranslateService,
     private primengConfig: PrimeNG,
     private themeService: ThemeService,
-    private storageService: StorageService) {
+    private storageService: StorageService
+  ) {
     this.setAppLanguage();
     this.setTheme();
   }
@@ -56,7 +57,6 @@ export class AppComponent {
     }
 
     this.detectAdBlocker();
-
   }
 
   async detectAdBlocker() {
@@ -71,14 +71,16 @@ export class AppComponent {
     async function tryRequest() {
       try {
         return fetch(
-          new Request("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", {
+          new Request('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', {
             method: 'HEAD',
             mode: 'no-cors'
-          }))
+          })
+        )
           .then(function () {
             blocker = false;
             return blocker;
-          }).catch(function () {
+          })
+          .catch(function () {
             blocker = true;
             return blocker;
           });

@@ -23,4 +23,8 @@ export const TESTING_IMPORTS = [
 ];
 
 /** Proveedores globales que AppModule registra en producción. */
-export const TESTING_PROVIDERS: (Provider | EnvironmentProviders)[] = [TitleCasePipe, providePrimeNG(), provideNoopAnimations()];
+export const TESTING_PROVIDERS: (Provider | EnvironmentProviders)[] = [
+  TitleCasePipe,
+  providePrimeNG(),
+  provideNoopAnimations()
+];

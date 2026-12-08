@@ -36,8 +36,12 @@ describe('HomeComponent', () => {
 
   it('should render every home section', () => {
     const el = fixture.nativeElement as HTMLElement;
-    ['app-work-areas', 'app-work-experience', 'app-latest-projects', 'app-latest-courses', 'app-recomendations'].forEach(
-      (selector) => expect(el.querySelector(selector)).withContext(selector).not.toBeNull()
-    );
+    [
+      'app-work-areas',
+      'app-work-experience',
+      'app-latest-projects',
+      'app-latest-courses',
+      'app-recomendations'
+    ].forEach((selector) => expect(el.querySelector(selector)).withContext(selector).not.toBeNull());
   });
 });

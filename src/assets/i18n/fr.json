@@ -1,79 +1,79 @@
 {
-    "navbar": {
-        "lets-talk": "Parlons",
-        "menu": {
-            "home": "domicile",
-            "projects": "projets",
-            "education": "éducation",
-            "language": "langues"
-        }
-    },
-    "home": {
-        "hero-section": {
-            "iam": "Je suis",
-            "personality": "Personnalité",
-            "behavior": "comportement",
-            "value": "valeur",
-            "curius": "curius",
-            "commonsense": "sensCommun:",
-            "reliability": "fiabilité:",
-            "highworkethics": "éthiqueTravailÉlevée:",
-            "non-negotiable": "Non négociable.",
-            "using-for": "Utilisation pour la construction d'objets.",
-            "focus-business": "Je me concentre sur l'acquisition rapide d'informations sur l'entreprise afin d'ajouter de la valeur.",
-            "common-sense-info": "C'est plus nécessaire que vous ne le pensez dans le monde de l'informatique.",
-            "most-important": "lePlusImportant:",
-            "family": "Famille",
-            "call-method": "// Invoquer la fonction d'objectif de vie."
-        },
-        "presentation": "Je suis un développeur de logiciels avec plus de 20 ans d'expérience dans le monde de l'IT. J'ai une passion pour la technologie et un engagement envers l'apprentissage continu. Je suis toujours à la recherche de nouveaux défis, j'aime résoudre des problèmes et chercher de nouvelles idées pour améliorer mon travail.",
-        "presentations": {
-            "title": "Présentations",
-            "subtitle": "Dans cette section, vous pouvez voir certaines de mes présentations.",
-            "iesa-presentation": "Présentation IESA",
-            "cuidatos-presentation": "Présentation Cuidatos en TV"
-        }
-    },
-    "section2": {
-        "title": "Que puis-je faire pour vous ?",
-        "subtitle": "Avec plus de 20 ans d'expérience dans la gestion du support, de l'infrastructure, des réseaux et des serveurs. Et les dernières années immergées dans le monde du développement de logiciels, j'ai accumulé les connaissances en technologies et processus nécessaires pour soutenir vos processus techniques. Et après avoir créé 2 entreprises et avoir participé à des tours de table pour des entrepreneurs, j'ai suffisamment d'expérience dans la gestion d'équipe pour avoir un impact positif sur l'entreprise.",
-        "stack": "Technologies :",
-        "web-app-programming": "Programmation d'applications Web",
-        "mobile-app-programming": "Programmation d'applications mobiles",
-        "iot-programming": "Programmation IoT",
-        "devops": "DevOps"
-    },
-
-    "section3": {
-        "title": "Expérience professionnelle",
-        "since": "Depuis:",
-        "to": "à:",
-        "read-more": "à propos de cette société",
-        "aidpass-info": "Société de services de soins médicaux d'urgence et de consultation médicale en ligne",
-        "aidpass-rol": "Responsable technique",
-        "conexven-info": "Société de vente et de services informatiques",
-        "conexven-rol": "Responsable des opérations",
-        "dbaccess-info": "Fournisseur de services de développement off-shore et de gestion de l'innovation des startups",
-        "dbaccess-rol": "Chef de l'infrastructure",
-        "umc-info": "Instituto Universitario de la Marina Mercante de Venezuela",
-        "umc-rol": "Head of Technical Support"
-    },
-    "section4": {
-        "title": "Mes Derniers Projets",
-        "subtitle": "Dans cette section, vous pouvez voir certains de mes projets de développement web, mobile et autres projets intéressants (cliquez pour en savoir plus)."
-    },
-    "section5": {
-        "title": "Mes derniers cours et certificats",
-        "subtitle": "Croissance continue avec accent sur le développement de logiciels"
-    },
-    "section6": {
-        "title": "Autres Recommandations",
-        "close": "Fermer"
-    },
-    "section8": {
-        "title": "Ma station de travail"
-    },
-    "footer": {
-        "create-using": "créé en utilisant:"
+  "navbar": {
+    "lets-talk": "Parlons",
+    "menu": {
+      "home": "domicile",
+      "projects": "projets",
+      "education": "éducation",
+      "language": "langues"
     }
+  },
+  "home": {
+    "hero-section": {
+      "iam": "Je suis",
+      "personality": "Personnalité",
+      "behavior": "comportement",
+      "value": "valeur",
+      "curius": "curius",
+      "commonsense": "sensCommun:",
+      "reliability": "fiabilité:",
+      "highworkethics": "éthiqueTravailÉlevée:",
+      "non-negotiable": "Non négociable.",
+      "using-for": "Utilisation pour la construction d'objets.",
+      "focus-business": "Je me concentre sur l'acquisition rapide d'informations sur l'entreprise afin d'ajouter de la valeur.",
+      "common-sense-info": "C'est plus nécessaire que vous ne le pensez dans le monde de l'informatique.",
+      "most-important": "lePlusImportant:",
+      "family": "Famille",
+      "call-method": "// Invoquer la fonction d'objectif de vie."
+    },
+    "presentation": "Je suis un développeur de logiciels avec plus de 20 ans d'expérience dans le monde de l'IT. J'ai une passion pour la technologie et un engagement envers l'apprentissage continu. Je suis toujours à la recherche de nouveaux défis, j'aime résoudre des problèmes et chercher de nouvelles idées pour améliorer mon travail.",
+    "presentations": {
+      "title": "Présentations",
+      "subtitle": "Dans cette section, vous pouvez voir certaines de mes présentations.",
+      "iesa-presentation": "Présentation IESA",
+      "cuidatos-presentation": "Présentation Cuidatos en TV"
+    }
+  },
+  "section2": {
+    "title": "Que puis-je faire pour vous ?",
+    "subtitle": "Avec plus de 20 ans d'expérience dans la gestion du support, de l'infrastructure, des réseaux et des serveurs. Et les dernières années immergées dans le monde du développement de logiciels, j'ai accumulé les connaissances en technologies et processus nécessaires pour soutenir vos processus techniques. Et après avoir créé 2 entreprises et avoir participé à des tours de table pour des entrepreneurs, j'ai suffisamment d'expérience dans la gestion d'équipe pour avoir un impact positif sur l'entreprise.",
+    "stack": "Technologies :",
+    "web-app-programming": "Programmation d'applications Web",
+    "mobile-app-programming": "Programmation d'applications mobiles",
+    "iot-programming": "Programmation IoT",
+    "devops": "DevOps"
+  },
+
+  "section3": {
+    "title": "Expérience professionnelle",
+    "since": "Depuis:",
+    "to": "à:",
+    "read-more": "à propos de cette société",
+    "aidpass-info": "Société de services de soins médicaux d'urgence et de consultation médicale en ligne",
+    "aidpass-rol": "Responsable technique",
+    "conexven-info": "Société de vente et de services informatiques",
+    "conexven-rol": "Responsable des opérations",
+    "dbaccess-info": "Fournisseur de services de développement off-shore et de gestion de l'innovation des startups",
+    "dbaccess-rol": "Chef de l'infrastructure",
+    "umc-info": "Instituto Universitario de la Marina Mercante de Venezuela",
+    "umc-rol": "Head of Technical Support"
+  },
+  "section4": {
+    "title": "Mes Derniers Projets",
+    "subtitle": "Dans cette section, vous pouvez voir certains de mes projets de développement web, mobile et autres projets intéressants (cliquez pour en savoir plus)."
+  },
+  "section5": {
+    "title": "Mes derniers cours et certificats",
+    "subtitle": "Croissance continue avec accent sur le développement de logiciels"
+  },
+  "section6": {
+    "title": "Autres Recommandations",
+    "close": "Fermer"
+  },
+  "section8": {
+    "title": "Ma station de travail"
+  },
+  "footer": {
+    "create-using": "créé en utilisant:"
+  }
 }
