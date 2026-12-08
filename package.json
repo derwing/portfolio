@@ -6,9 +6,15 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "lint": "eslint \"src/**/*.{ts,html}\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "private": true,
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
   "dependencies": {
     "@angular/animations": "^21.2.27",
     "@angular/cdk": "^21.2.14",
@@ -34,12 +40,16 @@
     "@angular/cli": "~21.2.32",
     "@angular/compiler-cli": "^21.2.27",
     "@types/jasmine": "~4.3.5",
+    "angular-eslint": "^21.4.0",
+    "eslint": "^9.39.5",
     "jasmine-core": "~4.6.0",
     "karma": "~6.4.2",
     "karma-chrome-launcher": "~3.2.0",
     "karma-coverage": "~2.2.1",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
-    "typescript": "~5.9.3"
+    "prettier": "^3.10.2",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.75.0"
   }
 }

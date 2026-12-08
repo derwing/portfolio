@@ -1,26 +1,26 @@
 .logo {
-    margin-left: 3rem;
-    rotate: -5deg;
+  margin-left: 3rem;
+  rotate: -5deg;
 }
 
 .whatsapp-btn {
-    text-decoration: none;
+  text-decoration: none;
 }
 
 #go-up {
-    display: none;
-    background-repeat: no-repeat;
-    font-size: 20px;
-    color: #3B82F6;
-    cursor: pointer;
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 2;
+  display: none;
+  background-repeat: no-repeat;
+  font-size: 20px;
+  color: #3b82f6;
+  cursor: pointer;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 2;
 }
 
 @media (max-width: 768px) {
-    .logo {
-        margin-left: 0.1rem;
-    }
+  .logo {
+    margin-left: 0.1rem;
+  }
 }

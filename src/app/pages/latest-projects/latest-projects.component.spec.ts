@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TESTING_IMPORTS, TESTING_PROVIDERS } from '../../../testing/testing-providers';
 import { LatestProjectsComponent } from './latest-projects.component';
 
 describe('LatestProjectsComponent', () => {
@@ -8,9 +8,10 @@ describe('LatestProjectsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ LatestProjectsComponent ]
-    })
-    .compileComponents();
+      declarations: [LatestProjectsComponent],
+      imports: TESTING_IMPORTS,
+      providers: TESTING_PROVIDERS
+    }).compileComponents();
 
     fixture = TestBed.createComponent(LatestProjectsComponent);
     component = fixture.componentInstance;
@@ -19,5 +20,9 @@ describe('LatestProjectsComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should render content', () => {
+    expect((fixture.nativeElement as HTMLElement).children.length).toBeGreaterThan(0);
   });
 });

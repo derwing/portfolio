@@ -1,0 +1,11 @@
+dist
+.angular
+node_modules
+coverage
+package-lock.json
+.kiro
+.agents
+*.md
+src/assets/images
+src/assets/icons
+src/assets/products

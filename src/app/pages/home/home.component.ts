@@ -2,29 +2,26 @@ import { TranslateService } from '@ngx-translate/core';
 import { ThemeService } from './../../services/theme.service';
 import { Component, DoCheck, OnInit } from '@angular/core';
 
-
 @Component({
-    selector: 'app-home',
-    templateUrl: './home.component.html',
-    styleUrls: ['./home.component.scss'],
-    standalone: false
+  selector: 'app-home',
+  templateUrl: './home.component.html',
+  styleUrls: ['./home.component.scss'],
+  standalone: false
 })
 export class HomeComponent implements OnInit, DoCheck {
-  darkMode: boolean = false;
+  darkMode = false;
   // Hero section content
   personality: string[][] = [];
   filteredPersonality: string[][] = [];
-  lang: string = 'en';
+  lang = 'en';
 
   // setup section
-  adBlocker: boolean = false;
+  adBlocker = false;
 
   constructor(
     private ThemeService: ThemeService,
-    private translate: TranslateService,
-  ) {
-
-  }
+    private translate: TranslateService
+  ) {}
 
   ngOnInit(): void {
     setTimeout(() => {
@@ -32,10 +29,9 @@ export class HomeComponent implements OnInit, DoCheck {
     }, 1000);
   }
 
-
   ngDoCheck(): void {
     if (this.darkMode != this.ThemeService.darkMode) {
-      this.darkMode = this.ThemeService.darkMode
+      this.darkMode = this.ThemeService.darkMode;
     }
 
     if (this.lang != this.translate.currentLang) {
@@ -47,10 +43,26 @@ export class HomeComponent implements OnInit, DoCheck {
   loadData() {
     this.filteredPersonality = [];
     this.personality = [
-      [this.translate.instant('home.hero-section.curius'), this.translate.instant('home.hero-section.behavior'), this.translate.instant('home.hero-section.using-for')],
-      [this.translate.instant('home.hero-section.reliability'), this.translate.instant('home.hero-section.value'), this.translate.instant('home.hero-section.focus-business')],
-      [this.translate.instant('home.hero-section.highworkethics'), this.translate.instant('home.hero-section.value'), this.translate.instant('home.hero-section.non-negotiable')],
-      [this.translate.instant('home.hero-section.commonsense'), this.translate.instant('home.hero-section.behavior'), this.translate.instant('home.hero-section.common-sense-info')]
+      [
+        this.translate.instant('home.hero-section.curius'),
+        this.translate.instant('home.hero-section.behavior'),
+        this.translate.instant('home.hero-section.using-for')
+      ],
+      [
+        this.translate.instant('home.hero-section.reliability'),
+        this.translate.instant('home.hero-section.value'),
+        this.translate.instant('home.hero-section.focus-business')
+      ],
+      [
+        this.translate.instant('home.hero-section.highworkethics'),
+        this.translate.instant('home.hero-section.value'),
+        this.translate.instant('home.hero-section.non-negotiable')
+      ],
+      [
+        this.translate.instant('home.hero-section.commonsense'),
+        this.translate.instant('home.hero-section.behavior'),
+        this.translate.instant('home.hero-section.common-sense-info')
+      ]
     ];
     const numbers = [];
     const n1 = Math.floor(Math.random() * 4);
@@ -61,9 +73,6 @@ export class HomeComponent implements OnInit, DoCheck {
     }
     numbers.push(n1, n2);
     this.filteredPersonality.push(this.personality[n1], this.personality[n2]);
-    this.adBlocker = this.ThemeService.adBlocker
+    this.adBlocker = this.ThemeService.adBlocker;
   }
-
-
-
 }

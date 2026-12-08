@@ -11,8 +11,6 @@ import { LatestCoursesComponent } from './latest-courses/latest-courses.componen
 import { RecomendationsComponent } from './recomendations/recomendations.component';
 import { ProductsComponent } from './products/products.component';
 
-
-
 @NgModule({
   declarations: [
     EducationComponent,
@@ -25,13 +23,10 @@ import { ProductsComponent } from './products/products.component';
     RecomendationsComponent,
     ProductsComponent
   ],
-  imports: [
-    CommonModule,
-    SharedModule
-  ],
+  imports: [CommonModule, SharedModule],
   exports: [
     // WorkAreasComponent,
     // WorkExperienceComponent
   ]
 })
-export class PagesModule { }
+export class PagesModule {}
