@@ -15,6 +15,8 @@ src/app/
     <feature>/<feature>.component.{ts,html,scss,spec.ts}
     <feature>/<feature>.route.ts   # exporta const X_ROUTE: Route
 src/assets/{i18n,images,icons,products}
+src/testing/               # testing-providers.ts: helper compartido de los specs
+eslint.config.js .prettierrc .prettierignore   # lint y formato
 src/environments/
 ```
 
