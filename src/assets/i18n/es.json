@@ -100,6 +100,13 @@
     "linkedin": "Perfil de LinkedIn (se abre en una pestaña nueva)",
     "twitter": "Perfil de Twitter (se abre en una pestaña nueva)",
     "previous": "Anterior",
-    "next": "Siguiente"
+    "next": "Siguiente",
+    "web-icon": "Icono de aplicación web",
+    "mobile-icon": "Icono de desarrollador móvil",
+    "iot-icon": "Icono de desarrollador IoT",
+    "devops-icon": "Icono de DevOps",
+    "typescript-logo": "Logo de TypeScript",
+    "setup": "Puesto de trabajo del desarrollador",
+    "linkedin-logo": "Logo de LinkedIn"
   }
 }

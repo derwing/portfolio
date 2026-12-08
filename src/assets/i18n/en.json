@@ -100,6 +100,13 @@
     "linkedin": "LinkedIn profile (opens in a new tab)",
     "twitter": "Twitter profile (opens in a new tab)",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "web-icon": "Web application icon",
+    "mobile-icon": "Mobile developer icon",
+    "iot-icon": "IoT developer icon",
+    "devops-icon": "DevOps icon",
+    "typescript-logo": "TypeScript logo",
+    "setup": "Developer workstation setup",
+    "linkedin-logo": "LinkedIn logo"
   }
 }
