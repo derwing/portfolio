@@ -18,7 +18,7 @@ inclusion: always
 | Lint | ESLint 9 + angular-eslint 21 + typescript-eslint (flat config `eslint.config.js`) |
 | Formato | Prettier 3 (`.prettierrc`, `.prettierignore`) |
 | Estilos | SCSS (por componente) + `src/styles.scss` + `src/theme-customizations.css` |
-| Node | 20.19.x local (Angular 21 admite Node 20.19+, 22.12+ y 24) |
+| Node | Local 20.19.x. Netlify: Node 22 fijado en `.nvmrc` y `netlify.toml` (`NODE_VERSION = "22"`); `engines.node` = `^20.19.0 || >=22.12.0` |
 ## Comandos
 ```bash
 npm start            # ng serve (development)
@@ -29,6 +29,11 @@ npm run format       # prettier --write
 npm run format:check # prettier --check (falla si hay archivos sin formatear)
 ```
 No existen scripts e2e. No hay CI propio en el repo (`.github/workflows` ausente, a propósito): el despliegue lo hace Netlify (preview por PR y producción al hacer merge a `main`). No hay `netlify.toml` en el repo; si se añade, el comando de build podría encadenar `npm run lint && npm run format:check && npm run build` (y los tests si el entorno de build tiene Chrome), pero no se cambia sin acordarlo con el dueño.
+
+## Deploy (Netlify)
+- `netlify.toml` replica la config de la UI (build `npm run build`, publish `dist/portfolio`), fija `NODE_VERSION = "22"`, `NPM_FLAGS = "--legacy-peer-deps"` (el lock no pasa `npm ci` sin él) y el redirect SPA `/* -> /index.html 200`.
+- `.nvmrc` contiene `22`. Una variable `NODE_VERSION` definida en la UI de Netlify tiene prioridad sobre `.nvmrc`; si existe, borrarla o ponerla en 22.
+- Sin Node >=20.19/22.12 el Angular CLI 21 aborta el build (Netlify usaba v16.20.2 por defecto).
 
 ## Reglas
 - Angular 21: el proyecto sigue en NgModules con `standalone: false` en los componentes existentes. No migrar a standalone, signals ni control flow sin que el dueño lo pida. Para código nuevo se pueden usar las APIs de 21, pero mantener coherencia con el resto.
