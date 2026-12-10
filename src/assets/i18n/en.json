@@ -118,8 +118,7 @@
       "name": "Derwing Medina",
       "role": "Software developer"
     },
-    "about": "Derwing Medina is a software developer. This AI assistant answers for him about his experience, jobs, studies and projects, and can provide his CV.",
-    "welcome": "Hi, I'm Derwing Medina (well, his cloned brain: an AI assistant that speaks for him). Ask me about my experience, the jobs I've had, my studies, or ask for my up-to-date CV.",
+    "welcome": "Hi, I'm Derwing Medina (well, my cloned brain inside an AI assistant). Ask me about my experience, the jobs I've had, my education, or ask me for my updated resume.",
     "chips": {
       "0": "What's your most complex Angular project?",
       "1": "What are your main technologies?",
@@ -231,6 +230,12 @@
     "a11y": {
       "skip": "Skip to chat",
       "new-tab": "(opens in a new tab)"
+    },
+    "language": {
+      "label": "Language",
+      "es": "Español",
+      "en": "English",
+      "fr": "Français"
     }
   }
 }

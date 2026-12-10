@@ -4,21 +4,24 @@
       <h1 class="chat-page__title" id="chat-title">{{ 'chat.header.name' | translate }}</h1>
       <p class="chat-page__role">{{ 'chat.header.role' | translate }}</p>
     </div>
-    @if (chat.hasStarted()) {
-      <p-button
-        type="button"
-        icon="pi pi-plus"
-        size="small"
-        severity="secondary"
-        [text]="true"
-        [label]="'chat.actions.new' | translate"
-        (onClick)="chat.reset()"
-      />
-    }
+    <div class="chat-page__tools">
+      @if (chat.hasStarted()) {
+        <p-button
+          type="button"
+          icon="pi pi-plus"
+          size="small"
+          severity="secondary"
+          [text]="true"
+          [label]="'chat.actions.new' | translate"
+          (onClick)="chat.reset()"
+        />
+      }
+      <app-language-switcher />
+    </div>
   </header>
 
   <section class="chat-page__main" aria-labelledby="chat-title">
-    <p class="chat-page__about">{{ 'chat.about' | translate }}</p>
+    <!-- <p class="chat-page__about">{{ 'chat.about' | translate }}</p> -->
 
     @if (disabledKey(); as key) {
       <div class="chat-page__disabled" role="status">

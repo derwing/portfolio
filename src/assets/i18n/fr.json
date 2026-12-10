@@ -89,8 +89,8 @@
       "description": "Projets logiciels sélectionnés de Derwing Medina, développeur logiciel."
     },
     "chat": {
-      "title": "Derwing Medina | Portfolio AI assistant",
-      "description": "Chat with the AI assistant of Derwing Medina, software developer: ask about his experience, projects and studies, or download his CV."
+      "title": "Derwing Medina | Assistant IA du portfolio",
+      "description": "Discutez avec l'assistant IA de Derwing Medina, développeur de logiciels : expérience, projets, études ou téléchargement de son CV."
     }
   },
   "a11y": {
@@ -116,121 +116,126 @@
   "chat": {
     "header": {
       "name": "Derwing Medina",
-      "role": "Software developer"
+      "role": "Développeur de logiciels"
     },
-    "about": "Derwing Medina is a software developer. This AI assistant answers for him about his experience, jobs, studies and projects, and can provide his CV.",
-    "welcome": "Hi, I'm Derwing Medina (well, his cloned brain: an AI assistant that speaks for him). Ask me about my experience, the jobs I've had, my studies, or ask for my up-to-date CV.",
+    "welcome": "Bonjour, je suis Derwing Medina (enfin, mon cerveau cloné dans un assistant IA). Interrogez-moi sur mon expérience, mes emplois précédents, mes études, ou demandez-moi mon CV à jour.",
     "chips": {
-      "0": "What's your most complex Angular project?",
-      "1": "What are your main technologies?",
-      "2": "How do you manage state in Angular?",
-      "3": "I'd like to download your CV"
+      "0": "Quel est ton projet Angular le plus complexe ?",
+      "1": "Quelles sont tes principales technologies ?",
+      "2": "Comment gères-tu l'état dans Angular ?",
+      "3": "Je voudrais télécharger ton CV"
     },
     "input": {
-      "label": "Type your question",
-      "placeholder": "Ask me about my experience",
-      "remaining": "{{count}} characters left",
-      "send": "Send message",
-      "stop": "Stop response"
+      "label": "Écrivez votre question",
+      "placeholder": "Interrogez-moi sur mon expérience",
+      "remaining": "{{count}} caractères restants",
+      "send": "Envoyer le message",
+      "stop": "Arrêter la réponse"
     },
     "actions": {
-      "regenerate": "Regenerate response",
-      "new": "New conversation"
+      "regenerate": "Régénérer la réponse",
+      "new": "Nouvelle conversation"
     },
     "feedback": {
-      "up": "Helpful response",
-      "down": "Unhelpful response"
+      "up": "Réponse utile",
+      "down": "Réponse peu utile"
     },
-    "thinking": "Thinking…",
-    "remaining": "You have {{count}} messages left today",
+    "thinking": "Réflexion…",
+    "remaining": "Il vous reste {{count}} messages aujourd'hui",
     "cards": {
       "cv": {
-        "title": "My CV",
-        "download": "Download CV"
+        "title": "Mon CV",
+        "download": "Télécharger le CV"
       },
       "contact": {
         "title": "Contact",
-        "email": "Send an email",
-        "linkedin": "LinkedIn profile",
-        "github": "GitHub profile"
+        "email": "Envoyer un e-mail",
+        "linkedin": "Profil LinkedIn",
+        "github": "Profil GitHub"
       },
       "project": {
-        "open": "Open"
+        "open": "Ouvrir"
       }
     },
     "projects": {
       "aidpass-web": {
-        "name": "AidPass (web platform)",
-        "description": "AidPass web platform.",
+        "name": "AidPass (plateforme web)",
+        "description": "Plateforme web d'AidPass.",
         "stack": ["Angular", "Angular Material"]
       },
       "aidpass-alert": {
         "name": "AidPass Alert",
-        "description": "Mobile app to send medical emergency alerts to loved ones.",
+        "description": "Application mobile pour envoyer des alertes d'urgence médicale à ses proches.",
         "stack": ["Flutter", "Dart"]
       },
       "aidpass-alert-watch": {
         "name": "AidPass Alert for Watch",
-        "description": "Smartwatch version of the medical emergency alerts.",
+        "description": "Version pour montre connectée des alertes d'urgence médicale.",
         "stack": ["Flutter", "Dart"]
       },
       "aidpass-first-responder": {
         "name": "First Responder (AidPass)",
-        "description": "AidPass mobile app for first responders.",
+        "description": "Application mobile d'AidPass pour les premiers intervenants.",
         "stack": ["Ionic"]
       },
       "laes": {
         "name": "LAES",
-        "description": "Web application with centralized state management.",
+        "description": "Application web avec gestion d'état centralisée.",
         "stack": ["Angular 18", "TailwindCSS", "NgRx"]
       },
       "consentimiento-informado": {
         "name": "Consentimiento Informado",
-        "description": "Informed consent web application.",
+        "description": "Application web de consentement éclairé.",
         "stack": ["Angular 18", "PrimeNG 18", "Firebase"]
       },
       "finanzas-ai": {
         "name": "Finanzas con AI",
-        "description": "Personal finance web application with AI.",
-        "stack": ["Angular 18", "AI", "PrimeNG", "TailwindCSS"]
+        "description": "Application web de finances personnelles avec IA.",
+        "stack": ["Angular 18", "IA", "PrimeNG", "TailwindCSS"]
       },
       "ulalovers": {
         "name": "UlaLovers",
-        "description": "Web application built with Ionic.",
-        "stack": ["Ionic", "REST API"]
+        "description": "Application web développée avec Ionic.",
+        "stack": ["Ionic", "API REST"]
       },
       "romulo-betancourt": {
         "name": "Rómulo Betancourt",
-        "description": "Website of an educational institute.",
+        "description": "Site web d'un institut d'enseignement.",
         "stack": ["WordPress"]
       },
       "gift-app": {
         "name": "GiftApp",
-        "description": "Gift web application.",
-        "stack": ["Angular", "REST API"]
+        "description": "Application web de cadeaux.",
+        "stack": ["Angular", "API REST"]
       }
     },
     "errors": {
-      "rate-limit": "You've sent many messages in a row. Please wait a moment and try again.",
-      "rate-limit-wait": "You've sent many messages in a row. Please try again in {{seconds}} s.",
-      "unavailable": "The assistant isn't available right now. You can browse my classic portfolio in the meantime.",
-      "disabled": "The assistant is temporarily turned off. You can browse my classic portfolio.",
-      "cap-reached": "The assistant has reached its usage limit for today. Come back later or browse my classic portfolio.",
-      "forbidden": "The request origin couldn't be validated. Reload the page or browse my classic portfolio.",
-      "network": "Can't reach the assistant. Check your connection and try again.",
-      "interrupted": "The response was interrupted before it finished. You can regenerate it.",
-      "upstream": "The assistant had a problem answering. Please try again in a few moments.",
-      "blocked": "I can't answer that. Try rephrasing, or ask about my experience, projects or studies.",
-      "invalid": "I couldn't process that message. Make sure it isn't empty or longer than 500 characters.",
-      "retry": "Retry"
+      "rate-limit": "Vous avez envoyé beaucoup de messages d'affilée. Patientez un instant et réessayez.",
+      "rate-limit-wait": "Vous avez envoyé beaucoup de messages d'affilée. Réessayez dans {{seconds}} s.",
+      "unavailable": "L'assistant n'est pas disponible pour le moment. En attendant, vous pouvez consulter mon portfolio classique.",
+      "disabled": "L'assistant est temporairement désactivé. Vous pouvez consulter mon portfolio classique.",
+      "cap-reached": "L'assistant a atteint sa limite d'utilisation pour aujourd'hui. Revenez plus tard ou consultez mon portfolio classique.",
+      "forbidden": "L'origine de la requête n'a pas pu être validée. Rechargez la page ou consultez mon portfolio classique.",
+      "network": "Impossible de joindre l'assistant. Vérifiez votre connexion et réessayez.",
+      "interrupted": "La réponse a été interrompue avant la fin. Vous pouvez la régénérer.",
+      "upstream": "L'assistant a rencontré un problème pour répondre. Réessayez dans quelques instants.",
+      "blocked": "Je ne peux pas répondre à cela. Essayez de reformuler, ou posez une question sur mon expérience, mes projets ou mes études.",
+      "invalid": "Je n'ai pas pu traiter ce message. Vérifiez qu'il n'est pas vide et ne dépasse pas 500 caractères.",
+      "retry": "Réessayer"
     },
     "footer": {
-      "classic": "See the classic portfolio"
+      "classic": "Voir le portfolio classique"
     },
-    "privacy": "I'm an AI. I keep an anonymous sample of some questions to improve the assistant. Your messages (500 characters max) are sent to Google (Gemini API, free tier), which may use them to improve its products, and human reviewers may read them. Please don't write personal data.",
+    "privacy": "Je suis une IA. Je conserve un échantillon anonyme de certaines questions pour améliorer l'assistant. Vos messages (500 caractères maximum) sont envoyés à Google (API Gemini, niveau gratuit), qui peut les utiliser pour améliorer ses produits, et des réviseurs humains peuvent les lire. N'écrivez pas de données personnelles. L'assistant répond en espagnol ou en anglais.",
     "a11y": {
-      "skip": "Skip to chat",
-      "new-tab": "(opens in a new tab)"
+      "skip": "Aller au chat",
+      "new-tab": "(s'ouvre dans un nouvel onglet)"
+    },
+    "language": {
+      "label": "Langue",
+      "es": "Español",
+      "en": "English",
+      "fr": "Français"
     }
   }
 }

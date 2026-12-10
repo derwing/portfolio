@@ -8,6 +8,7 @@ import { ContactCardComponent } from '../components/contact-card.component';
 import { CvDownloadCardComponent } from '../components/cv-download-card.component';
 import { ErrorBannerComponent } from '../components/error-banner/error-banner.component';
 import { FeedbackButtonsComponent } from '../components/feedback-buttons/feedback-buttons.component';
+import { LanguageSwitcherComponent } from '../components/language-switcher/language-switcher.component';
 import { MessageListComponent } from '../components/message-list/message-list.component';
 import { PrivacyNoticeComponent } from '../components/privacy-notice/privacy-notice.component';
 import { ProjectCardComponent } from '../components/project-card.component';
@@ -31,6 +32,7 @@ import { ChatService } from '../services/chat.service';
     CvDownloadCardComponent,
     ErrorBannerComponent,
     FeedbackButtonsComponent,
+    LanguageSwitcherComponent,
     MessageListComponent,
     PrivacyNoticeComponent,
     ProjectCardComponent,

@@ -118,8 +118,7 @@
       "name": "Derwing Medina",
       "role": "Desarrollador de software"
     },
-    "about": "Derwing Medina es desarrollador de software. Este asistente de IA responde por él sobre su experiencia, sus trabajos, sus estudios y sus proyectos, y puede entregar su CV.",
-    "welcome": "Hola, soy Derwing Medina (bueno, su cerebro clonado: un asistente de IA que habla por él). Pregúntame por mi experiencia, los trabajos que he tenido, mis estudios, o pídeme mi CV actualizado.",
+    "welcome": "Hola, soy Derwing Medina (bueno, mi cerebro clonado dentro de un asistente de AI). Pregúntame por mi experiencia, los trabajos que he tenido, mis estudios, o pídeme mi CV actualizado.",
     "chips": {
       "0": "¿Cuál es tu proyecto más complejo con Angular?",
       "1": "¿Cuáles son tus tecnologías principales?",
@@ -231,6 +230,12 @@
     "a11y": {
       "skip": "Saltar al chat",
       "new-tab": "(se abre en una pestaña nueva)"
+    },
+    "language": {
+      "label": "Idioma",
+      "es": "Español",
+      "en": "English",
+      "fr": "Français"
     }
   }
 }
