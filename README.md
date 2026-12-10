@@ -86,12 +86,12 @@ nvm use 22                  # el backend se desarrolla y prueba con Node 22
 #   GEMINI_API_KEY=<tu clave>
 #   CHAT_IP_SALT=<salida de openssl rand -hex 32>
 #   CHAT_ENABLED=true
-#   ALLOWED_ORIGINS=http://localhost:8888
+#   (ALLOWED_ORIGINS no hace falta: el origen de netlify dev coincide con el de la API)
 npx netlify-cli dev         # sirve Angular (4200) y las funciones en http://localhost:8888
 ```
-Sin `ALLOWED_ORIGINS` solo se acepta el origen de producción, así que una petición con `Origin: http://localhost:8888` recibe 403. Con la variable definida, solo se aceptan `https://` y `http://localhost` (cualquier puerto); el valor reemplaza al default, no se suma.
+La API acepta siempre las peticiones cuyo `Origin` coincide con el origen de la propia petición (el sitio llama a `/api/*` en su mismo dominio), así que funciona igual en producción, en deploy previews y en `netlify dev` sin configurar orígenes. `ALLOWED_ORIGINS` solo hace falta para permitir otros orígenes; con la variable definida se aceptan `https://` y `http://localhost` (cualquier puerto) y el valor reemplaza al default.
 
-Deploy previews: tienen otro origen (`https://deploy-preview-N--derwing-portfolio.netlify.app`). Para usar el chat en ellos, define `ALLOW_PREVIEW_ORIGINS=true` con ámbito Functions solo en el contexto deploy-preview (el default es `false`) y, si quieres el chat activo, `CHAT_ENABLED=true` en ese mismo contexto (en previews queda apagado por defecto).
+Deploy previews: cada preview llama a su propia API, así que no necesita configurar orígenes. `ALLOW_PREVIEW_ORIGINS=true` solo hace falta para que un preview acepte peticiones de otro preview. Para que el chat responda en un preview, define en el contexto deploy-preview (ámbito Functions) `CHAT_ENABLED=true`, `GEMINI_API_KEY` y `CHAT_IP_SALT`.
 
 Para probar solo las funciones sin Angular: `npx netlify-cli dev --offline --dir src/assets --command 'sleep 100000' --skip-wait-port`. Los Blobs locales no son atómicos bajo concurrencia (spike S4): no sirven para validar la exactitud de los contadores.
 
