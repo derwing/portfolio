@@ -36,10 +36,15 @@ export async function handleStatus(
     return preStreamError('METHOD_NOT_ALLOWED', { allow: 'GET' });
   }
   if (
-    !isOriginAllowed(request.headers.get('origin'), request.headers.get('sec-fetch-site'), {
-      allowedOrigins: deps.config.allowedOrigins,
-      allowPreviewOrigins: deps.config.allowPreviewOrigins
-    })
+    !isOriginAllowed(
+      request.headers.get('origin'),
+      request.headers.get('sec-fetch-site'),
+      {
+        allowedOrigins: deps.config.allowedOrigins,
+        allowPreviewOrigins: deps.config.allowPreviewOrigins
+      },
+      request.url
+    )
   ) {
     return preStreamError('FORBIDDEN');
   }

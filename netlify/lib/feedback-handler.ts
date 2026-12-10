@@ -69,7 +69,7 @@ export function createFeedbackHandler(
     if (request.method !== 'POST') {
       return preStreamError('METHOD_NOT_ALLOWED', { allow: 'POST' });
     }
-    if (!isOriginAllowed(request.headers.get('origin'), request.headers.get('sec-fetch-site'), config)) {
+    if (!isOriginAllowed(request.headers.get('origin'), request.headers.get('sec-fetch-site'), config, request.url)) {
       return preStreamError('FORBIDDEN');
     }
     const contentType = request.headers.get('content-type')?.split(';')[0]?.trim().toLowerCase();

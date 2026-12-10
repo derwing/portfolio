@@ -202,7 +202,7 @@ export function createChatHandler(deps: ChatHandlerDeps) {
     if (request.method !== 'POST') {
       return reject(preStreamError('METHOD_NOT_ALLOWED', { allow: ALLOWED_METHODS }), 'METHOD_NOT_ALLOWED');
     }
-    if (!isOriginAllowed(request.headers.get('origin'), request.headers.get('sec-fetch-site'), config)) {
+    if (!isOriginAllowed(request.headers.get('origin'), request.headers.get('sec-fetch-site'), config, request.url)) {
       return reject(preStreamError('FORBIDDEN'), 'FORBIDDEN');
     }
     if (!isJsonContentType(request.headers.get('content-type'))) {
