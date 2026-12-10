@@ -12,7 +12,7 @@ import { createGuard, type Guard, type KillSwitchFlagReader } from './guard';
 import type { GeminiPort } from './gemini-port';
 import { BASE_HEADERS, preStreamError } from './http';
 import { resolveToolCall } from './link-table';
-import { buildLogEvent, metricsForRequest, recordMetrics, type LogContext } from './logging';
+import { buildLogEvent, metricsForRequest, recordMetrics, type LogContext, type UnavailableReason } from './logging';
 import { isOriginAllowed } from './origin';
 import { buildQuestionSample, sampleKey, shouldSample, type QuestionSample } from './samples';
 import { buildSystemInstruction } from './system-instruction';
@@ -191,8 +191,8 @@ export function createChatHandler(deps: ChatHandlerDeps) {
     const startedAt = now();
     const config = deps.config();
 
-    const reject = (response: Response, errorCode: string, messageCount = 0): Response => {
-      logRequest(startedAt, config, messageCount, { status: response.status, errorCode });
+    const reject = (response: Response, errorCode: string, messageCount = 0, reason?: UnavailableReason): Response => {
+      logRequest(startedAt, config, messageCount, { status: response.status, errorCode, reason });
       return response;
     };
 
@@ -230,13 +230,14 @@ export function createChatHandler(deps: ChatHandlerDeps) {
     // Secretos y conocimiento antes del guard: si faltan, no se consume cuota.
     const { geminiApiKey, ipSalt } = deps.secrets();
     if (!geminiApiKey || !ipSalt) {
-      return reject(preStreamError('UNAVAILABLE'), 'UNAVAILABLE', messages.length);
+      const reason: UnavailableReason = geminiApiKey ? 'missing-ip-salt' : 'missing-gemini-key';
+      return reject(preStreamError('UNAVAILABLE'), 'UNAVAILABLE', messages.length, reason);
     }
     let systemInstruction: string;
     try {
       systemInstruction = buildSystemInstruction(lang, await deps.loadKnowledge());
     } catch {
-      return reject(preStreamError('UNAVAILABLE'), 'UNAVAILABLE', messages.length);
+      return reject(preStreamError('UNAVAILABLE'), 'UNAVAILABLE', messages.length, 'knowledge-unavailable');
     }
 
     const decision = await guardFor(ipSalt, config).check(context.ip);
@@ -244,7 +245,8 @@ export function createChatHandler(deps: ChatHandlerDeps) {
       return reject(
         preStreamError(decision.error, { retryAfterSeconds: decision.retryAfterSeconds }),
         decision.error,
-        messages.length
+        messages.length,
+        decision.error === 'UNAVAILABLE' ? 'storage-unavailable' : undefined
       );
     }
     if (decision.capWarning) {

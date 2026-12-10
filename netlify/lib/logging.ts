@@ -19,8 +19,13 @@ export interface LogContext {
   readonly toolsDropped?: number;
   /** Código de error estable (`UPSTREAM`, `RATE_LIMIT`...). */
   readonly errorCode?: string;
+  /** Causa interna de un `UNAVAILABLE` (lista cerrada, sin valores): solo va al log, nunca a la respuesta. */
+  readonly reason?: UnavailableReason;
   readonly capUsage?: { readonly count: number; readonly cap: number };
 }
+
+export type UnavailableReason =
+  'missing-gemini-key' | 'missing-ip-salt' | 'knowledge-unavailable' | 'storage-unavailable';
 
 export interface LogEvent {
   readonly ts: string;
@@ -31,6 +36,7 @@ export interface LogEvent {
   readonly toolsAccepted: number;
   readonly toolsDropped: number;
   readonly errorCode?: string;
+  readonly reason?: UnavailableReason;
   readonly tool?: { readonly name: string; readonly accepted: boolean };
   readonly capUsage?: { readonly count: number; readonly cap: number };
 }
@@ -48,6 +54,7 @@ export function buildLogEvent(ctx: LogContext): LogEvent {
     toolsDropped: ctx.toolsDropped ?? 0
   };
   if (ctx.errorCode !== undefined) event.errorCode = ctx.errorCode;
+  if (ctx.reason !== undefined) event.reason = ctx.reason;
   if (ctx.tool) event.tool = { name: ctx.tool.name, accepted: ctx.tool.accepted };
   if (ctx.capUsage) event.capUsage = { count: ctx.capUsage.count, cap: ctx.capUsage.cap };
   return event;

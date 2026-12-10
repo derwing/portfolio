@@ -352,13 +352,14 @@ describe('chat handler: errores previos al stream (sin llamar a Gemini)', () => 
   });
 
   it('503 UNAVAILABLE si falta la API key o la sal, sin detalles', async () => {
-    for (const secrets of [
-      { geminiApiKey: undefined, ipSalt: 'salt' },
-      { geminiApiKey: 'key', ipSalt: undefined }
-    ]) {
+    for (const [secrets, reason] of [
+      [{ geminiApiKey: undefined, ipSalt: 'salt' }, 'missing-gemini-key'],
+      [{ geminiApiKey: 'key', ipSalt: undefined }, 'missing-ip-salt']
+    ] as const) {
       const t = setup({ secrets });
       const res = await expectError(t, post(VALID_BODY), 503, 'UNAVAILABLE');
-      expect(await res.text()).not.toMatch(/key|salt|GEMINI|CHAT_IP/i);
+      expect(await res.text()).not.toMatch(/key|salt|GEMINI|CHAT_IP|reason/i);
+      expect(lastLog(t)['reason']).toBe(reason);
     }
   });
 
@@ -369,10 +370,16 @@ describe('chat handler: errores previos al stream (sin llamar a Gemini)', () => 
       }
     });
     await expectError(noKnowledge, post(VALID_BODY), 503, 'UNAVAILABLE');
+    expect(lastLog(noKnowledge)['reason']).toBe('knowledge-unavailable');
     expect(noKnowledge.stores.get('chat-quota')?.peek(utcDayKey(NOW))).toBeUndefined();
 
     const broken = setup();
     broken.store('chat-rate').failWith = new Error('down');
     await expectError(broken, post(VALID_BODY), 503, 'UNAVAILABLE');
+    expect(lastLog(broken)['reason']).toBe('storage-unavailable');
   });
 });
+
+function lastLog(t: { logs: string[] }): Record<string, unknown> {
+  return JSON.parse(t.logs.at(-1) as string) as Record<string, unknown>;
+}
