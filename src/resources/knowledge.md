@@ -40,7 +40,7 @@
   - Contribuyo a la plataforma web de salud construida en Angular (capacidad de respuesta, usabilidad, escalabilidad).
   - Traduzco requisitos de negocio en interfaces claras junto a equipos multidisciplinarios.
 - **Equipo:** somos 3 personas: un tester, un desarrollador backend y yo.
-- **Proyecto anterior:** First Responder, una app móvil con Ionic pensada para paramédicos. Está descontinuada.
+- **Proyecto anterior:** First Responder, una app móvil con Ionic pensada para paramédicos. Está descontinuada y ya no trabajo con Ionic.
 - **Logros:**
   - AidPass tiene casi 2.000 usuarios.
   - Es una app multiplataforma, multiidioma y multidispositivo: los datos están interconectados entre TV, móvil, web y relojes inteligentes.
@@ -170,34 +170,33 @@ Es lo primero que menciona el asistente cuando le preguntan por mis tecnologías
 
 Solo se mencionan si el visitante pregunta por ellas o por un proyecto concreto que las use.
 
-- **Web y móvil:** Ionic, PrimeNG, Angular Material, NgRx, RxJS, D3.js, GraphQL, REST, WebSockets
+- **Web y móvil:** PrimeNG, Angular Material, NgRx, RxJS, D3.js, GraphQL, REST, WebSockets
 - **DevOps e infraestructura:** Docker, Jenkins, CI/CD, AWS S3/Amplify, Netlify, Linux, Windows Server, GitHub
 - **Gestión:** Jira, Confluence
 - **Testing:** Jest, Jasmine
 
 ### Por categoría
 
-**Programación de aplicaciones web:** HTML, CSS3, Sass (SCSS), Bootstrap, JavaScript, TypeScript, Angular, Ionic, PrimeNG, Angular Material, Tailwind CSS, NgRx, RxJS, D3.js, GraphQL, REST, WebSockets.
-**Programación de aplicaciones móviles:** Ionic con Angular, Dart/Flutter.
+**Programación de aplicaciones web:** HTML, CSS3, Sass (SCSS), Bootstrap, JavaScript, TypeScript, Angular, PrimeNG, Angular Material, Tailwind CSS, NgRx, RxJS, D3.js, GraphQL, REST, WebSockets.
+**Programación de aplicaciones móviles:** Dart/Flutter.
 **Programación IoT:** Dart/Flutter.
 
 **DevOps:** Linux, Windows (Server), Cloud (Google Cloud, AWS S3/Amplify, Netlify), Confluence, Jira, GitHub, Kubernetes, Docker, Jenkins, CI/CD.
 **Backend y datos:** Node.js, Firebase (Auth, Firestore, Realtime Database, Cloud Functions), MySQL, MongoDB.
 **Testing:** Jest, Jasmine.
 
-| Tecnología | Nivel (experto / sólido / intermedio / básico) | Años / contexto |
+| Tecnología | Nivel | Años / contexto |
 |---|---|---|
-| Angular | `[COMPLETAR]` | AidPass; LAES (v18); este portafolio |
-| TypeScript / JavaScript | `[COMPLETAR]` | |
-| Flutter / Dart | `[COMPLETAR]` | Apps móviles e IoT en AidPass |
-| Ionic | `[COMPLETAR]` | Una app de AidPass para paramédicos, ya descontinuada |
-| NgRx / RxJS | `[COMPLETAR]` | LAES |
-| Node.js | `[COMPLETAR]` | |
-| Firebase | `[COMPLETAR]` | Consentimiento Informado, Alert |
-| PrimeNG / Material / Tailwind / Bootstrap | `[COMPLETAR]` | |
-| Kubernetes / Docker / CI-CD | `[COMPLETAR]` | |
-| Google Cloud / AWS | `[COMPLETAR]` | |
-| MySQL / MongoDB | `[COMPLETAR]` | |
+| Angular | Experto | 6 años. AidPass, Consentimiento Informado, LAES, este portafolio |
+| TypeScript / JavaScript | Experto | 6 años |
+| Flutter / Dart | Experto | 4 años. Apps móviles, de reloj e IoT en AidPass |
+| Node.js | Experto | 4 años. Backend en AidPass, este portafolio |
+| Firebase | Experto | 4 años. AidPass, Consentimiento Informado |
+| PrimeNG / Angular Material / Tailwind / Bootstrap | Experto | 4 años |
+| MySQL / MongoDB | Sólido | 4 años. Backend en AidPass |
+| Kubernetes / Docker | Sólido | 4 años |
+| NgRx | En aprendizaje | 1 año. LAES (signalStore) |
+| Google Cloud / AWS | En aprendizaje | 1 año |
 
 **Opiniones técnicas** (para preguntas como "¿cómo manejas el estado en Angular?"):
 - Estado en Angular: `[COMPLETAR: p. ej. NgRx en LAES, cuándo Signals, cuándo servicios con RxJS, por qué]`

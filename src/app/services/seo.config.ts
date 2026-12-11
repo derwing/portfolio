@@ -1,6 +1,7 @@
 /** Production domain. Also used in index.html, robots.txt and sitemap.xml. */
 export const SITE_URL = 'https://derwing-portfolio.netlify.app';
-export const OG_IMAGE_PATH = '/assets/og-image.jpg';
+/** `?v=N` obliga a WhatsApp, LinkedIn y otros a recargar la vista previa al cambiar la imagen. */
+export const OG_IMAGE_PATH = '/assets/og-image.jpg?v=2';
 
 export type SeoKey = 'chat' | 'home' | 'education' | 'projects';
 
