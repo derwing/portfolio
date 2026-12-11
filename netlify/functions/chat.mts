@@ -24,6 +24,10 @@ function getHandler(deployContext: string | undefined): ReturnType<typeof create
     saveSample: async (key, sample) => {
       const store = getStore({ name: `${storePrefixForContext(deployContext)}chat-samples`, consistency: 'strong' });
       await store.setJSON(key, sample);
+    },
+    saveGap: async (key, gap) => {
+      const store = getStore({ name: `${storePrefixForContext(deployContext)}chat-gaps`, consistency: 'strong' });
+      await store.setJSON(key, gap);
     }
   });
   return handleChat;

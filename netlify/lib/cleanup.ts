@@ -27,7 +27,11 @@ export interface CleanupOptions {
   readonly deployContext: string | undefined;
   readonly config: Pick<
     AppConfig,
-    'retentionCountersDays' | 'retentionSamplesDays' | 'retentionMetricsDays' | 'rateShortWindowSeconds'
+    | 'retentionCountersDays'
+    | 'retentionSamplesDays'
+    | 'retentionMetricsDays'
+    | 'retentionGapsDays'
+    | 'rateShortWindowSeconds'
   >;
   readonly nowMs: number;
   /** Abre una tienda por nombre completo (con el prefijo de contexto ya aplicado). */
@@ -87,7 +91,8 @@ export async function runCleanup(options: CleanupOptions): Promise<CleanupResult
     },
     { name: 'chat-quota', days: config.retentionCountersDays },
     { name: 'chat-metrics', days: config.retentionMetricsDays },
-    { name: 'chat-samples', days: config.retentionSamplesDays }
+    { name: 'chat-samples', days: config.retentionSamplesDays },
+    { name: 'chat-gaps', days: config.retentionGapsDays }
   ];
   const stores: CleanupStoreResult[] = [];
   for (const target of targets) {

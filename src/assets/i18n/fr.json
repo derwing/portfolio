@@ -26,7 +26,7 @@
       "family": "Famille",
       "call-method": "// Invoquer la fonction d'objectif de vie."
     },
-    "presentation": "Je suis un développeur de logiciels avec plus de 20 ans d'expérience dans le monde de l'IT. J'ai une passion pour la technologie et un engagement envers l'apprentissage continu. Je suis toujours à la recherche de nouveaux défis, j'aime résoudre des problèmes et chercher de nouvelles idées pour améliorer mon travail.",
+    "presentation": "Je suis un développeur Full Stack avec plus de 20 ans d'expérience dans le monde de l'IT. J'ai une passion pour la technologie et un engagement envers l'apprentissage continu. Je suis toujours à la recherche de nouveaux défis, j'aime résoudre des problèmes et chercher de nouvelles idées pour améliorer mon travail.",
     "presentations": {
       "title": "Présentations",
       "subtitle": "Dans cette section, vous pouvez voir certaines de mes présentations.",
@@ -49,7 +49,7 @@
     "to": "à:",
     "read-more": "à propos de cette société",
     "aidpass-info": "Société de services de soins médicaux d'urgence et de consultation médicale en ligne",
-    "aidpass-rol": "Responsable technique",
+    "aidpass-rol": "Développeur Full Stack",
     "conexven-info": "Société de vente et de services informatiques",
     "conexven-rol": "Responsable des opérations",
     "dbaccess-info": "Fournisseur de services de développement off-shore et de gestion de l'innovation des startups",
@@ -77,20 +77,20 @@
   },
   "seo": {
     "home": {
-      "title": "Derwing Medina | Portfolio de Développeur Logiciel",
-      "description": "Portfolio de Derwing Medina, développeur logiciel avec plus de 20 ans d'expérience en Angular, TypeScript, Ionic et DevOps. Projets, expérience, cours et recommandations."
+      "title": "Derwing Medina | Portfolio de Développeur Full Stack",
+      "description": "Portfolio de Derwing Medina, développeur Full Stack avec plus de 20 ans d'expérience en Angular, Node.js, Flutter et Firebase. Projets, expérience, cours et recommandations."
     },
     "education": {
       "title": "Formation | Derwing Medina",
-      "description": "Formation, cours et certifications de Derwing Medina, développeur logiciel."
+      "description": "Formation, cours et certifications de Derwing Medina, développeur Full Stack."
     },
     "projects": {
       "title": "Projets | Derwing Medina",
-      "description": "Projets logiciels sélectionnés de Derwing Medina, développeur logiciel."
+      "description": "Projets logiciels sélectionnés de Derwing Medina, développeur Full Stack."
     },
     "chat": {
       "title": "Derwing Medina | Assistant IA du portfolio",
-      "description": "Discutez avec l'assistant IA de Derwing Medina, développeur de logiciels : expérience, projets, études ou téléchargement de son CV."
+      "description": "Discutez avec l'assistant IA de Derwing Medina, développeur Full Stack : expérience, projets, études ou téléchargement de son CV."
     }
   },
   "a11y": {
@@ -116,7 +116,7 @@
   "chat": {
     "header": {
       "name": "Derwing Medina",
-      "role": "Développeur de logiciels"
+      "role": "Développeur Full Stack"
     },
     "welcome": "Bonjour, je suis Derwing Medina (enfin, mon cerveau cloné dans un assistant IA). Interrogez-moi sur mon expérience, mes emplois précédents, mes études, ou demandez-moi mon CV à jour.",
     "chips": {

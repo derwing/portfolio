@@ -53,3 +53,6 @@ Thumbs.db
 
 # Evaluation_Suite results (local)
 netlify/evaluation/results/
+
+# CSV exportados con npm run gaps:export (contienen preguntas de visitantes)
+/exports/

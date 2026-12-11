@@ -27,7 +27,8 @@ export const DEFAULTS = {
   questionSampleRate: 0.2,
   retentionCountersDays: 2,
   retentionSamplesDays: 30,
-  retentionMetricsDays: 90
+  retentionMetricsDays: 90,
+  retentionGapsDays: 180
 } as const;
 
 export interface AppConfig {
@@ -46,6 +47,7 @@ export interface AppConfig {
   readonly retentionCountersDays: number;
   readonly retentionSamplesDays: number;
   readonly retentionMetricsDays: number;
+  readonly retentionGapsDays: number;
   /** Fase 2: Turnstile se exige solo si hay secreto. Se expone el booleano, no el valor. */
   readonly turnstileEnabled: boolean;
 }
@@ -116,6 +118,7 @@ export function parseConfig(env: EnvSource): AppConfig {
     retentionCountersDays: parsePositiveInt(env['RETENTION_COUNTERS_DAYS'], DEFAULTS.retentionCountersDays),
     retentionSamplesDays: parsePositiveInt(env['RETENTION_SAMPLES_DAYS'], DEFAULTS.retentionSamplesDays),
     retentionMetricsDays: parsePositiveInt(env['RETENTION_METRICS_DAYS'], DEFAULTS.retentionMetricsDays),
+    retentionGapsDays: parsePositiveInt(env['RETENTION_GAPS_DAYS'], DEFAULTS.retentionGapsDays),
     turnstileEnabled: nonEmpty(env['TURNSTILE_SECRET'], '') !== ''
   };
 }
@@ -142,6 +145,7 @@ const ENV_KEYS = [
   'RETENTION_COUNTERS_DAYS',
   'RETENTION_SAMPLES_DAYS',
   'RETENTION_METRICS_DAYS',
+  'RETENTION_GAPS_DAYS',
   'TURNSTILE_SECRET'
 ] as const;
 

@@ -26,7 +26,7 @@ export class WorkExperienceComponent implements OnInit, DoCheck {
       {
         name: 'Atlas Global Protection inc - Canada',
         rol: this.translate.instant('section3.aidpass-rol'),
-        date: `${this.translate.instant('section3.since')} 11/2019 ${this.translate.instant('section3.to')} -`,
+        date: `${this.translate.instant('section3.since')} 12/2019 ${this.translate.instant('section3.to')} -`,
         icon: PrimeIcons.HEART,
         color: 'red',
         img: 'aidpass-logo.svg',

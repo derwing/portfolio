@@ -8,6 +8,7 @@ const config = {
   retentionCountersDays: DEFAULTS.retentionCountersDays,
   retentionSamplesDays: DEFAULTS.retentionSamplesDays,
   retentionMetricsDays: DEFAULTS.retentionMetricsDays,
+  retentionGapsDays: DEFAULTS.retentionGapsDays,
   rateShortWindowSeconds: DEFAULTS.rateShortWindowSeconds
 };
 async function seed(store: FakeBlobStore, keys: string[]) {
@@ -56,7 +57,7 @@ describe('runCleanup', () => {
       openStore,
       log: (m) => logs.push(m)
     });
-    expect(r.ran && r.stores.map((s) => s.deleted)).toEqual([1, 1, 1, 1]);
+    expect(r.ran && r.stores.map((s) => s.deleted)).toEqual([1, 1, 1, 1, 0]);
     expect(await keysOf(stores.get('chat-quota')!)).toEqual([day(0), day(1)].sort());
     expect(await keysOf(stores.get('chat-metrics')!)).toEqual([`${day(10)}/requests`]);
     expect(await keysOf(stores.get('chat-samples')!)).toEqual([`samples/${day(5)}/a`]);
@@ -75,11 +76,14 @@ describe('runCleanup', () => {
       `fd/h/${day(0)}`
     ]);
     await seed(openStore('chat-samples') as FakeBlobStore, [`${day(40)}/u1`, `${day(2)}/u2`]);
+    await seed(openStore('chat-gaps') as FakeBlobStore, [`${day(200)}/g1`, `${day(40)}/g2`]);
     await runCleanup({ deployContext: 'production', config, nowMs: NOW, openStore, log: () => undefined });
     expect(await keysOf(stores.get('chat-rate')!)).toEqual(
       [`status/h/${win(0, 300)}`, `fs/h/${win(0, w)}`, `fd/h/${day(0)}`].sort()
     );
     expect(await keysOf(stores.get('chat-samples')!)).toEqual([`${day(2)}/u2`]);
+    // Los huecos de conocimiento duran más (180 días por defecto).
+    expect(await keysOf(stores.get('chat-gaps')!)).toEqual([`${day(40)}/g2`]);
   });
   it('un error al borrar una clave o abrir una tienda no detiene el resto', async () => {
     const { stores, openStore } = setup();
@@ -103,7 +107,8 @@ describe('runCleanup', () => {
       ['chat-rate', 0, 0],
       ['chat-quota', 1, 1],
       ['chat-metrics', 0, 1],
-      ['chat-samples', 1, 0]
+      ['chat-samples', 1, 0],
+      ['chat-gaps', 0, 0]
     ]);
     expect(await keysOf(stores.get('chat-quota')!)).toEqual([day(3)]);
   });

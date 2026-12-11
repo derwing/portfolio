@@ -8,6 +8,7 @@ import type {
 import { DEFAULTS } from './config';
 import type { GeminiChunk, GeminiInput, GeminiPort } from './gemini-port';
 import { PROJECTS } from './link-table';
+import { GAP_TOOL_NAME } from './gaps';
 import { isBlockedFinishReason, isBlockedPromptFeedback, mapUpstreamError } from './upstream-errors';
 import type { UpstreamErrorCode } from './upstream-errors';
 
@@ -58,6 +59,18 @@ export const FUNCTION_DECLARATIONS: readonly FunctionDeclaration[] = [
   {
     name: 'show_contact',
     description: 'Muestra al visitante las opciones de contacto de Derwing.'
+  },
+  {
+    name: GAP_TOOL_NAME,
+    description:
+      'Registro interno, invisible para el visitante: úsala cuando la pregunta pide un dato profesional de Derwing que no está en el conocimiento.',
+    parameters: {
+      type: Type.OBJECT,
+      properties: {
+        topic: { type: Type.STRING, description: 'Tema que falta, en pocas palabras (p. ej. "logros en AidPass").' }
+      },
+      required: ['topic']
+    }
   }
 ];
 

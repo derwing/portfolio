@@ -19,6 +19,7 @@ describe('parseConfig', () => {
       retentionCountersDays: 2,
       retentionSamplesDays: 30,
       retentionMetricsDays: 90,
+      retentionGapsDays: 180,
       turnstileEnabled: false
     });
   });

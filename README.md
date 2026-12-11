@@ -75,6 +75,7 @@ Se definen en el panel de Netlify con ámbito **Functions** (las de `netlify.tom
 | `RETENTION_COUNTERS_DAYS` | Retención de contadores (días) | `2` | No |
 | `RETENTION_SAMPLES_DAYS` | Retención de muestras (días) | `30` | No |
 | `RETENTION_METRICS_DAYS` | Retención de métricas (días) | `90` | No |
+| `RETENTION_GAPS_DAYS` | Retención de las preguntas sin respuesta en `knowledge.md` (días) | `180` | No |
 | `TURNSTILE_SECRET` | Reservada para la fase 2 (Turnstile). Hoy solo se lee como booleano, no se exige token | vacío | Sí |
 
 Genera la sal con `openssl rand -hex 32`. Cambiarla reinicia los límites por IP.
@@ -100,7 +101,15 @@ Para probar solo las funciones sin Angular: `npx netlify-cli dev --offline --dir
 npm run test:server         # Vitest del backend, con cobertura (Node 22)
 npm run build && npm run check:bundle   # falla si el bundle contiene secretos, el SDK o texto de knowledge.md/System_Instruction
 npm run pending:checklist   # lista los Pending_Marker de knowledge.md con línea y sección
+npm run gaps:export         # descarga en un CSV las preguntas que el asistente no supo responder (--preview para previews)
 ```
+### Preguntas sin respuesta en `knowledge.md`
+Cuando el asistente no encuentra un dato en `knowledge.md`, llama a la herramienta interna `report_missing_info(topic)`. El visitante no la ve. El servidor guarda entonces un registro en la tienda `chat-gaps` de Netlify Blobs: fecha, idioma, pregunta, tema que faltaba y un extracto de la respuesta (sin IP ni cabeceras). Se guardan todas, sin muestreo, y se borran a los 180 días (`RETENTION_GAPS_DAYS`).
+
+Para descargarlas en un solo CSV (se abre en Excel o Google Sheets):
+1. Añade a tu `.env` local `NETLIFY_SITE_ID` (Project configuration → General → Project ID) y `NETLIFY_AUTH_TOKEN` (User settings → Applications → Personal access tokens). El token da acceso a tu cuenta de Netlify: no lo subas al repo.
+2. Ejecuta `nvm use 22 && npm run gaps:export`. Usa `--preview` para los datos de los deploy previews, `--since AAAA-MM-DD` para filtrar por fecha y `--out archivo.csv` para elegir la ruta.
+3. El CSV se guarda en `exports/` (ignorado por git). Las celdas que empiezan por `=`, `+`, `-` o `@` llevan un apóstrofo delante para que Excel o Sheets no las ejecuten como fórmulas.
 
 ### Mantener `knowledge.md`
 - Es la única fuente del asistente. Se filtra al cargarse: se quitan el bloque de instrucciones de uso, la sección de discrepancias y las notas internas.

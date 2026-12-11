@@ -11,25 +11,29 @@
 ## 1. Identidad y resumen
 
 - **Nombre:** Derwing Medina
-- **Titular profesional:** FrontEnd Developer / Team Lead (CV) · "Líder técnico" y "desarrollador de software" (portafolio en español) · "Technical leader & Developer" (portafolio en inglés) `[CONFIRMAR]` `[COMPLETAR titular profesional único: decisión abierta del dueño]`
+- **Titular profesional:** Full Stack Developer (en español: Desarrollador Full Stack). Es como me presento.
 - **Ubicación:** Bogotá, Colombia (trabajo remoto)
-- **Resumen (versión del portafolio):**
-  Desarrollador de software con más de 20 años de experiencia en el mundo TI. Pasión por la tecnología y compromiso con el aprendizaje continuo; siempre en busca de nuevos desafíos, disfruta resolver problemas y buscar ideas para mejorar su trabajo.
+- **Resumen:**
+  Soy Desarrollador Full Stack con más de 25 años en TI y más de 6 dedicado de lleno al desarrollo de software. Desde 2019, en AidPass, trabajo en todo el stack: aplicaciones web con Angular, apps móviles e IoT con Flutter, y APIs y backend con Node.js, Firebase, MongoDB y MySQL, además de guiar al equipo de desarrollo. Antes pasé 20 años en infraestructura, redes, soporte y operaciones, y fundé dos empresas. Eso me da una visión práctica del negocio, de cómo se despliega y mantiene el software en producción y de cómo trabajar con clientes y equipos. Me mueve el aprendizaje continuo y resolver problemas.
 - **Qué puedo hacer por ti (del portafolio):** más de 20 años manejando soporte, infraestructura, redes y servidores, y en los últimos años inmerso en el desarrollo de software; conocimiento de tecnologías y procesos para apoyar los procesos técnicos de un cliente. Fundó 2 empresas y participó en rondas de negocios para emprendedores, lo que le da experiencia en gestión de equipos con impacto positivo en el negocio.
 - **Valores y forma de trabajar (del portafolio):** curiosidad (usada para construir cosas), fiabilidad (busca entender rápido el negocio para aportar valor), alta ética de trabajo (no negociable) y sentido común ("más necesario de lo que se piensa en el mundo TI").
-- **Años de experiencia:** el CV registra TI desde 1999 (más de 25 años); el portafolio dice "más de 20". Desarrollo frontend/mobile desde `[COMPLETAR año]`. `[DECIDIR cómo comunicarlo]`
-- **Qué busco / disponibilidad:** `[COMPLETAR: tipo de roles, contrato/remoto, disponibilidad, zonas horarias]`
+- **Años de experiencia:** más de 25 años en TI (desde enero de 1999). Desarrollo de software a tiempo completo desde diciembre de 2019, en AidPass (más de 6 años). Antes hice desarrollo puntual en JavaScript y configuración de software en DBAccess, pero mi trayectoria hasta 2019 fue sobre todo infraestructura, soporte y operaciones.
+- **Qué busco:** roles de Frontend Developer, Full Stack Developer o Mobile Developer, en modalidad remota o híbrida (desde Bogotá).
+- **Zonas horarias:** puedo trabajar en horario de Estados Unidos, Canadá y Latinoamérica.
+- **Disponibilidad y tipo de contrato:** `[COMPLETAR: desde cuándo puedo empezar; empleo fijo, contrato o freelance]`
 
 ---
 
 ## 2. Experiencia profesional
 
 ### AidPass — Atlas Global Protection Inc. (Canadá, remoto)
-- **Rol:** Frontend Developer / Team Lead (CV) · Líder técnico (portafolio en español) · "Technical leader & Developer" (portafolio en inglés) · "Responsable technique" (portafolio en francés) `[CONFIRMAR cargo]`
-- **Periodo:** desde diciembre 2019 (CV) / noviembre 2019 (portafolio) — actualidad `[CONFIRMAR mes de inicio]`
+- **Rol:** Full Stack Developer
+- **Periodo:** desde diciembre 2019 — actualidad
 - **La empresa:** servicios de atención médica de urgencia y consultas médicas en línea.
 - **Más información de la empresa:** https://www.aidpass.com/home/about-us
 - **Qué hago:**
+  - Trabajo en todo el stack: desarrollo web, móvil, APIs y bases de datos.
+  - Desarrollo, modifico y despliego el backend con Node.js, Firebase Functions, MongoDB y MySQL.
   - Superviso al equipo de desarrollo y guío a desarrolladores frontend, backend y mobile.
   - Desarrollo aplicaciones móviles y soluciones IoT con Flutter.
   - Contribuyo a la plataforma web de salud construida en Angular (capacidad de respuesta, usabilidad, escalabilidad).
@@ -312,10 +316,10 @@ Si el visitante pregunta por alguno de estos temas, el asistente responde que no
 
 ## 13. Discrepancias detectadas entre fuentes (resolver y borrar esta sección)
 
-1. `[CONFIRMAR]` **Inicio en AidPass:** noviembre 2019 (portafolio) vs diciembre 2019 (CV).
-2. `[CONFIRMAR]` **Cargo en AidPass:** "Líder técnico" (portafolio es), "Technical leader & Developer" (portafolio en), "Responsable technique" (portafolio fr) vs "Frontend Developer / Team Lead" (CV).
+1. **Inicio en AidPass:** resuelto, diciembre 2019 (decisión del dueño).
+2. **Cargo en AidPass:** resuelto, Full Stack Developer (decisión del dueño; el CV se actualizará).
 3. `[CONFIRMAR]` **Cargo en ConexVen:** "Director de Operaciones" (portafolio es y descripción del CV), "Chief Operating Officer" (portafolio en), "Responsable des opérations" (portafolio fr) vs "Operating Officer" (título del CV).
-4. `[CONFIRMAR]` **Años de experiencia:** "más de 20" (portafolio) vs 1999 como inicio (CV) → más de 25.
+4. **Años de experiencia:** resuelto, más de 25 años en TI y desarrollo a tiempo completo desde diciembre de 2019 (decisión del dueño). Los textos del sitio clásico siguen diciendo "más de 20".
 5. **Enlaces de Google Play** del portafolio llevan una coma mal puesta (`apps/,details`); en este archivo ya están corregidos, pero hay que corregirlos también en `latest-projects.component.ts`. Que "Alert for Watch" use el mismo enlace que "Alert" es correcto.
 6. **Stack:** resuelto. La sección 4 refleja la decisión del dueño (Stack principal y "También he usado en proyectos").
 7. `[CONFIRMAR]` **Zona prohibida (sección 11):** lista pendiente de aprobación del dueño.

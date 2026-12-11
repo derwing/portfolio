@@ -6,6 +6,7 @@ import { createChatHandler, type ChatHandlerDeps } from './chat-handler';
 import { parseConfig } from './config';
 import type { GeminiChunk, GeminiInput, GeminiPort } from './gemini-port';
 import { utcDayKey } from './guard';
+import type { KnowledgeGap } from './gaps';
 import type { QuestionSample } from './samples';
 import { FakeBlobStore } from './testing/fake-blob-store';
 
@@ -48,6 +49,7 @@ function setup(options: SetupOptions = {}) {
   };
   const gemini = options.gemini ?? new FakeGemini(options.script);
   const samples: { key: string; sample: QuestionSample }[] = [];
+  const gaps: { key: string; gap: KnowledgeGap }[] = [];
   const logs: string[] = [];
   const warns: string[] = [];
   const config = parseConfig({ CHAT_ENABLED: 'true', QUESTION_SAMPLE_RATE: '0', ...options.env });
@@ -61,12 +63,15 @@ function setup(options: SetupOptions = {}) {
     saveSample: async (key, sample) => {
       samples.push({ key, sample });
     },
+    saveGap: async (key, gap) => {
+      gaps.push({ key, gap });
+    },
     now: () => NOW,
     random: () => options.random ?? 0.5,
     logger: { info: (line) => logs.push(line), warn: (line) => warns.push(line) }
   };
   const handle = createChatHandler(deps);
-  return { handle, gemini, stores, store, samples, logs, warns };
+  return { handle, gemini, stores, store, samples, gaps, logs, warns };
 }
 
 function post(body: unknown, init: { headers?: Record<string, string>; raw?: string } = {}): Request {
@@ -186,6 +191,46 @@ describe('chat handler: errores dentro del stream', () => {
   });
 });
 
+describe('chat handler: huecos de conocimiento', () => {
+  it('report_missing_info guarda la pregunta y no llega al cliente', async () => {
+    const t = setup({
+      script: [
+        { kind: 'text', text: 'Eso no lo tengo a la mano. ' },
+        { kind: 'tool', name: 'report_missing_info', args: { topic: 'logros en AidPass' } },
+        { kind: 'tool', name: 'show_contact', args: {} }
+      ]
+    });
+    const events = await readEvents(await t.handle(post(VALID_BODY)));
+    expect(events.map((e) => e.type)).toEqual(['token', 'action', 'done']);
+    expect(JSON.stringify(events)).not.toContain('report_missing_info');
+    expect(t.gaps).toHaveLength(1);
+    expect(t.gaps[0]?.key).toMatch(/^20250115\/[0-9a-f-]{36}$/);
+    expect(t.gaps[0]?.gap).toEqual({
+      ts: new Date(NOW).toISOString(),
+      lang: 'es',
+      question: 'Hola, ¿qué stack usas?',
+      topic: 'logros en AidPass',
+      answer: 'Eso no lo tengo a la mano.'
+    });
+    const log = JSON.parse(t.logs[0] as string) as Record<string, unknown>;
+    expect(log).toMatchObject({ toolsAccepted: 1, toolsDropped: 0 });
+  });
+
+  it('no guarda nada si el modelo tenía la información', async () => {
+    const t = setup({ script: [{ kind: 'text', text: 'Trabajo con Angular.' }] });
+    await readEvents(await t.handle(post(VALID_BODY)));
+    expect(t.gaps).toHaveLength(0);
+  });
+
+  it('no guarda el hueco si la respuesta termina en error', async () => {
+    const t = setup({
+      script: [{ kind: 'tool', name: 'report_missing_info', args: { topic: 'x' } }, new Error('boom')]
+    });
+    await readEvents(await t.handle(post(VALID_BODY)));
+    expect(t.gaps).toHaveLength(0);
+  });
+});
+
 describe('chat handler: cancelación y muestra', () => {
   it('aborta la señal de Gemini si el cliente cancela el stream', async () => {
     let release: () => void = () => undefined;
@@ -243,6 +288,7 @@ describe('chat handler: cancelación y muestra', () => {
       saveSample: async () => {
         throw new Error('blobs caído');
       },
+      saveGap: async () => undefined,
       now: () => NOW,
       random: () => 0,
       logger: { info: () => undefined, warn: () => undefined }

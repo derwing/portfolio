@@ -15,6 +15,7 @@ import { resolveToolCall } from './link-table';
 import { buildLogEvent, metricsForRequest, recordMetrics, type LogContext, type UnavailableReason } from './logging';
 import { isOriginAllowed } from './origin';
 import { buildQuestionSample, sampleKey, shouldSample, type QuestionSample } from './samples';
+import { GAP_ANSWER_MAX, GAP_TOOL_NAME, buildKnowledgeGap, gapKey, gapTopic, type KnowledgeGap } from './gaps';
 import { buildSystemInstruction } from './system-instruction';
 import { mapUpstreamError } from './upstream-errors';
 
@@ -63,6 +64,8 @@ export interface ChatHandlerDeps {
   readonly secrets: () => { readonly geminiApiKey: string | undefined; readonly ipSalt: string | undefined };
   /** Guarda un Question_Sample (clave `{yyyymmdd}/{uuid}` de la tienda `chat-samples`). */
   readonly saveSample: (key: string, sample: QuestionSample) => Promise<void>;
+  /** Guarda una pregunta sin respuesta en `knowledge.md` (tienda `chat-gaps`). Mejor esfuerzo. */
+  readonly saveGap: (key: string, gap: KnowledgeGap) => Promise<void>;
   readonly now?: () => number;
   /** Devuelve un número en [0, 1). */
   readonly random?: () => number;
@@ -271,6 +274,8 @@ export function createChatHandler(deps: ChatHandlerDeps) {
         };
         let toolsAccepted = 0;
         let toolsDropped = 0;
+        let answerExcerpt = '';
+        let missingTopic: string | null = null;
         let firstTool: { name: string; accepted: boolean } | undefined;
         let errorCode: string | undefined;
         let terminal: StreamEvent | null = null;
@@ -289,7 +294,12 @@ export function createChatHandler(deps: ChatHandlerDeps) {
           for await (const chunk of chunks) {
             if (signal.aborted) break;
             if (chunk.kind === 'text') {
+              if (answerExcerpt.length < GAP_ANSWER_MAX) answerExcerpt += chunk.text;
               send({ type: 'token', data: { t: chunk.text } });
+            } else if (chunk.kind === 'tool' && chunk.name === GAP_TOOL_NAME) {
+              // Registro interno: no se envía al cliente ni cuenta como tool aceptada o descartada.
+              const topic = gapTopic(chunk.args);
+              missingTopic = missingTopic ? (topic ? `${missingTopic}; ${topic}` : missingTopic) : topic;
             } else if (chunk.kind === 'tool') {
               const action = resolveToolCall(chunk.name, chunk.args);
               firstTool ??= { name: chunk.name, accepted: action !== null };
@@ -344,6 +354,10 @@ export function createChatHandler(deps: ChatHandlerDeps) {
               const key = sampleKey(nowMs).slice('samples/'.length);
               tasks.push(deps.saveSample(key, sample).catch(() => undefined));
             }
+          }
+          if (missingTopic !== null && errorCode === undefined) {
+            const gap = buildKnowledgeGap(messages, lang, missingTopic, answerExcerpt, nowMs);
+            if (gap) tasks.push(deps.saveGap(gapKey(nowMs), gap).catch(() => undefined));
           }
           await Promise.allSettled(tasks);
         };

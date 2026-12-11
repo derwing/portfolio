@@ -26,7 +26,7 @@
       "family": "Family",
       "call-method": "// Call method life purpose."
     },
-    "presentation": "I am a software developer with over 20 years of experience in the IT world. I have a passion for technology and a commitment to continuous learning. I am always looking for new challenges, I love solving problems and seeking new ideas to improve my work.",
+    "presentation": "I am a Full Stack developer with over 20 years of experience in the IT world. I have a passion for technology and a commitment to continuous learning. I am always looking for new challenges, I love solving problems and seeking new ideas to improve my work.",
     "presentations": {
       "title": "Presentations",
       "subtitle": "In this section you can see some of my presentations.",
@@ -49,7 +49,7 @@
     "to": "to:",
     "read-more": "About this company",
     "aidpass-info": "Emergency medical care services and online medical consultations company.",
-    "aidpass-rol": "Technical leader & Developer",
+    "aidpass-rol": "Full Stack Developer",
     "conexven-info": "Company of services and sale of computer items.",
     "conexven-rol": "Chief Operating Officer",
     "dbaccess-info": "Provider of off-shore development and startup innovation management services.",
@@ -77,20 +77,20 @@
   },
   "seo": {
     "home": {
-      "title": "Derwing Medina | Software Developer Portfolio",
-      "description": "Portfolio of Derwing Medina, software developer with 20+ years of experience in Angular, TypeScript, Ionic and DevOps. Projects, experience, courses and recommendations."
+      "title": "Derwing Medina | Full Stack Developer Portfolio",
+      "description": "Portfolio of Derwing Medina, Full Stack developer with 20+ years of experience in Angular, Node.js, Flutter and Firebase. Projects, experience, courses and recommendations."
     },
     "education": {
       "title": "Education | Derwing Medina",
-      "description": "Education, courses and certifications of Derwing Medina, software developer."
+      "description": "Education, courses and certifications of Derwing Medina, Full Stack developer."
     },
     "projects": {
       "title": "Projects | Derwing Medina",
-      "description": "Selected software projects by Derwing Medina, software developer."
+      "description": "Selected software projects by Derwing Medina, Full Stack developer."
     },
     "chat": {
       "title": "Derwing Medina | Portfolio AI assistant",
-      "description": "Chat with the AI assistant of Derwing Medina, software developer: ask about his experience, projects and studies, or download his CV."
+      "description": "Chat with the AI assistant of Derwing Medina, Full Stack developer: ask about his experience, projects and studies, or download his CV."
     }
   },
   "a11y": {
@@ -116,7 +116,7 @@
   "chat": {
     "header": {
       "name": "Derwing Medina",
-      "role": "Software developer"
+      "role": "Full Stack Developer"
     },
     "welcome": "Hi, I'm Derwing Medina (well, my cloned brain inside an AI assistant). Ask me about my experience, the jobs I've had, my education, or ask me for my updated resume.",
     "chips": {

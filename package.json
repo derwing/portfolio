@@ -13,7 +13,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "pending:checklist": "node scripts/pending-checklist.mjs",
-    "check:bundle": "node scripts/check-bundle-secrets.mjs"
+    "check:bundle": "node scripts/check-bundle-secrets.mjs",
+    "gaps:export": "node scripts/export-gaps.mjs"
   },
   "private": true,
   "engines": {
