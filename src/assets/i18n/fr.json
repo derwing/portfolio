@@ -26,7 +26,7 @@
       "family": "Famille",
       "call-method": "// Invoquer la fonction d'objectif de vie."
     },
-    "presentation": "Je suis un développeur Full Stack avec plus de 20 ans d'expérience dans le monde de l'IT. J'ai une passion pour la technologie et un engagement envers l'apprentissage continu. Je suis toujours à la recherche de nouveaux défis, j'aime résoudre des problèmes et chercher de nouvelles idées pour améliorer mon travail.",
+    "presentation": "Je suis un développeur Full Stack avec plus de 25 ans d'expérience dans le monde de l'IT. J'ai une passion pour la technologie et un engagement envers l'apprentissage continu. Je suis toujours à la recherche de nouveaux défis, j'aime résoudre des problèmes et chercher de nouvelles idées pour améliorer mon travail.",
     "presentations": {
       "title": "Présentations",
       "subtitle": "Dans cette section, vous pouvez voir certaines de mes présentations.",
@@ -51,7 +51,7 @@
     "aidpass-info": "Société de services de soins médicaux d'urgence et de consultation médicale en ligne",
     "aidpass-rol": "Développeur Full Stack",
     "conexven-info": "Société de vente et de services informatiques",
-    "conexven-rol": "Responsable des opérations",
+    "conexven-rol": "Fondateur et responsable des opérations",
     "dbaccess-info": "Fournisseur de services de développement off-shore et de gestion de l'innovation des startups",
     "dbaccess-rol": "Chef de l'infrastructure",
     "umc-info": "Instituto Universitario de la Marina Mercante de Venezuela",
@@ -78,7 +78,7 @@
   "seo": {
     "home": {
       "title": "Derwing Medina | Portfolio de Développeur Full Stack",
-      "description": "Portfolio de Derwing Medina, développeur Full Stack avec plus de 20 ans d'expérience en Angular, Node.js, Flutter et Firebase. Projets, expérience, cours et recommandations."
+      "description": "Portfolio de Derwing Medina, développeur Full Stack avec plus de 25 ans dans l'IT et une expérience en Angular, Node.js, Flutter et Firebase. Projets, expérience, cours et recommandations."
     },
     "education": {
       "title": "Formation | Derwing Medina",
@@ -160,53 +160,33 @@
     "projects": {
       "aidpass-web": {
         "name": "AidPass (plateforme web)",
-        "description": "Plateforme web d'AidPass.",
+        "description": "Plateforme web où les utilisateurs constituent leur dossier médical et y donnent accès par QR code et code PIN, même en cas d’urgence.",
         "stack": ["Angular", "Angular Material"]
       },
       "aidpass-alert": {
         "name": "AidPass Alert",
-        "description": "Application mobile pour envoyer des alertes d'urgence médicale à ses proches.",
-        "stack": ["Flutter", "Dart"]
+        "description": "Application mobile avec près de 9 types d’alertes d’urgence (médicale, séisme, enlèvement) pour prévenir ses proches.",
+        "stack": ["Flutter", "Dart", "Firebase"]
       },
       "aidpass-alert-watch": {
         "name": "AidPass Alert for Watch",
-        "description": "Version pour montre connectée des alertes d'urgence médicale.",
-        "stack": ["Flutter", "Dart"]
-      },
-      "aidpass-first-responder": {
-        "name": "First Responder (AidPass)",
-        "description": "Application mobile d'AidPass pour les premiers intervenants.",
-        "stack": ["Ionic"]
+        "description": "Version pour montre connectée d’AidPass Alert, synchronisée avec le mobile et le web sur Android et Apple.",
+        "stack": ["Flutter", "Dart", "Firebase"]
       },
       "laes": {
         "name": "LAES",
-        "description": "Application web avec gestion d'état centralisée.",
+        "description": "Application web pour gérer les cours en ligne et les agendas des élèves d’un professeur d’anglais.",
         "stack": ["Angular 18", "TailwindCSS", "NgRx"]
       },
       "consentimiento-informado": {
         "name": "Consentimiento Informado",
-        "description": "Application web de consentement éclairé.",
+        "description": "Application web permettant aux patients d’un établissement de santé colombien de remplir leurs consentements éclairés avant leur rendez-vous. Plus de 34 000 patients inscrits.",
         "stack": ["Angular 18", "PrimeNG 18", "Firebase"]
       },
-      "finanzas-ai": {
-        "name": "Finanzas con AI",
-        "description": "Application web de finances personnelles avec IA.",
-        "stack": ["Angular 18", "IA", "PrimeNG", "TailwindCSS"]
-      },
-      "ulalovers": {
-        "name": "UlaLovers",
-        "description": "Application web développée avec Ionic.",
-        "stack": ["Ionic", "API REST"]
-      },
-      "romulo-betancourt": {
-        "name": "Rómulo Betancourt",
-        "description": "Site web d'un institut d'enseignement.",
-        "stack": ["WordPress"]
-      },
-      "gift-app": {
-        "name": "GiftApp",
-        "description": "Application web de cadeaux.",
-        "stack": ["Angular", "API REST"]
+      "portfolio-ai": {
+        "name": "Portfolio avec assistant IA",
+        "description": "Ce site : un portfolio avec un assistant IA qui répond en streaming et affiche des cartes, réalisé avec Angular 21, Netlify Functions et Gemini.",
+        "stack": ["Angular 21", "PrimeNG 21", "Node.js", "Netlify Functions", "Gemini API"]
       }
     },
     "errors": {

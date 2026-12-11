@@ -20,63 +20,40 @@ const AIDPASS_ALERT_URL = 'https://play.google.com/store/apps/details?id=com.aid
 export const PROJECTS = {
   'aidpass-web': {
     name: 'AidPass (plataforma web)',
-    description: 'Plataforma web de AidPass.',
+    description: 'Plataforma web donde los usuarios construyen su historia médica y la comparten por QR y PIN.',
     stack: ['Angular', 'Angular Material'],
     url: 'https://www.aidpass.com'
   },
   'aidpass-alert': {
     name: 'AidPass Alert',
-    description: 'App móvil para enviar alertas de emergencia médica a seres queridos.',
-    stack: ['Flutter', 'Dart'],
+    description: 'App móvil con casi 9 tipos de alerta de emergencia (médica, sismo, secuestro) para seres queridos.',
+    stack: ['Flutter', 'Dart', 'Firebase'],
     url: AIDPASS_ALERT_URL
   },
   'aidpass-alert-watch': {
     name: 'AidPass Alert for Watch',
-    description: 'Versión para smartwatch de las alertas de emergencia médica.',
-    stack: ['Flutter', 'Dart'],
+    description: 'Versión para reloj inteligente de AidPass Alert, sincronizada con móvil y web.',
+    stack: ['Flutter', 'Dart', 'Firebase'],
     url: AIDPASS_ALERT_URL
   },
-  'aidpass-first-responder': {
-    name: 'First Responder (AidPass)',
-    description: 'App móvil de AidPass para primeros respondientes.',
-    stack: ['Ionic'],
-    url: 'https://play.google.com/store/apps/details?id=app.aidpass.firstresponder'
+  'portfolio-ai': {
+    name: 'Portafolio con asistente de IA',
+    description: 'Este sitio: portafolio con un asistente de IA (Angular 21, Netlify Functions y Gemini).',
+    stack: ['Angular 21', 'PrimeNG 21', 'Node.js', 'Netlify Functions', 'Gemini API'],
+    url: 'https://derwing-portfolio.netlify.app'
   },
   laes: {
     name: 'LAES',
-    description: 'Aplicación web con manejo de estado centralizado.',
+    description: 'Web para gestionar las clases en línea y las agendas de los estudiantes de un profesor de inglés.',
     stack: ['Angular 18', 'TailwindCSS', 'NgRx'],
     url: 'https://laes.netlify.app'
   },
   'consentimiento-informado': {
     name: 'Consentimiento Informado',
-    description: 'Aplicación web de consentimiento informado.',
+    description:
+      'Web app con la que los pacientes de una IPS diligencian sus consentimientos informados antes de la cita.',
     stack: ['Angular 18', 'PrimeNG 18', 'Firebase'],
     url: 'https://consentimientoinformado.com.co'
-  },
-  'finanzas-ai': {
-    name: 'Finanzas con AI',
-    description: 'Aplicación web de finanzas personales con IA.',
-    stack: ['Angular 18', 'AI', 'PrimeNG', 'TailwindCSS'],
-    url: 'https://cuotas-tc.netlify.app/'
-  },
-  ulalovers: {
-    name: 'UlaLovers',
-    description: 'Aplicación web construida con Ionic.',
-    stack: ['Ionic', 'REST API'],
-    url: 'https://ulalovers.com/tabs/hometab'
-  },
-  'romulo-betancourt': {
-    name: 'Rómulo Betancourt',
-    description: 'Sitio web de un instituto educativo.',
-    stack: ['WordPress'],
-    url: 'https://www.romulobetancourt.edu.ve'
-  },
-  'gift-app': {
-    name: 'GiftApp',
-    description: 'Aplicación web de regalos.',
-    stack: ['Angular', 'REST API'],
-    url: 'https://dm-gift-app.netlify.app/'
   }
 } as const satisfies Record<string, ProjectEntry>;
 

@@ -26,7 +26,7 @@
       "family": "Familia",
       "call-method": "// Invocar la función proposito de vida."
     },
-    "presentation": "Soy desarrollador Full Stack con más de 20 años de experiencia en el mundo TI. Tengo pasión por la tecnología y compromiso con el aprendizaje continuo. Siempre estoy buscando nuevos desafíos me encanta solucionar problemas y buscar nuevas ideas para mejorar mi trabajo.",
+    "presentation": "Soy desarrollador Full Stack con más de 25 años de experiencia en el mundo TI. Tengo pasión por la tecnología y compromiso con el aprendizaje continuo. Siempre estoy buscando nuevos desafíos me encanta solucionar problemas y buscar nuevas ideas para mejorar mi trabajo.",
     "presentations": {
       "title": "Presentaciones",
       "subtitle": "En esta sección puedes ver algunas de mis presentaciones.",
@@ -51,7 +51,7 @@
     "aidpass-info": "Empresa de servicios de atención médica de urgencia y consultas médicas online",
     "aidpass-rol": "Desarrollador Full Stack",
     "conexven-info": "Empresa de servicios y venta de artículos informáticos",
-    "conexven-rol": "Director de Operaciones",
+    "conexven-rol": "Fundador y Director de Operaciones",
     "dbaccess-info": "Proveedor de servicios de desarrollo off-shore y gestión de innovación de startups",
     "dbaccess-rol": "Jefe de Infraestructura",
     "umc-info": "Instituto Universitario de la Marina Mercante de Venezuela",
@@ -78,7 +78,7 @@
   "seo": {
     "home": {
       "title": "Derwing Medina | Portafolio de Desarrollador Full Stack",
-      "description": "Portafolio de Derwing Medina, desarrollador Full Stack con más de 20 años de experiencia en Angular, Node.js, Flutter y Firebase. Proyectos, experiencia, cursos y recomendaciones."
+      "description": "Portafolio de Derwing Medina, desarrollador Full Stack con más de 25 años en TI y experiencia en Angular, Node.js, Flutter y Firebase. Proyectos, experiencia, cursos y recomendaciones."
     },
     "education": {
       "title": "Educación | Derwing Medina",
@@ -160,53 +160,33 @@
     "projects": {
       "aidpass-web": {
         "name": "AidPass (plataforma web)",
-        "description": "Plataforma web de AidPass.",
+        "description": "Plataforma web donde los usuarios construyen su historia médica y dan acceso a ella con un QR y un PIN, incluso en una emergencia.",
         "stack": ["Angular", "Angular Material"]
       },
       "aidpass-alert": {
         "name": "AidPass Alert",
-        "description": "App móvil para enviar alertas de emergencia médica a seres queridos.",
-        "stack": ["Flutter", "Dart"]
+        "description": "App móvil con casi 9 tipos de alerta de emergencia (médica, sismo, secuestro) para avisar a seres queridos.",
+        "stack": ["Flutter", "Dart", "Firebase"]
       },
       "aidpass-alert-watch": {
         "name": "AidPass Alert for Watch",
-        "description": "Versión para smartwatch de las alertas de emergencia médica.",
-        "stack": ["Flutter", "Dart"]
-      },
-      "aidpass-first-responder": {
-        "name": "First Responder (AidPass)",
-        "description": "App móvil de AidPass para primeros respondientes.",
-        "stack": ["Ionic"]
+        "description": "Versión para reloj inteligente de AidPass Alert, sincronizada con el móvil y la web en Android y Apple.",
+        "stack": ["Flutter", "Dart", "Firebase"]
       },
       "laes": {
         "name": "LAES",
-        "description": "Aplicación web con manejo de estado centralizado.",
+        "description": "Web para gestionar las clases en línea y las agendas de los estudiantes de un profesor de inglés.",
         "stack": ["Angular 18", "TailwindCSS", "NgRx"]
       },
       "consentimiento-informado": {
         "name": "Consentimiento Informado",
-        "description": "Aplicación web de consentimiento informado.",
+        "description": "Web app con la que los pacientes de una IPS diligencian sus consentimientos informados antes de la cita. Más de 34.000 pacientes registrados.",
         "stack": ["Angular 18", "PrimeNG 18", "Firebase"]
       },
-      "finanzas-ai": {
-        "name": "Finanzas con AI",
-        "description": "Aplicación web de finanzas personales con IA.",
-        "stack": ["Angular 18", "AI", "PrimeNG", "TailwindCSS"]
-      },
-      "ulalovers": {
-        "name": "UlaLovers",
-        "description": "Aplicación web construida con Ionic.",
-        "stack": ["Ionic", "REST API"]
-      },
-      "romulo-betancourt": {
-        "name": "Rómulo Betancourt",
-        "description": "Sitio web de un instituto educativo.",
-        "stack": ["WordPress"]
-      },
-      "gift-app": {
-        "name": "GiftApp",
-        "description": "Aplicación web de regalos.",
-        "stack": ["Angular", "REST API"]
+      "portfolio-ai": {
+        "name": "Portafolio con asistente de IA",
+        "description": "Este sitio: un portafolio con asistente de IA que responde en streaming y muestra tarjetas, con Angular 21, Netlify Functions y Gemini.",
+        "stack": ["Angular 21", "PrimeNG 21", "Node.js", "Netlify Functions", "Gemini API"]
       }
     },
     "errors": {

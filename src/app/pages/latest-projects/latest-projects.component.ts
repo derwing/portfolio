@@ -16,15 +16,6 @@ export class LatestProjectsComponent implements DoCheck {
   // Last Work
   lastProjects = [
     {
-      name: 'Finanzas con AI',
-      icon: PrimeIcons.MONEY_BILL,
-      img: 'calculadora-financiera.webp',
-      imgWidth: 150,
-      imgHeight: 100,
-      link: 'https://cuotas-tc.netlify.app/',
-      title: 'WebApp Angular18 + AI + PrimeNg + TailwindCSS'
-    },
-    {
       name: 'LAES',
       icon: PrimeIcons.GLOBE,
       img: 'laes-website.webp',
@@ -70,15 +61,6 @@ export class LatestProjectsComponent implements DoCheck {
       title: 'Mobile APP Flutter'
     },
     {
-      name: 'First Responder',
-      icon: PrimeIcons.APPLE,
-      img: 'firstresponder-ios.webp',
-      imgWidth: 150,
-      imgHeight: 100,
-      link: 'https://play.google.com/store/apps/details?id=app.aidpass.firstresponder',
-      title: 'Mobile APP Ionic'
-    },
-    {
       name: 'Rest Api Countries FrontEndM',
       icon: PrimeIcons.GLOBE,
       img: 'fm-task4.webp',
@@ -113,33 +95,6 @@ export class LatestProjectsComponent implements DoCheck {
       imgHeight: 100,
       link: 'https://fm-qr-code-component-derwing.netlify.app/',
       title: 'Responsive Web HTML + Tailwind'
-    },
-    {
-      name: 'UlaLovers IONIC',
-      icon: PrimeIcons.GLOBE,
-      img: 'ulalovers.webp',
-      imgWidth: 150,
-      imgHeight: 100,
-      link: 'https://ulalovers.com/tabs/hometab',
-      title: 'WebApp Ionic + Rest Api'
-    },
-    {
-      name: 'Rómulo Betancourt',
-      icon: PrimeIcons.GLOBE,
-      img: 'romulobetancourt.webp',
-      imgWidth: 150,
-      imgHeight: 100,
-      link: 'https://www.romulobetancourt.edu.ve',
-      title: 'Web Wordpress'
-    },
-    {
-      name: 'GiftApp',
-      icon: PrimeIcons.GLOBE,
-      img: 'gift-app.webp',
-      imgWidth: 150,
-      imgHeight: 100,
-      link: 'https://dm-gift-app.netlify.app/',
-      title: 'WebApp Angular + Rest Api'
     },
     {
       name: 'Angular Pipes',

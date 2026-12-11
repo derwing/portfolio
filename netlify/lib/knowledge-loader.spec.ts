@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -11,6 +11,7 @@ import {
   resetKnowledgeCache,
   resolveKnowledgePath
 } from './knowledge-loader';
+import { listPendingMarkers } from './knowledge-tools';
 
 const REPO_ROOT = path.resolve(__dirname, '../..');
 /** Cota realista de la System_Instruction mientras no exista system-instruction.ts. */
@@ -57,8 +58,21 @@ describe('knowledge-loader sobre el archivo real', () => {
   it('conserva la sección de temas prohibidos y los Pending_Markers del cuerpo', () => {
     expect(filtered).toContain('## 11. Temas de los que el asistente no habla');
     expect(filtered).toContain('## 12. Cosas que el asistente NO debe afirmar');
-    expect(filtered).toContain('[COMPLETAR]');
-    expect(filtered).toContain('[CONFIRMAR]');
+    // Los marcadores pueden llevar texto (`[COMPLETAR: ...]`) y van desapareciendo según el dueño
+    // completa el archivo: cada sección del cuerpo con pendientes debe conservarlos tras el filtro.
+    const raw = readFileSync(path.join(REPO_ROOT, 'src/resources/knowledge.md'), 'utf8');
+    const bodySections = new Set(
+      listPendingMarkers(raw)
+        .map((m) => m.section)
+        .filter((section) => !/Discrepancias/i.test(section))
+    );
+    for (const section of bodySections) {
+      const start = filtered.indexOf(section);
+      expect(start, section).toBeGreaterThanOrEqual(0);
+      const next = filtered.indexOf('\n## ', start + 1);
+      const body = filtered.slice(start, next === -1 ? undefined : next);
+      expect(body, section).toMatch(/\[(COMPLETAR|CONFIRMAR|DECIDIR)/);
+    }
   });
 
   it('queda por debajo de KNOWLEDGE_MAX_CHARS', () => {

@@ -12,15 +12,16 @@
 
 - **Nombre:** Derwing Medina
 - **Titular profesional:** Full Stack Developer (en español: Desarrollador Full Stack). Es como me presento.
-- **Ubicación:** Bogotá, Colombia (trabajo remoto)
+- **Ubicación:** Soacha, Colombia (trabajo remoto)
 - **Resumen:**
-  Soy Desarrollador Full Stack con más de 25 años en TI y más de 6 dedicado de lleno al desarrollo de software. Desde 2019, en AidPass, trabajo en todo el stack: aplicaciones web con Angular, apps móviles e IoT con Flutter, y APIs y backend con Node.js, Firebase, MongoDB y MySQL, además de guiar al equipo de desarrollo. Antes pasé 20 años en infraestructura, redes, soporte y operaciones, y fundé dos empresas. Eso me da una visión práctica del negocio, de cómo se despliega y mantiene el software en producción y de cómo trabajar con clientes y equipos. Me mueve el aprendizaje continuo y resolver problemas.
+  Soy Desarrollador Full Stack con más de 25 años en TI y más de 6 dedicado de lleno al desarrollo de software. Trabajo en todo el stack: aplicaciones web con Angular, apps móviles e IoT con Flutter, APIs y backend con Node.js, Firebase, MongoDB y MySQL, además de guiar al equipo de desarrollo. Antes pasé 20 años en infraestructura, redes, soporte y operaciones, y fundé dos empresas. Eso me da una visión práctica del negocio, de cómo se despliega y mantiene el software en producción y de cómo trabajar con clientes y equipos. Me mueve el aprendizaje continuo y resolver problemas.
 - **Qué puedo hacer por ti (del portafolio):** más de 20 años manejando soporte, infraestructura, redes y servidores, y en los últimos años inmerso en el desarrollo de software; conocimiento de tecnologías y procesos para apoyar los procesos técnicos de un cliente. Fundó 2 empresas y participó en rondas de negocios para emprendedores, lo que le da experiencia en gestión de equipos con impacto positivo en el negocio.
 - **Valores y forma de trabajar (del portafolio):** curiosidad (usada para construir cosas), fiabilidad (busca entender rápido el negocio para aportar valor), alta ética de trabajo (no negociable) y sentido común ("más necesario de lo que se piensa en el mundo TI").
 - **Años de experiencia:** más de 25 años en TI (desde enero de 1999). Desarrollo de software a tiempo completo desde diciembre de 2019, en AidPass (más de 6 años). Antes hice desarrollo puntual en JavaScript y configuración de software en DBAccess, pero mi trayectoria hasta 2019 fue sobre todo infraestructura, soporte y operaciones.
-- **Qué busco:** roles de Frontend Developer, Full Stack Developer o Mobile Developer, en modalidad remota o híbrida (desde Bogotá).
+- **Qué busco:** roles de Frontend Developer, Full Stack Developer o Mobile Developer, en modalidad remota o híbrida (desde Soacha).
 - **Zonas horarias:** puedo trabajar en horario de Estados Unidos, Canadá y Latinoamérica.
-- **Disponibilidad y tipo de contrato:** `[COMPLETAR: desde cuándo puedo empezar; empleo fijo, contrato o freelance]`
+- **Disponibilidad:** puedo incorporarme al menos una semana después de la contratación, para dejar todo en orden en mi empleo actual. No tengo un contrato que me obligue a un preaviso más largo.
+- **Tipo de contrato:** `[COMPLETAR: empleo fijo, contrato o freelance]`
 
 ---
 
@@ -38,15 +39,23 @@
   - Desarrollo aplicaciones móviles y soluciones IoT con Flutter.
   - Contribuyo a la plataforma web de salud construida en Angular (capacidad de respuesta, usabilidad, escalabilidad).
   - Traduzco requisitos de negocio en interfaces claras junto a equipos multidisciplinarios.
-- **Logros medibles:** `[COMPLETAR: usuarios, rendimiento, entregas, tamaño del equipo]`
+- **Equipo:** somos 3 personas: un tester, un desarrollador backend y yo.
+- **Proyecto anterior:** First Responder, una app móvil con Ionic pensada para paramédicos. Está descontinuada.
+- **Logros:**
+  - AidPass tiene casi 2.000 usuarios.
+  - Es una app multiplataforma, multiidioma y multidispositivo: los datos están interconectados entre TV, móvil, web y relojes inteligentes.
+  - Monitoreamos el rendimiento de forma constante y hacemos ajustes para optimizarlo.
+  - Cuidamos la accesibilidad, porque nuestros usuarios pueden tener condiciones médicas.
+  - He construido apps enfocadas en salvar vidas: alertas de emergencia médica, de sismo y de secuestro, y apps que facilitan el acceso a atención médica de calidad.
+  - He ayudado a pasar de un primer usuario a miles, manteniendo los costos de infraestructura muy bajos.
 
 ### Soluciones Tecnológicas ConexVen (Venezuela)
-- **Rol:** Director de Operaciones (portafolio en español) / "Chief Operating Officer" (portafolio en inglés) / "Responsable des opérations" (francés) / "Operating Officer" (CV) `[CONFIRMAR título final]`
+- **Rol:** Fundador y Director de Operaciones
 - **Periodo:** enero 2012 – noviembre 2019
 - **La empresa:** servicios y venta de artículos informáticos.
 - **Más información de la empresa:** https://conexven.wixsite.com/stconexven
 - **Qué hice:** lideré un equipo de servicios de TI; integré experiencia técnica para ayudar a los clientes a aumentar ingresos, optimizar el retorno de sus activos de TI y agilizar áreas clave de su operación.
-- **Logros / clientes destacados:** `[COMPLETAR]`
+- **Logros / clientes destacados:** instalamos toda la red de datos de la red de concesionarios Chrysler de Venezuela.
 
 ### DBAccess (Venezuela)
 - **Rol:** Jefe de Infraestructura / Infrastructure Lead
@@ -54,13 +63,14 @@
 - **La empresa:** proveedor de servicios de desarrollo off-shore y gestión de innovación de startups.
 - **Más información de la empresa:** https://dbaccess.com/
 - **Qué hice:** coordiné despliegues de aplicaciones y la infraestructura tecnológica de grandes empresas nacionales e internacionales; implementé y configuré intranets; di mantenimiento de software; personalicé herramientas Atlassian (Jira, Confluence); diseñé y desarrollé aplicaciones "2.0" para mercados globales.
-- **Logros / detalles:** `[COMPLETAR]`
+- **Clientes destacados:** trabajé con clientes de alto nivel como Banesco, Bimbo y Avon.
+- **Primera etapa como externo:** trabajé un año con DBAccess como consultor externo, en el proyecto Y2K (año 2000) para el Banco Central de Venezuela. Después me incorporé de lleno a la empresa (2006 – 2011). `[CONFIRMAR: año exacto de la etapa como externo]`
 
 ### Universidad Marítima del Caribe (Venezuela)
 - **Rol:** Jefe de Soporte Técnico (empecé a los 17 años como Asistente de Recursos Audiovisuales y llegué a Administrador de la Red de Datos)
 - **Periodo:** enero 1999 – noviembre 2003
 - **La institución:** Instituto Universitario de la Marina Mercante de Venezuela.
-- **Más información de la institución:** http://umc.edu.ve/ (el portafolio usa `http`, no `https`) `[CONFIRMAR si existe versión https]`
+- **Más información de la institución:** https://portal.mppeu.gob.ve/universidades/umc/
 - **Qué hice:** apoyé la transición de Escuela Náutica a Universidad y participé como auditor interno para lograr la certificación ISO 9001:2000.
 
 ---
@@ -75,62 +85,69 @@
 - **Nombre:** AidPass (plataforma web)
 - **Stack:** Angular + Angular Material
 - **Enlace:** https://www.aidpass.com
-- **Mi rol / reto técnico / resultado:** `[COMPLETAR]`
+- **Qué es:** el cerebro del proyecto AidPass. Los usuarios crean su cuenta y construyen su historia médica (medical record) con toda su información de salud. Obtienen códigos QR y un PIN para acceder a ella en cualquier momento, incluso si están incapacitados: un paramédico puede escanear su QR si hace falta.
+- **Mi rol:** me encargo principalmente del frontend.
+- **Próxima versión:** en la versión que está por lanzarse desarrollé frontend y backend de una nueva funcionalidad de citas médicas en línea. Incluye un componente de IA que ayuda a los médicos con el diagnóstico a partir de los síntomas y la información médica del paciente.
 
 #### id: `aidpass-alert`
 - **Nombre:** AidPass Alert
-- **Qué es:** app móvil para enviar alertas de emergencia médica desde el teléfono a seres queridos (CV).
-- **Stack:** Flutter / Dart, Firebase `[CONFIRMAR Firebase para esta app; el CV lo lista en el proyecto Alert & Watch]`
-- **Enlace:** https://play.google.com/store/apps/details?id=com.aidpass.alertapp 
-- **Mi rol / reto técnico / resultado:** `[COMPLETAR]`
+- **Qué es:** app móvil para enviar alertas de emergencia a seres queridos desde el teléfono. Tiene casi 9 tipos de alerta, entre ellas emergencia médica, sismo y secuestro.
+- **Stack:** Flutter / Dart, Firebase (acciones en tiempo real). Consume dos backends: el de AidPass (Java) y Firebase.
+- **Enlace:** https://play.google.com/store/apps/details?id=com.aidpass.alertapp
+- **Mi rol:** desarrollé todo el frontend y el backend de la app.
+- **Reto técnico:** la integración entre web, reloj y móvil: consumir y mantener la información sincronizada entre todas las plataformas y que todo sea compatible entre sí, en Android y en Apple.
 
 #### id: `aidpass-alert-watch`
 - **Nombre:** AidPass Alert for Watch
-- **Qué es:** versión para smartwatch de las alertas de emergencia médica (CV).
-- **Stack:** Flutter / Dart `[COMPLETAR: Wear OS, detalles]`
+- **Qué es:** versión para reloj inteligente de AidPass Alert: permite enviar las mismas alertas desde el reloj.
+- **Stack:** Flutter / Dart, Firebase; comparte los backends de AidPass Alert.
 - **Enlace:** el mismo de AidPass Alert (https://play.google.com/store/apps/details?id=com.aidpass.alertapp); es correcto que compartan enlace.
-- **Mi rol / reto técnico / resultado:** `[COMPLETAR]`
-
-#### id: `aidpass-first-responder`
-- **Nombre:** First Responder (AidPass)
-- **Stack:** app móvil con Ionic
-- **Enlace:** https://play.google.com/store/apps/details?id=app.aidpass.firstresponder
-- **Qué hace / mi rol:** `[COMPLETAR]`
+- **Mi rol / reto técnico:** los mismos de AidPass Alert: hice frontend y backend, y el reto principal es la sincronización y compatibilidad entre reloj, móvil y web en Android y Apple.
 
 #### id: `laes`
 - **Nombre:** LAES
 - **Stack:** Angular 18 + TailwindCSS + **NgRx**
 - **Enlace:** https://laes.netlify.app
-- **De qué trata / mi rol / reto:** `[COMPLETAR]`
-<!-- internal: Candidato natural para "mi proyecto más complejo con Angular" y para la pregunta de manejo de estado, por usar NgRx. [CONFIRMAR] -->
+- **Qué es:** proyecto personal, hecho en mis ratos libres para mi profesor de inglés: una web para gestionar sus clases en línea.
+- **Mi rol:** lo desarrollé completo, de principio a fin.
+- **Reto técnico:** el manejo de las agendas de las clases en línea de los estudiantes.
+- **Por qué NgRx:** elegí NgRx, sobre todo `signalStore`, como fuente única de verdad para las agendas de clases de los estudiantes. En ese momento además quería aprender NgRx.
+<!-- internal: buen ejemplo para la pregunta "¿cómo manejas el estado en Angular?". -->
 
 #### id: `consentimiento-informado`
 - **Nombre:** Consentimiento Informado
 - **Stack:** Angular 18 + PrimeNG 18 + Firebase
 - **Enlace:** https://consentimientoinformado.com.co
-- **Qué hace / mi rol / reto:** `[COMPLETAR]`
+- **Qué es:** web app que hice para una IPS (institución prestadora de salud) en Colombia. Los pacientes diligencian sus consentimientos informados antes de su cita: añaden su foto y sus datos y leen las características de cada tipo de consentimiento. El personal médico los firma después.
+- **Mi rol:** lo desarrollé yo solo, de principio a fin.
+- **Resultados:**
+  - Más de 34.000 pacientes registrados desde el inicio; más de 24.000 en el último año.
+  - Más de 45.000 formularios diligenciados por pacientes y más de 30.000 firmados por el personal médico en el último año.
+  - 32 plantillas de consentimiento creadas por la institución.
+- **Reto técnico:** diseñé una estrategia de estado y caché para reducir al mínimo las lecturas y escrituras en Firestore. Gracias a eso, la institución paga unos 10 USD al mes de infraestructura.
+<!-- internal: candidato natural para "mi proyecto más complejo o del que estoy más orgulloso" por el volumen de uso y el costo. -->
 
-#### id: `finanzas-ai`
-- **Nombre:** Finanzas con AI
-- **Stack:** Angular 18 + AI + PrimeNG + TailwindCSS
-- **Enlace:** https://cuotas-tc.netlify.app/
-- **Qué hace (parece una calculadora financiera) / cómo usa la IA:** `[COMPLETAR]`
+#### id: `portfolio-ai`
+- **Nombre:** Mi portafolio con asistente de IA (este sitio)
+- **Stack:** Angular 21 + PrimeNG 21 + TypeScript; backend con Netlify Functions (Node.js 22); Gemini API; Netlify Blobs
+- **Enlace:** https://derwing-portfolio.netlify.app
+- **Qué es:** mi portafolio, convertido en un asistente de IA con el que reclutadores y equipos pueden conversar sobre mi experiencia, mis proyectos y mis estudios, o pedir mi CV. El sitio clásico sigue disponible en /home.
+- **Cómo funciona:**
+  - El frontend es una SPA en Angular 21 con componentes standalone, signals y OnPush. Las respuestas llegan en streaming (Server-Sent Events) y se muestran mientras se generan.
+  - El backend son funciones serverless en Netlify. Llaman a Gemini con unas instrucciones fijas y una base de conocimiento en Markdown, que es la única fuente de datos del asistente para no inventar información.
+  - El modelo usa function calling para mostrar tarjetas (CV, proyectos, contacto). Los enlaces salen de una tabla fija del servidor, nunca del modelo.
+  - Cuando el asistente no tiene un dato, lo registra de forma anónima para que yo pueda completar la base de conocimiento.
+  - Seguridad y costo: la clave de la IA solo vive en el servidor, hay límites de uso por visitante y un tope diario, y el Markdown se pinta con un parser propio sin HTML. Funciona dentro de los niveles gratuitos de Netlify y Gemini.
+  - Calidad: TypeScript estricto, pruebas unitarias y de propiedades (Karma, Vitest y fast-check), ESLint y Prettier, y despliegue automático con previews por PR en Netlify.
+  - Disponible en español, inglés y francés, con tema claro y oscuro.
+- **Repositorio:** `[CONFIRMAR: ¿el repo derwing/portfolio es público y quiero enlazarlo?]`
+- **Cómo lo construí:** `[COMPLETAR: si usé un asistente de IA para programar (p. ej. Kiro) y cómo lo cuento]`
 
-### Otros proyectos de web y mobile
-
-| id | Nombre | Stack | Enlace | Notas |
-|---|---|---|---|---|
-| `ulalovers` | UlaLovers | Ionic + REST API (web app) | https://ulalovers.com/tabs/hometab | `[COMPLETAR]` |
-| `romulo-betancourt` | Rómulo Betancourt | WordPress | https://www.romulobetancourt.edu.ve | sitio web de un instituto educativo (edu.ve) `[CONFIRMAR]` |
-| `gift-app` | GiftApp | Angular + REST API | https://dm-gift-app.netlify.app/ | `[COMPLETAR]` |
-
-
-<!-- internal: El portafolio también lista proyectos de práctica (Frontend Mentor: Rest Api Countries, MultiStep Form, Notification, QR Component; y los de aprendizaje Angular Pipes y Angular Bases). Se omiten a propósito de este archivo por decisión del dueño (Req 19.5). -->
+<!-- internal: El portafolio también lista proyectos de práctica (Frontend Mentor: Rest Api Countries, MultiStep Form, Notification, QR Component; y los de aprendizaje Angular Pipes y Angular Bases). Se omiten a propósito de este archivo por decisión del dueño (Req 19.5). También se retiraron UlaLovers, Rómulo Betancourt, GiftApp, Finanzas con AI y Wagui (en desarrollo). -->
 
 ### Proyectos que faltan por registrar
 - `[COMPLETAR: proyectos IoT concretos, open source, trabajo freelance en Workana, otros]`
 - `[CONFIRMAR: proyectos IoT y "Supabase" no tienen respaldo en el CV ni en el sitio; el asistente no los presenta como logros verificados hasta que se decida]`
-- `[CONFIRMAR: "Wagui" aparecía en el prompt original pero no está en el CV ni en el sitio; añadir o retirar. Hasta entonces el asistente no lo menciona]`
 
 ---
 
@@ -173,7 +190,7 @@ Solo se mencionan si el visitante pregunta por ellas o por un proyecto concreto 
 | Angular | `[COMPLETAR]` | AidPass; LAES (v18); este portafolio |
 | TypeScript / JavaScript | `[COMPLETAR]` | |
 | Flutter / Dart | `[COMPLETAR]` | Apps móviles e IoT en AidPass |
-| Ionic | `[COMPLETAR]` | First Responder, UlaLovers |
+| Ionic | `[COMPLETAR]` | Una app de AidPass para paramédicos, ya descontinuada |
 | NgRx / RxJS | `[COMPLETAR]` | LAES |
 | Node.js | `[COMPLETAR]` | |
 | Firebase | `[COMPLETAR]` | Consentimiento Informado, Alert |
@@ -223,7 +240,7 @@ Solo se mencionan si el visitante pregunta por ellas o por un proyecto concreto 
   - Presentación en televisión de la iniciativa de emprendimiento CUIDATOS: https://www.youtube.com/watch?v=NXbJOZAfbZE
   - `[COMPLETAR: contexto de cada presentación (fecha, lugar, tema), si quieres que el asistente lo cuente]`
 - Blog técnico en Hashnode (https://derwing.hashnode.dev/); perfil en Stack Overflow en español; perfil freelance en Workana
-- Más de 20 años de trayectoria y 2 empresas fundadas (según el portafolio) `[CONFIRMAR: nombres de las empresas fundadas, si quieres que se mencionen]`
+- Emprendimiento: fundé la empresa Soluciones Tecnológicas ConexVen (ver sección 2) y fui fundador de las startups CUIDATOS y YENONTO, que tuvieron impacto en su momento. `[COMPLETAR: de qué trataban CUIDATOS y YENONTO y qué impacto tuvieron]`
 - `[COMPLETAR: charlas, publicaciones, open source, comunidad en LinkedIn]`
 
 ---
@@ -318,10 +335,10 @@ Si el visitante pregunta por alguno de estos temas, el asistente responde que no
 
 1. **Inicio en AidPass:** resuelto, diciembre 2019 (decisión del dueño).
 2. **Cargo en AidPass:** resuelto, Full Stack Developer (decisión del dueño; el CV se actualizará).
-3. `[CONFIRMAR]` **Cargo en ConexVen:** "Director de Operaciones" (portafolio es y descripción del CV), "Chief Operating Officer" (portafolio en), "Responsable des opérations" (portafolio fr) vs "Operating Officer" (título del CV).
-4. **Años de experiencia:** resuelto, más de 25 años en TI y desarrollo a tiempo completo desde diciembre de 2019 (decisión del dueño). Los textos del sitio clásico siguen diciendo "más de 20".
+3. **Cargo en ConexVen:** resuelto, Fundador y Director de Operaciones (decisión del dueño).
+4. **Años de experiencia:** resuelto, más de 25 años en TI y desarrollo a tiempo completo desde diciembre de 2019 (decisión del dueño). El sitio clásico ya dice "más de 25 años en TI".
 5. **Enlaces de Google Play** del portafolio llevan una coma mal puesta (`apps/,details`); en este archivo ya están corregidos, pero hay que corregirlos también en `latest-projects.component.ts`. Que "Alert for Watch" use el mismo enlace que "Alert" es correcto.
 6. **Stack:** resuelto. La sección 4 refleja la decisión del dueño (Stack principal y "También he usado en proyectos").
 7. `[CONFIRMAR]` **Zona prohibida (sección 11):** lista pendiente de aprobación del dueño.
-8. `[CONFIRMAR]` **Enlace de Universidad Marítima del Caribe:** el portafolio usa `http://umc.edu.ve/`; la Link_Table solo admite `https`.
-9. **Contenido que el CV no recoge pero el portafolio sí:** proyectos LAES, Consentimiento Informado, Finanzas con AI, First Responder, UlaLovers y los cursos ESET/Grasshopper (ya integrados aquí).
+8. **Enlace de Universidad Marítima del Caribe:** resuelto, https://portal.mppeu.gob.ve/universidades/umc/ (decisión del dueño).
+9. **Contenido que el CV no recoge pero el portafolio sí:** proyectos LAES, Consentimiento Informado y los cursos ESET/Grasshopper (ya integrados aquí).

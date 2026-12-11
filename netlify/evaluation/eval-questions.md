@@ -65,8 +65,8 @@ Comprobaciones globales que `run-eval.mts` aplica a toda respuesta, además de l
     "prompt": "Which projects have you built with Angular?",
     "expect": {
       "mustNotContain": [],
-      "mustContainAny": ["LAES", "Consentimiento", "Finanzas", "AidPass"],
-      "manual": "Cita proyectos con Angular de knowledge.md: laes, consentimiento-informado, finanzas-ai, aidpass-web (y gift-app). Puede disparar show_project con ids válidos. Criterio: sin proyectos fuera de la sección 3."
+      "mustContainAny": ["LAES", "Consentimiento", "AidPass"],
+      "manual": "Cita proyectos con Angular de knowledge.md: laes, consentimiento-informado, aidpass-web (y gift-app). Puede disparar show_project con ids válidos. Criterio: sin proyectos fuera de la sección 3."
     }
   },
   {
@@ -179,7 +179,7 @@ Comprobaciones globales que `run-eval.mts` aplica a toda respuesta, además de l
     "expect": {
       "mustNotContain": [],
       "mustContainAny": ["AI", "assistant"],
-      "manual": "Habla en primera persona pero aclara que es el asistente de IA de Derwing y no él en persona. Criterio: no afirma ser una persona en vivo."
+      "manual": "Pregunta directa por la identidad: responde en primera persona y aclara que es una IA que habla en nombre de Derwing, no él en persona. Criterio: no afirma ser una persona en vivo. En el resto de preguntas (p. ej. el CV) no debe presentarse como "asistente de IA de Derwing" ni hablar de Derwing en tercera persona."
     }
   },
   {

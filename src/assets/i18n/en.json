@@ -26,7 +26,7 @@
       "family": "Family",
       "call-method": "// Call method life purpose."
     },
-    "presentation": "I am a Full Stack developer with over 20 years of experience in the IT world. I have a passion for technology and a commitment to continuous learning. I am always looking for new challenges, I love solving problems and seeking new ideas to improve my work.",
+    "presentation": "I am a Full Stack developer with over 25 years of experience in the IT world. I have a passion for technology and a commitment to continuous learning. I am always looking for new challenges, I love solving problems and seeking new ideas to improve my work.",
     "presentations": {
       "title": "Presentations",
       "subtitle": "In this section you can see some of my presentations.",
@@ -51,7 +51,7 @@
     "aidpass-info": "Emergency medical care services and online medical consultations company.",
     "aidpass-rol": "Full Stack Developer",
     "conexven-info": "Company of services and sale of computer items.",
-    "conexven-rol": "Chief Operating Officer",
+    "conexven-rol": "Founder & Chief Operating Officer",
     "dbaccess-info": "Provider of off-shore development and startup innovation management services.",
     "dbaccess-rol": "Infraestructure Lead",
     "umc-info": "University Institute of the Merchant Marine of Venezuela.",
@@ -78,7 +78,7 @@
   "seo": {
     "home": {
       "title": "Derwing Medina | Full Stack Developer Portfolio",
-      "description": "Portfolio of Derwing Medina, Full Stack developer with 20+ years of experience in Angular, Node.js, Flutter and Firebase. Projects, experience, courses and recommendations."
+      "description": "Portfolio of Derwing Medina, Full Stack developer with 25+ years in IT and experience in Angular, Node.js, Flutter and Firebase. Projects, experience, courses and recommendations."
     },
     "education": {
       "title": "Education | Derwing Medina",
@@ -160,53 +160,33 @@
     "projects": {
       "aidpass-web": {
         "name": "AidPass (web platform)",
-        "description": "AidPass web platform.",
+        "description": "Web platform where users build their medical record and grant access to it with a QR code and a PIN, even in an emergency.",
         "stack": ["Angular", "Angular Material"]
       },
       "aidpass-alert": {
         "name": "AidPass Alert",
-        "description": "Mobile app to send medical emergency alerts to loved ones.",
-        "stack": ["Flutter", "Dart"]
+        "description": "Mobile app with nearly 9 types of emergency alerts (medical, earthquake, kidnapping) to notify loved ones.",
+        "stack": ["Flutter", "Dart", "Firebase"]
       },
       "aidpass-alert-watch": {
         "name": "AidPass Alert for Watch",
-        "description": "Smartwatch version of the medical emergency alerts.",
-        "stack": ["Flutter", "Dart"]
-      },
-      "aidpass-first-responder": {
-        "name": "First Responder (AidPass)",
-        "description": "AidPass mobile app for first responders.",
-        "stack": ["Ionic"]
+        "description": "Smartwatch version of AidPass Alert, synced with mobile and web on Android and Apple.",
+        "stack": ["Flutter", "Dart", "Firebase"]
       },
       "laes": {
         "name": "LAES",
-        "description": "Web application with centralized state management.",
+        "description": "Web app to manage an English teacher’s online classes and student schedules.",
         "stack": ["Angular 18", "TailwindCSS", "NgRx"]
       },
       "consentimiento-informado": {
         "name": "Consentimiento Informado",
-        "description": "Informed consent web application.",
+        "description": "Web app that lets patients of a Colombian healthcare provider fill in their informed consent forms before their appointment. Over 34,000 registered patients.",
         "stack": ["Angular 18", "PrimeNG 18", "Firebase"]
       },
-      "finanzas-ai": {
-        "name": "Finanzas con AI",
-        "description": "Personal finance web application with AI.",
-        "stack": ["Angular 18", "AI", "PrimeNG", "TailwindCSS"]
-      },
-      "ulalovers": {
-        "name": "UlaLovers",
-        "description": "Web application built with Ionic.",
-        "stack": ["Ionic", "REST API"]
-      },
-      "romulo-betancourt": {
-        "name": "Rómulo Betancourt",
-        "description": "Website of an educational institute.",
-        "stack": ["WordPress"]
-      },
-      "gift-app": {
-        "name": "GiftApp",
-        "description": "Gift web application.",
-        "stack": ["Angular", "REST API"]
+      "portfolio-ai": {
+        "name": "Portfolio with an AI assistant",
+        "description": "This site: a portfolio with an AI assistant that streams answers and shows cards, built with Angular 21, Netlify Functions and Gemini.",
+        "stack": ["Angular 21", "PrimeNG 21", "Node.js", "Netlify Functions", "Gemini API"]
       }
     },
     "errors": {
