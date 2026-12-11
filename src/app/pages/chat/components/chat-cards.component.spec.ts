@@ -26,6 +26,15 @@ describe('Chat action cards', () => {
       expect(a.rel).toBe('noopener noreferrer');
     });
 
+    it('pinta la ruta interna del CV con descarga directa', () => {
+      const f = setup(CvDownloadCardComponent);
+      f.componentRef.setInput('args', { url: '/assets/cv/CV.pdf' });
+      f.detectChanges();
+      const [a] = anchors(f);
+      expect(a.getAttribute('href')).toBe('/assets/cv/CV.pdf');
+      expect(a.getAttribute('download')).toBe('Derwing-Medina-CV.pdf');
+      expect(a.rel).toBe('noopener noreferrer');
+    });
     it('no pinta enlace con href inseguro', () => {
       const f = setup(CvDownloadCardComponent);
       f.componentRef.setInput('args', { url: 'javascript:alert(1)' });

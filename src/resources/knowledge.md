@@ -281,7 +281,7 @@ Son testimonios de terceros visibles en el portafolio. El asistente los menciona
 - **Twitter/X:** https://twitter.com/derwing (enlazado en el home) `[CONFIRMAR si sigue activo]`
 - **Portafolio:** https://derwing-portfolio.netlify.app/
 - **Rutas de la versión clásica del portafolio:** `/home` (presentación, áreas de trabajo, experiencia, proyectos, cursos, recomendaciones y presentaciones), `/education` (sin contenido todavía) y `/projects` (marcador de posición sin contenido).
-- **CV (descarga):** `[COMPLETAR URL del PDF]`
+- **CV (descarga):** disponible en el portafolio (PDF). Se entrega con la tarjeta de CV.
 
 ---
 

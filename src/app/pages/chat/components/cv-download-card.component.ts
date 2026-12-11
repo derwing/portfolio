@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import type { CvActionArgs } from '../../../../shared/chat-contract';
-import { sanitizeLinkHref } from '../utils/link-sanitizer';
+import { sanitizeInternalPath, sanitizeLinkHref } from '../utils/link-sanitizer';
 
 @Component({
   selector: 'app-cv-download-card',
@@ -12,5 +12,7 @@ import { sanitizeLinkHref } from '../utils/link-sanitizer';
 })
 export class CvDownloadCardComponent {
   readonly args = input.required<CvActionArgs>();
-  protected readonly href = computed(() => sanitizeLinkHref(this.args().url));
+  /** El CV es una ruta interna (`/assets/cv/CV.pdf`); se acepta también una URL https. */
+  protected readonly href = computed(() => sanitizeInternalPath(this.args().url) ?? sanitizeLinkHref(this.args().url));
+  protected readonly isInternal = computed(() => sanitizeInternalPath(this.args().url) !== null);
 }

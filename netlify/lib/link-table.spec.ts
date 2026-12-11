@@ -51,8 +51,12 @@ describe('Link_Table', () => {
     }
   });
 
-  it('el CV no tiene URL publicada todavía', () => {
-    expect(CV.url).toBeNull();
+  it('el CV es una ruta interna del mismo origen al PDF publicado', () => {
+    expect(CV.url).toBe('/assets/cv/CV.pdf');
+    expect(CV.url).toMatch(/^\/(?!\/)/);
+    // El PDF fuente existe y angular.json lo copia a assets/cv.
+    expect(() => readFileSync(path.resolve(__dirname, '../../src/resources/CV.pdf'))).not.toThrow();
+    expect(readFileSync(path.resolve(__dirname, '../../angular.json'), 'utf8')).toContain('"output": "assets/cv"');
   });
 
   it('los ids coinciden exactamente con los de knowledge.md', () => {

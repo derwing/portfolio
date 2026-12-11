@@ -26,3 +26,16 @@ export function sanitizeLinkHref(href: string): string | null {
   }
   return url.protocol === 'mailto:' && url.pathname !== '' ? href : null;
 }
+
+const INTERNAL_PATH = /^\/[A-Za-z0-9._~\-/]*$/;
+/**
+ * Acepta solo rutas internas del mismo origen (`/assets/...`): empiezan por una única `/`,
+ * sin `//`, `..`, `\\`, query ni esquemas. Para enlaces de la Link_Table (p. ej. el CV);
+ * el Markdown del modelo sigue usando `sanitizeLinkHref`.
+ */
+export function sanitizeInternalPath(href: string): string | null {
+  if (UNSAFE_CHARS.test(href) || href.startsWith('//') || href.includes('..') || !INTERNAL_PATH.test(href)) {
+    return null;
+  }
+  return href;
+}

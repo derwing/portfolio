@@ -88,8 +88,13 @@ export const CONTACT: ContactActionArgs = {
   github: 'https://github.com/derwing'
 };
 
-/** URL del CV. `null` hasta que el dueño la publique; mientras tanto `show_cv` no se resuelve. */
-export const CV: { readonly url: string | null } = { url: null };
+/**
+ * URL del CV: ruta interna del mismo origen. Angular copia `src/resources/CV.pdf` a
+ * `assets/cv/CV.pdf` en el build (angular.json), así funciona igual en producción y en previews.
+ * Si vale `null`, `show_cv` no se resuelve.
+ */
+export const CV_PATH = '/assets/cv/CV.pdf';
+export const CV: { readonly url: string | null } = { url: CV_PATH };
 
 export type ResolvedAction =
   | { readonly name: 'show_cv'; readonly args: CvActionArgs }

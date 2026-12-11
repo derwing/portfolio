@@ -1,12 +1,13 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { CONTACT, CV, PROJECTS, resolveToolCall } from './link-table';
+import { CONTACT, CV_PATH, PROJECTS, resolveToolCall } from './link-table';
 
 const NUM_RUNS = 100;
 const DECLARED = ['show_cv', 'show_project', 'show_contact'];
 const PROJECT_IDS = Object.keys(PROJECTS);
 const TABLE_URLS = new Set<string>([
   ...Object.values(PROJECTS).map((p) => p.url),
+  CV_PATH,
   CONTACT.email,
   CONTACT.linkedin,
   CONTACT.github
@@ -107,16 +108,14 @@ describe('Property 8: las tool calls se resuelven solo desde la Link_Table', () 
     );
   });
 
-  it('show_cv con CV null devuelve null aunque lleguen URLs en los argumentos', () => {
-    expect(CV.url).toBeNull();
+  it('show_cv devuelve siempre la ruta del CV de la tabla e ignora las URLs de los argumentos', () => {
     fc.assert(
       fc.property(argsWithUrls, (args) => {
-        expect(resolveToolCall('show_cv', args)).toBeNull();
+        expect(resolveToolCall('show_cv', args)).toEqual({ name: 'show_cv', args: { url: CV_PATH } });
       }),
       { numRuns: NUM_RUNS }
     );
   });
-
   it('show_contact devuelve solo correo, LinkedIn y GitHub de la tabla', () => {
     fc.assert(
       fc.property(fc.anything(), (args) => {

@@ -171,7 +171,7 @@ describe('chat handler: errores dentro del stream', () => {
     const t = setup({
       script: [
         { kind: 'tool', name: 'show_project', args: { id: 'no-existe' } },
-        { kind: 'tool', name: 'show_cv', args: {} },
+        { kind: 'tool', name: 'show_secret', args: {} },
         { kind: 'tool', name: 'rm_rf', args: {} },
         { kind: 'tool', name: 'show_contact', args: {} }
       ]

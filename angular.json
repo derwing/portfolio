@@ -29,7 +29,8 @@
               "src/apple-touch-icon.png",
               "src/robots.txt",
               "src/sitemap.xml",
-              "src/assets"
+              "src/assets",
+              { "glob": "CV.pdf", "input": "src/resources", "output": "assets/cv" }
             ],
             "styles": [
               "src/styles.scss",

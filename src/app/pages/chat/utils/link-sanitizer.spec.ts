@@ -1,4 +1,4 @@
-import { sanitizeLinkHref } from './link-sanitizer';
+import { sanitizeInternalPath, sanitizeLinkHref } from './link-sanitizer';
 
 describe('sanitizeLinkHref', () => {
   it('acepta https y mailto', () => {
@@ -23,5 +23,31 @@ describe('sanitizeLinkHref', () => {
     ]) {
       expect(sanitizeLinkHref(href)).withContext(href).toBeNull();
     }
+  });
+});
+
+describe('sanitizeInternalPath', () => {
+  it('acepta rutas internas del mismo origen', () => {
+    expect(sanitizeInternalPath('/assets/cv/CV.pdf')).toBe('/assets/cv/CV.pdf');
+  });
+
+  it('rechaza rutas que podrían salir del origen o escapar', () => {
+    for (const href of [
+      '//evil.example/cv.pdf',
+      'https://evil.example',
+      'javascript:alert(1)',
+      'assets/cv.pdf',
+      '/assets/../secret',
+      '/assets\\cv.pdf',
+      '/assets/cv.pdf?x=1',
+      '/assets/ cv.pdf',
+      ''
+    ]) {
+      expect(sanitizeInternalPath(href)).withContext(href).toBeNull();
+    }
+  });
+
+  it('el Markdown del modelo sigue sin aceptar rutas internas', () => {
+    expect(sanitizeLinkHref('/assets/cv/CV.pdf')).toBeNull();
   });
 });
