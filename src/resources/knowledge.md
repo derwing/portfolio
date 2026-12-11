@@ -140,8 +140,8 @@
   - Seguridad y costo: la clave de la IA solo vive en el servidor, hay límites de uso por visitante y un tope diario, y el Markdown se pinta con un parser propio sin HTML. Funciona dentro de los niveles gratuitos de Netlify y Gemini.
   - Calidad: TypeScript estricto, pruebas unitarias y de propiedades (Karma, Vitest y fast-check), ESLint y Prettier, y despliegue automático con previews por PR en Netlify.
   - Disponible en español, inglés y francés, con tema claro y oscuro.
-- **Repositorio:** `[CONFIRMAR: ¿el repo derwing/portfolio es público y quiero enlazarlo?]`
-- **Cómo lo construí:** `[COMPLETAR: si usé un asistente de IA para programar (p. ej. Kiro) y cómo lo cuento]`
+- **Repositorio:** público en GitHub: https://github.com/derwing/portfolio. La tarjeta del proyecto enlaza al repositorio.
+- **Cómo lo construí:** lo diseñé y construí apoyándome en un agente de IA para programar. Como ya había hecho otras funciones con IA en AidPass y en proyectos personales, sabía cómo debía ser la arquitectura: definí la arquitectura, los requisitos y las decisiones de seguridad, y revisé cada cambio. La base es mi portafolio anterior, un proyecto Angular de portafolio tradicional; sobre él y con Netlify, monté la capa del asistente.
 
 <!-- internal: El portafolio también lista proyectos de práctica (Frontend Mentor: Rest Api Countries, MultiStep Form, Notification, QR Component; y los de aprendizaje Angular Pipes y Angular Bases). Se omiten a propósito de este archivo por decisión del dueño (Req 19.5). También se retiraron UlaLovers, Rómulo Betancourt, GiftApp, Finanzas con AI y Wagui (en desarrollo). -->
 

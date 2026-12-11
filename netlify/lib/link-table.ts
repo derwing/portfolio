@@ -40,7 +40,8 @@ export const PROJECTS = {
     name: 'Portafolio con asistente de IA',
     description: 'Este sitio: portafolio con un asistente de IA (Angular 21, Netlify Functions y Gemini).',
     stack: ['Angular 21', 'PrimeNG 21', 'Node.js', 'Netlify Functions', 'Gemini API'],
-    url: 'https://derwing-portfolio.netlify.app'
+    // La tarjeta enlaza al código: el visitante ya está en el sitio.
+    url: 'https://github.com/derwing/portfolio'
   },
   laes: {
     name: 'LAES',
