@@ -1,77 +1,221 @@
 {
-    "navbar": {
-        "lets-talk": "hablemos",
-        "menu": {
-            "home": "inicio",
-            "projects": "proyectos",
-            "education": "educación",
-            "language": "idiomas"
-        }
+  "navbar": {
+    "lets-talk": "hablemos",
+    "menu": {
+      "home": "inicio",
+      "projects": "proyectos",
+      "education": "educación",
+      "language": "idiomas"
+    }
+  },
+  "home": {
+    "hero-section": {
+      "iam": "Soy",
+      "personality": "Personalidad",
+      "behavior": "comportamiento",
+      "value": "valores",
+      "curius": "curiosidad:",
+      "commonsense": "sentidoComún:",
+      "reliability": "fiable:",
+      "highworkethics": "altaEticaTrabajo:",
+      "non-negotiable": "No Negociable.",
+      "using-for": "Usado para construir cosas.",
+      "focus-business": "Mi objetivo es obtener rápidamente una visión del negocio para añadir valor.",
+      "common-sense-info": "Más necesario de lo que se piensa en el mundo TI.",
+      "most-important": "loMásImportante:",
+      "family": "Familia",
+      "call-method": "// Invocar la función proposito de vida."
     },
+    "presentation": "Soy desarrollador Full Stack con más de 25 años de experiencia en el mundo TI. Tengo pasión por la tecnología y compromiso con el aprendizaje continuo. Siempre estoy buscando nuevos desafíos me encanta solucionar problemas y buscar nuevas ideas para mejorar mi trabajo.",
+    "presentations": {
+      "title": "Presentaciones",
+      "subtitle": "En esta sección puedes ver algunas de mis presentaciones.",
+      "iesa-presentation": "Presentación IESA",
+      "cuidatos-presentation": "Presentación Cuidatos en TV"
+    }
+  },
+  "section2": {
+    "title": "¿Qué puedo hacer por tí?",
+    "subtitle": "Con más de 20 años de experiencia manejando soporte, infraestructura, redes y servidores. Y los últimos años inmerso en el mundo del desarrollo de software he acumulado el conocimiento en tecnologías y procesos necesarios para apoyar tus procesos técnicos. Y luego de haber formado 2 empresas y haber participado en rondas de negocios para emprendedores tengo la suficiente experiencia en la gestión de equipos para provocar un impacto positivo en el negocio.",
+    "stack": "Tecnologías:",
+    "web-app-programming": "Programación de Aplicaciones Web",
+    "mobile-app-programming": "Programación de aplicaciones móviles",
+    "iot-programming": "Programación IoT",
+    "devops": "DevOps"
+  },
+  "section3": {
+    "title": "Experiencia Laboral",
+    "since": "Desde:",
+    "to": "Hasta:",
+    "read-more": "Acerca de esta empresa",
+    "aidpass-info": "Empresa de servicios de atención médica de urgencia y consultas médicas online",
+    "aidpass-rol": "Desarrollador Full Stack",
+    "conexven-info": "Empresa de servicios y venta de artículos informáticos",
+    "conexven-rol": "Fundador y Director de Operaciones",
+    "dbaccess-info": "Proveedor de servicios de desarrollo off-shore y gestión de innovación de startups",
+    "dbaccess-rol": "Jefe de Infraestructura",
+    "umc-info": "Instituto Universitario de la Marina Mercante de Venezuela",
+    "umc-rol": "Jefe de Soporte Técnico"
+  },
+  "section4": {
+    "title": "Mis últimos proyectos",
+    "subtitle": "En esta sección puedes ver algunos de mis proyectos de desarrollo tanto web, móvil y otros temas interesantes. (Haz clic para conocer más de ellos)"
+  },
+  "section5": {
+    "title": "Mis últimos cursos y certificados",
+    "subtitle": "Crecimiento continuo con enfoque en desarrollo de software"
+  },
+  "section6": {
+    "title": "Otras Recomendaciones",
+    "close": "Cerrar"
+  },
+  "section8": {
+    "title": "Mi estación de trabajo"
+  },
+  "footer": {
+    "create-using": "creado usando:"
+  },
+  "seo": {
     "home": {
-        "hero-section": {
-            "iam": "Soy",
-            "personality": "Personalidad",
-            "behavior": "comportamiento",
-            "value": "valores",
-            "curius": "curiosidad:",
-            "commonsense": "sentidoComún:",
-            "reliability": "fiable:",
-            "highworkethics": "altaEticaTrabajo:",
-            "non-negotiable": "No Negociable.",
-            "using-for": "Usado para construir cosas.",
-            "focus-business": "Mi objetivo es obtener rápidamente una visión del negocio para añadir valor.",
-            "common-sense-info": "Más necesario de lo que se piensa en el mundo TI.",
-            "most-important": "loMásImportante:",
-            "family": "Familia",
-            "call-method": "// Invocar la función proposito de vida."
-        },
-        "presentation": "Soy desarrollador de software con más de 20 años de experiencia en el mundo TI. Tengo pasión por la tecnología y compromiso con el aprendizaje continuo. Siempre estoy buscando nuevos desafíos me encanta solucionar problemas y buscar nuevas ideas para mejorar mi trabajo.",
-        "presentations": {
-            "title": "Presentaciones",
-            "subtitle": "En esta sección puedes ver algunas de mis presentaciones.",
-            "iesa-presentation": "Presentación IESA",
-            "cuidatos-presentation": "Presentación Cuidatos en TV"
-        }
+      "title": "Derwing Medina | Portafolio de Desarrollador Full Stack",
+      "description": "Portafolio de Derwing Medina, desarrollador Full Stack con más de 25 años en TI y experiencia en Angular, Node.js, Flutter y Firebase. Proyectos, experiencia, cursos y recomendaciones."
     },
-    "section2": {
-        "title": "¿Qué puedo hacer por tí?",
-        "subtitle": "Con más de 20 años de experiencia manejando soporte, infraestructura, redes y servidores. Y los últimos años inmerso en el mundo del desarrollo de software he acumulado el conocimiento en tecnologías y procesos necesarios para apoyar tus procesos técnicos. Y luego de haber formado 2 empresas y haber participado en rondas de negocios para emprendedores tengo la suficiente experiencia en la gestión de equipos para provocar un impacto positivo en el negocio.",
-        "stack": "Tecnologías:",
-        "web-app-programming": "Programación de Aplicaciones Web",
-        "mobile-app-programming": "Programación de aplicaciones móviles",
-        "iot-programming": "Programación IoT",
-        "devops": "DevOps"
+    "education": {
+      "title": "Educación | Derwing Medina",
+      "description": "Educación, cursos y certificaciones de Derwing Medina, desarrollador Full Stack."
     },
-    "section3": {
-        "title": "Experiencia Laboral",
-        "since": "Desde:",
-        "to": "Hasta:",
-        "read-more": "Acerca de esta empresa",
-        "aidpass-info": "Empresa de servicios de atención médica de urgencia y consultas médicas online",
-        "aidpass-rol": "Líder técnico",
-        "conexven-info": "Empresa de servicios y venta de artículos informáticos",
-        "conexven-rol": "Director de Operaciones",
-        "dbaccess-info": "Proveedor de servicios de desarrollo off-shore y gestión de innovación de startups",
-        "dbaccess-rol": "Jefe de Infraestructura",
-        "umc-info": "Instituto Universitario de la Marina Mercante de Venezuela",
-        "umc-rol": "Jefe de Soporte Técnico"
+    "projects": {
+      "title": "Proyectos | Derwing Medina",
+      "description": "Proyectos de software seleccionados de Derwing Medina, desarrollador Full Stack."
     },
-    "section4": {
-        "title": "Mis últimos proyectos",
-        "subtitle": "En esta sección puedes ver algunos de mis proyectos de desarrollo tanto web, móvil y otros temas interesantes. (Haz clic para conocer más de ellos)"
+    "chat": {
+      "title": "Derwing Medina | Asistente de IA del portafolio",
+      "description": "Habla con el asistente de IA de Derwing Medina, desarrollador Full Stack: pregunta por su experiencia, proyectos y estudios, o descarga su CV."
+    }
+  },
+  "a11y": {
+    "skip-to-content": "Saltar al contenido",
+    "toggle-theme": "Cambiar tema claro/oscuro",
+    "whatsapp": "Chatear por WhatsApp (se abre en una pestaña nueva)",
+    "external-link": "se abre en una pestaña nueva",
+    "logo": "Logo de Derwing Medina",
+    "profile-photo": "Foto de Derwing Medina",
+    "github": "Perfil de GitHub (se abre en una pestaña nueva)",
+    "linkedin": "Perfil de LinkedIn (se abre en una pestaña nueva)",
+    "twitter": "Perfil de Twitter (se abre en una pestaña nueva)",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "web-icon": "Icono de aplicación web",
+    "mobile-icon": "Icono de desarrollador móvil",
+    "iot-icon": "Icono de desarrollador IoT",
+    "devops-icon": "Icono de DevOps",
+    "typescript-logo": "Logo de TypeScript",
+    "setup": "Puesto de trabajo del desarrollador",
+    "linkedin-logo": "Logo de LinkedIn"
+  },
+  "chat": {
+    "header": {
+      "name": "Derwing Medina",
+      "role": "Desarrollador Full Stack"
     },
-    "section5": {
-        "title": "Mis últimos cursos y certificados",
-        "subtitle": "Crecimiento continuo con enfoque en desarrollo de software"
+    "welcome": "Hola, soy Derwing Medina (bueno, mi cerebro clonado dentro de un asistente de AI). Pregúntame por mi experiencia, los trabajos que he tenido, mis estudios, o pídeme mi CV actualizado.",
+    "chips": {
+      "0": "¿Cuál es tu proyecto más complejo con Angular?",
+      "1": "¿Cuáles son tus tecnologías principales?",
+      "2": "¿Cómo manejas el estado en Angular?",
+      "3": "Quiero descargar tu CV"
     },
-    "section6": {
-        "title": "Otras Recomendaciones"
+    "input": {
+      "label": "Escribe tu pregunta",
+      "placeholder": "Pregúntame algo sobre mi experiencia",
+      "remaining": "Quedan {{count}} caracteres",
+      "send": "Enviar mensaje",
+      "stop": "Detener respuesta"
     },
-    "section8": {
-        "title": "Mi estación de trabajo"
+    "actions": {
+      "regenerate": "Regenerar respuesta",
+      "new": "Nueva conversación"
+    },
+    "feedback": {
+      "up": "Respuesta útil",
+      "down": "Respuesta no útil"
+    },
+    "thinking": "Pensando…",
+    "remaining": "Te quedan {{count}} mensajes hoy",
+    "cards": {
+      "cv": {
+        "title": "Mi CV",
+        "download": "Descargar CV"
+      },
+      "contact": {
+        "title": "Contacto",
+        "email": "Enviar un correo",
+        "linkedin": "Perfil de LinkedIn",
+        "github": "Perfil de GitHub"
+      },
+      "project": {
+        "open": "Abrir"
+      }
+    },
+    "projects": {
+      "aidpass-web": {
+        "name": "AidPass (plataforma web)",
+        "description": "Plataforma web donde los usuarios construyen su historia médica y dan acceso a ella con un QR y un PIN, incluso en una emergencia.",
+        "stack": ["Angular", "Angular Material"]
+      },
+      "aidpass-alert": {
+        "name": "AidPass Alert",
+        "description": "App móvil con casi 9 tipos de alerta de emergencia (médica, sismo, secuestro) para avisar a seres queridos.",
+        "stack": ["Flutter", "Dart", "Firebase"]
+      },
+      "aidpass-alert-watch": {
+        "name": "AidPass Alert for Watch",
+        "description": "Versión para reloj inteligente de AidPass Alert, sincronizada con el móvil y la web en Android y Apple.",
+        "stack": ["Flutter", "Dart", "Firebase"]
+      },
+      "laes": {
+        "name": "LAES",
+        "description": "Web para gestionar las clases en línea y las agendas de los estudiantes de un profesor de inglés.",
+        "stack": ["Angular 18", "TailwindCSS", "NgRx"]
+      },
+      "consentimiento-informado": {
+        "name": "Consentimiento Informado",
+        "description": "Web app con la que los pacientes de una IPS diligencian sus consentimientos informados antes de la cita. Más de 34.000 pacientes registrados.",
+        "stack": ["Angular 18", "PrimeNG 18", "Firebase"]
+      },
+      "portfolio-ai": {
+        "name": "Portafolio con asistente de IA",
+        "description": "Este sitio: un portafolio con asistente de IA que responde en streaming y muestra tarjetas, con Angular 21, Netlify Functions y Gemini.",
+        "stack": ["Angular 21", "PrimeNG 21", "Node.js", "Netlify Functions", "Gemini API"]
+      }
+    },
+    "errors": {
+      "rate-limit": "Has enviado muchos mensajes seguidos. Espera un momento e inténtalo de nuevo.",
+      "rate-limit-wait": "Has enviado muchos mensajes seguidos. Inténtalo de nuevo en {{seconds}} s.",
+      "unavailable": "El asistente no está disponible ahora mismo. Puedes ver mi portafolio clásico mientras tanto.",
+      "disabled": "El asistente está desactivado temporalmente. Puedes ver mi portafolio clásico.",
+      "cap-reached": "El asistente ha alcanzado su límite de uso por hoy. Vuelve más tarde o consulta mi portafolio clásico.",
+      "forbidden": "No se pudo validar el origen de la petición. Recarga la página o consulta mi portafolio clásico.",
+      "network": "No hay conexión con el asistente. Revisa tu red e inténtalo de nuevo.",
+      "interrupted": "La respuesta se interrumpió antes de terminar. Puedes volver a generarla.",
+      "upstream": "El asistente tuvo un problema al responder. Inténtalo de nuevo en unos momentos.",
+      "blocked": "No puedo responder a eso. Prueba a reformular la pregunta o consulta mi experiencia, proyectos o estudios.",
+      "invalid": "No pude procesar ese mensaje. Revisa que no esté vacío ni supere los 500 caracteres.",
+      "retry": "Reintentar"
     },
     "footer": {
-        "create-using": "creado usando:"
+      "classic": "Ver el portafolio clásico"
+    },
+    "privacy": "Soy una IA. Guardo una muestra anónima de algunas preguntas para mejorar el asistente. Tus mensajes (máximo 500 caracteres) se envían a Google (Gemini API, nivel gratuito), que puede usarlos para mejorar sus productos, y revisores humanos pueden leerlos. No escribas datos personales.",
+    "a11y": {
+      "skip": "Saltar al chat",
+      "new-tab": "(se abre en una pestaña nueva)"
+    },
+    "language": {
+      "label": "Idioma",
+      "es": "Español",
+      "en": "English",
+      "fr": "Français"
     }
+  }
 }

@@ -1,0 +1,29 @@
+<section class="chat-card" [attr.aria-label]="'chat.cards.contact.title' | translate">
+  <i class="pi pi-envelope chat-card__icon" aria-hidden="true"></i>
+  <div class="chat-card__body">
+    <h3 class="chat-card__title">{{ 'chat.cards.contact.title' | translate }}</h3>
+    <ul class="chat-card__links">
+      @if (email(); as url) {
+        <li>
+          <a class="chat-card__link" [href]="url">{{ 'chat.cards.contact.email' | translate }}</a>
+        </li>
+      }
+      @if (linkedin(); as url) {
+        <li>
+          <a class="chat-card__link" [href]="url" target="_blank" rel="noopener noreferrer">
+            {{ 'chat.cards.contact.linkedin' | translate }}
+            <span class="chat-card__sr">{{ 'chat.a11y.new-tab' | translate }}</span>
+          </a>
+        </li>
+      }
+      @if (github(); as url) {
+        <li>
+          <a class="chat-card__link" [href]="url" target="_blank" rel="noopener noreferrer">
+            {{ 'chat.cards.contact.github' | translate }}
+            <span class="chat-card__sr">{{ 'chat.a11y.new-tab' | translate }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

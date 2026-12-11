@@ -1,61 +1,86 @@
 import { StorageService } from './services/storage.service';
 import { ThemeService } from './services/theme.service';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRouteSnapshot, NavigationEnd, Router } from '@angular/router';
+import { filter, map } from 'rxjs';
 
 // Translations
 import { TranslateService } from '@ngx-translate/core';
-import { PrimeNGConfig } from 'primeng/api';
+import { PrimeNG } from 'primeng/config';
+import { LANGUAGE_STORAGE_KEY, resolveLanguage } from './services/language';
+import { SeoService } from './services/seo.service';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+  styleUrls: ['./app.component.scss'],
+  standalone: false
 })
 export class AppComponent {
   title = 'portfolio';
-  theme: string = 'lara-light';
-  darkModeStatus: boolean = false;
+  theme = 'lara-light';
+  darkModeStatus = false;
+
+  private readonly router = inject(Router);
+  /** true cuando la ruta activa declara `data.hideNavbar` (p. ej. el chat en `/`). */
+  readonly hideNavbar = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map(() => this.routeHidesNavbar(this.router.routerState.snapshot.root))
+    ),
+    { initialValue: false }
+  );
 
   constructor(
     private translate: TranslateService,
-    private primengConfig: PrimeNGConfig,
+    private primengConfig: PrimeNG,
     private themeService: ThemeService,
-    private storageService: StorageService) {
+    private storageService: StorageService,
+    private seoService: SeoService
+  ) {
+    this.seoService.init();
     this.setAppLanguage();
     this.setTheme();
   }
 
-  setAppLanguage() {
-    this.primengConfig.ripple = true;
-
-    if (localStorage.getItem('portfolio-language')) {
-      let lang = localStorage.getItem('portfolio-language') || 'en';
-      this.translate.setDefaultLang(lang);
-      this.translate.use(lang);
-    } else {
-      this.translate.setDefaultLang('fr');
-      this.translate.setDefaultLang('es');
-      this.translate.setDefaultLang('en');
-      this.translate.use(this.translate.getBrowserLang() || 'en');
+  private routeHidesNavbar(route: ActivatedRouteSnapshot): boolean {
+    let current: ActivatedRouteSnapshot | null = route;
+    while (current) {
+      if (current.data['hideNavbar'] === true) {
+        return true;
+      }
+      current = current.firstChild;
     }
+    return false;
   }
 
+  setAppLanguage() {
+    this.primengConfig.ripple.set(true);
+
+    const lang = resolveLanguage(this.storageService.getData(LANGUAGE_STORAGE_KEY), this.translate.getBrowserLang());
+    this.translate.setDefaultLang('en');
+    this.translate.use(lang);
+  }
+  focusMain(event: Event) {
+    event.preventDefault();
+    document.getElementById('main')?.focus();
+  }
   setTheme() {
-    let storageTheme = this.storageService.getData('themeMode');
+    const storageTheme = this.storageService.getData('themeMode');
     if (storageTheme === 'lara-dark') {
-      var element = document.getElementById('body') as HTMLElement;
+      const element = document.getElementById('body') as HTMLElement;
       element.classList.add('dark-mode');
       this.darkModeStatus = true;
       this.themeService.switchTheme(storageTheme, this.darkModeStatus);
     } else {
-      var element = document.getElementById('body') as HTMLElement;
+      const element = document.getElementById('body') as HTMLElement;
       element.classList.remove('dark-mode');
       this.darkModeStatus = false;
       this.themeService.switchTheme(this.theme, this.darkModeStatus);
     }
 
     this.detectAdBlocker();
-
   }
 
   async detectAdBlocker() {
@@ -70,19 +95,20 @@ export class AppComponent {
     async function tryRequest() {
       try {
         return fetch(
-          new Request("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", {
+          new Request('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', {
             method: 'HEAD',
             mode: 'no-cors'
-          }))
-          .then(function (response) {
+          })
+        )
+          .then(function () {
             blocker = false;
             return blocker;
-          }).catch(function (e) {
+          })
+          .catch(function () {
             blocker = true;
             return blocker;
           });
-      } catch (error) {
-        console.log(error);
+      } catch {
         blocker = true;
         return blocker;
       }

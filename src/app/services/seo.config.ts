@@ -1,0 +1,18 @@
+/** Production domain. Also used in index.html, robots.txt and sitemap.xml. */
+export const SITE_URL = 'https://derwing-portfolio.netlify.app';
+export const OG_IMAGE_PATH = '/assets/og-image.jpg';
+
+export type SeoKey = 'chat' | 'home' | 'education' | 'projects';
+
+export const SEO_PATHS: Record<SeoKey, string> = {
+  chat: '/',
+  home: '/home',
+  education: '/education',
+  projects: '/projects'
+};
+
+export const OG_LOCALES: Record<string, string> = {
+  en: 'en_US',
+  es: 'es_ES',
+  fr: 'fr_FR'
+};

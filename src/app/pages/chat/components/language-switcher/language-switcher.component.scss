@@ -1,0 +1,35 @@
+.language {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--p-content-border-color);
+  border-radius: 999px;
+  color: var(--p-text-muted-color);
+  font-size: 0.875rem;
+  &:focus-within {
+    outline: 2px solid var(--p-primary-color);
+    outline-offset: 2px;
+  }
+}
+.language__select {
+  border: 0;
+  background: transparent;
+  color: var(--p-text-color);
+  font: inherit;
+  cursor: pointer;
+  &:focus {
+    outline: none;
+  }
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:host-context(.dark-mode) .language__select {
+  color-scheme: dark;
+}

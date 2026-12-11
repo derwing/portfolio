@@ -1,0 +1,32 @@
+.chat-input {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  &__label {
+    font-size: 0.875rem;
+    color: var(--p-text-muted-color);
+  }
+
+  &__row {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+  }
+
+  &__field {
+    flex: 1;
+    resize: none;
+    min-height: 3rem;
+  }
+
+  &__counter {
+    align-self: flex-end;
+    font-size: 0.75rem;
+    color: var(--p-text-muted-color);
+
+    &--over {
+      color: var(--p-red-500);
+    }
+  }
+}

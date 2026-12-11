@@ -1,16 +1,77 @@
-<p-menubar [model]="items" class="noBorder animate__animated animate__fadeIn animate__slower" id="menu" [hidden]="!showMenu">
-    <ng-template pTemplate="start">
-        <!-- TODO: Change this icon with a photo cartoon of me -->
-        <img *ngIf="!darkModeStatus" src="../../../assets/images/derwingLogoLightGrey.png" height="40" class="logo mr-2" alt="Web page logo" title="this logo was made by an IA">
-        <img *ngIf="darkModeStatus" src="../../../assets/images/derwingLogoBW.png" height="40" class="logo mr-2" alt="Web page logo" title="this logo was made by an IA">
-    </ng-template>
-    <!-- Desktop buttons -->
-    <a pButton type="button" href="https://wa.me/+573208676721?text=Hello%20From%20the%20Website" target="_blank" class="whatsapp-btn hidden-xs-down">{{'navbar.lets-talk' | translate | titlecase }} <i class="ml-1 pi pi-whatsapp"></i></a>
-    <button pButton type="button" class="mr-6 ml-2 p-button-raised  p-button-rounded p-button-icon-only hidden-xs-down transition-colors transition-duration-500" [ngClass]="{'p-button-secondary hover:bg-yellow-500': darkModeStatus, 'p-button-warning hover:bg-gray-500': !darkModeStatus}"
-        (click)="darkMode()" (mouseover)="changeIcon($event)" (mouseleave)="changeIcon($event)"><span class="pi" [ngClass]="{'pi-moon': iconMoon, 'pi-sun': !iconMoon}"></span></button>
-    <!-- Mobile buttons -->
-    <a pButton type="button" href="https://wa.me/+573208676721?text=Hello%20From%20the%20Website" target="_blank" class="whatsapp-btn p-button-rounded p-button-text p-button-icon-only hidden-sm-up"><i class="pi pi-whatsapp p-button-secondary"></i></a>
-    <button pButton type="button" class="p-button-rounded p-button-text p-button-icon-only hidden-sm-up" [ngClass]="{'p-button-secondary': !darkModeStatus, 'p-button-warning': darkModeStatus}" (click)="darkMode()"><i *ngIf="!darkModeStatus" class="pi pi-moon"></i><i class="pi pi-sun" *ngIf="darkModeStatus"></i></button>
+<p-menubar
+  [model]="items"
+  class="noBorder animate__animated animate__fadeIn animate__slower"
+  id="menu"
+  [style.visibility]="showMenu ? 'visible' : 'hidden'"
+>
+  <ng-template pTemplate="start">
+    <!-- TODO: Change this icon with a photo cartoon of me -->
+    <img
+      *ngIf="!darkModeStatus"
+      ngSrc="/assets/images/derwingLogoLightGrey.webp"
+      width="216"
+      height="40"
+      class="logo mr-2"
+      alt="{{ 'a11y.logo' | translate }}"
+      title="this logo was made by an IA"
+    />
+    <img
+      *ngIf="darkModeStatus"
+      ngSrc="/assets/images/derwingLogoBW.webp"
+      width="163"
+      height="40"
+      class="logo mr-2"
+      alt="{{ 'a11y.logo' | translate }}"
+      title="this logo was made by an IA"
+    />
+  </ng-template>
+  <!-- Desktop buttons -->
+  <a
+    pButton
+    type="button"
+    href="https://wa.me/+573208676721?text=Hello%20From%20the%20Website"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-btn hidden-xs-down"
+    >{{ 'navbar.lets-talk' | translate | titlecase }} <i class="ml-1 pi pi-whatsapp"></i
+  ></a>
+  <!-- eslint-disable-next-line @angular-eslint/template/mouse-events-have-key-events -->
+  <button
+    pButton
+    type="button"
+    class="mr-6 ml-2 p-button-raised p-button-rounded p-button-icon-only hidden-xs-down transition-colors transition-duration-500"
+    [ngClass]="{
+      'p-button-secondary hover:bg-yellow-500': darkModeStatus,
+      'p-button-warn hover:bg-gray-500': !darkModeStatus
+    }"
+    [attr.aria-label]="'a11y.toggle-theme' | translate"
+    (click)="darkMode()"
+    (mouseover)="changeIcon($event)"
+    (mouseleave)="changeIcon($event)"
+  >
+    <span aria-hidden="true" class="pi" [ngClass]="{ 'pi-moon': iconMoon, 'pi-sun': !iconMoon }"></span>
+  </button>
+  <!-- Mobile buttons -->
+  <a
+    pButton
+    type="button"
+    href="https://wa.me/+573208676721?text=Hello%20From%20the%20Website"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-btn p-button-rounded p-button-text p-button-icon-only hidden-sm-up"
+    [attr.aria-label]="'a11y.whatsapp' | translate"
+    ><i class="pi pi-whatsapp p-button-secondary"></i
+  ></a>
+  <button
+    pButton
+    type="button"
+    class="p-button-rounded p-button-text p-button-icon-only hidden-sm-up"
+    [ngClass]="{ 'p-button-secondary': !darkModeStatus, 'p-button-warn': darkModeStatus }"
+    [attr.aria-label]="'a11y.toggle-theme' | translate"
+    (click)="darkMode()"
+  >
+    <i *ngIf="!darkModeStatus" class="pi pi-moon"></i><i class="pi pi-sun" *ngIf="darkModeStatus"></i>
+  </button>
 </p-menubar>
 
 <p-scrollTop [threshold]="200" styleClass="bg-blue-400"></p-scrollTop>

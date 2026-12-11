@@ -4,115 +4,112 @@ import { Component, DoCheck } from '@angular/core';
 @Component({
   selector: 'app-latest-courses',
   templateUrl: './latest-courses.component.html',
-  styleUrls: ['./latest-courses.component.scss']
+  styleUrls: ['./latest-courses.component.scss'],
+  standalone: false
 })
 export class LatestCoursesComponent implements DoCheck {
-  darkMode: boolean = false;
+  darkMode = false;
 
   latesCourses = [
     {
       name: 'Responsive Web Desing',
-      img: 'fcc-webdesing.png',
+      img: 'fcc-webdesing.webp',
       imgWidth: 150,
       imgHeight: 150
     },
     {
       name: 'Dart',
-      img: 'dart.png',
+      img: 'dart.webp',
       imgWidth: 150,
       imgHeight: 150
     },
     {
       name: 'Angular 14',
-      img: 'angular.png',
+      img: 'angular.webp',
       imgWidth: 150,
       imgHeight: 150
     },
     {
       name: 'Ionic',
-      img: 'ionic-framework.jpg',
+      img: 'ionic-framework.webp',
       imgWidth: 150,
       imgHeight: 150
     },
     {
       name: 'JavaScript',
-      img: 'java-script.jpg',
+      img: 'java-script.webp',
       imgWidth: 150,
       imgHeight: 150
     },
     {
       name: 'JavaScript Fundamentals',
-      img: 'js-fundamentals-grasshopper.png',
+      img: 'js-fundamentals-grasshopper.webp',
       imgWidth: 150,
       imgHeight: 150
     },
     {
       name: 'JavaScript Fundamentals II',
-      img: 'js-fundamentals2-grasshopper.png',
+      img: 'js-fundamentals2-grasshopper.webp',
       imgWidth: 150,
       imgHeight: 150
     },
     {
       name: 'JavaScript Arrays',
-      img: 'js-arrays-grasshopper.png',
+      img: 'js-arrays-grasshopper.webp',
       imgWidth: 150,
       imgHeight: 150
     },
     {
       name: 'JavaScript Animations',
-      img: 'js-animations-grasshopper.png',
+      img: 'js-animations-grasshopper.webp',
       imgWidth: 150,
       imgHeight: 150
     },
     {
       name: 'Programming Logic',
-      img: 'programming.png',
+      img: 'programming.webp',
       imgWidth: 150,
       imgHeight: 150
     },
     {
       name: 'Google Web Development',
-      img: 'GoogleActivateIntroProgramming.jpeg',
+      img: 'GoogleActivateIntroProgramming.webp',
       imgWidth: 150,
       imgHeight: 150
     },
     {
       name: 'ESET RA',
-      img: 'eset-remote-administrator.jpeg',
+      img: 'eset-remote-administrator.webp',
       imgWidth: 150,
       imgHeight: 150
     },
     {
       name: 'ESET Server Solutions',
-      img: 'eset-server-solutions.jpeg',
+      img: 'eset-server-solutions.webp',
       imgWidth: 150,
       imgHeight: 150
     },
     {
       name: 'ESET Sales SA',
-      img: 'sales-sa.png',
+      img: 'sales-sa.webp',
       imgWidth: 150,
       imgHeight: 150
-    },
-  ]
+    }
+  ];
 
-  display: boolean = false;
-  activeCourse: string = '';
-  activeCourseName: string = '';
+  display = false;
+  activeCourse = '';
+  activeCourseName = '';
 
   responsiveOptions;
 
-
-
-  constructor(
-    private ThemeService: ThemeService
-  ) {
+  constructor(private ThemeService: ThemeService) {
     this.responsiveOptions = this.ThemeService.responsiveOptions;
   }
 
   ngDoCheck(): void {
     if (this.darkMode != this.ThemeService.darkMode) {
-      this.darkMode = this.ThemeService.darkMode
+      this.darkMode = this.ThemeService.darkMode;
     }
   }
 
@@ -121,5 +118,4 @@ export class LatestCoursesComponent implements DoCheck {
     this.activeCourse = img;
     this.activeCourseName = name;
   }
-
 }

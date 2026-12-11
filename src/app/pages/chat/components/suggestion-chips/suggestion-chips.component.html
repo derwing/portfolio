@@ -1,0 +1,7 @@
+<ul class="chips">
+  @for (key of chipKeys; track key) {
+    <li>
+      <button type="button" class="chip" (click)="select(key)">{{ key | translate }}</button>
+    </li>
+  }
+</ul>

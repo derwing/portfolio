@@ -1,0 +1,80 @@
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
+import { ButtonModule } from 'primeng/button';
+import type { FeedbackVote } from '../../../../shared/chat-contract';
+import { ChatInputComponent } from '../components/chat-input/chat-input.component';
+import { ContactCardComponent } from '../components/contact-card.component';
+import { CvDownloadCardComponent } from '../components/cv-download-card.component';
+import { ErrorBannerComponent } from '../components/error-banner/error-banner.component';
+import { FeedbackButtonsComponent } from '../components/feedback-buttons/feedback-buttons.component';
+import { LanguageSwitcherComponent } from '../components/language-switcher/language-switcher.component';
+import { MessageListComponent } from '../components/message-list/message-list.component';
+import { PrivacyNoticeComponent } from '../components/privacy-notice/privacy-notice.component';
+import { ProjectCardComponent } from '../components/project-card.component';
+import { SuggestionChipsComponent } from '../components/suggestion-chips/suggestion-chips.component';
+import { TypewriterTextComponent } from '../components/typewriter-text/typewriter-text.component';
+import { ChatAvailabilityService } from '../services/chat-availability.service';
+import { ChatService } from '../services/chat.service';
+
+/**
+ * Página del chat. El `<main id="main">` y el skip link los aporta `AppComponent`
+ * (el chat se pinta dentro de ese `main`), por eso aquí el contenido va en una `section`.
+ */
+@Component({
+  selector: 'app-chat-page',
+  imports: [
+    RouterLink,
+    TranslateModule,
+    ButtonModule,
+    ChatInputComponent,
+    ContactCardComponent,
+    CvDownloadCardComponent,
+    ErrorBannerComponent,
+    FeedbackButtonsComponent,
+    LanguageSwitcherComponent,
+    MessageListComponent,
+    PrivacyNoticeComponent,
+    ProjectCardComponent,
+    SuggestionChipsComponent,
+    TypewriterTextComponent
+  ],
+  templateUrl: './chat-page.component.html',
+  styleUrl: './chat-page.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
+})
+export class ChatPageComponent {
+  protected readonly chat = inject(ChatService);
+  private readonly availability = inject(ChatAvailabilityService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  protected readonly busy = computed(() => this.chat.phase() === 'thinking' || this.chat.phase() === 'streaming');
+  protected readonly disabledKey = computed<string | null>(() => {
+    const status = this.availability.status();
+    if (status === null) {
+      return null;
+    }
+    if (!status.enabled) {
+      return 'chat.errors.disabled';
+    }
+    return status.capReached ? 'chat.errors.cap-reached' : null;
+  });
+
+  constructor() {
+    const controller = new AbortController();
+    this.destroyRef.onDestroy(() => controller.abort());
+    void this.availability.check(controller.signal);
+  }
+
+  protected send(text: string): void {
+    void this.chat.send(text);
+  }
+
+  protected retry(): void {
+    void this.chat.regenerate();
+  }
+
+  protected vote(messageId: string, vote: FeedbackVote): void {
+    void this.chat.vote(messageId, vote);
+  }
+}

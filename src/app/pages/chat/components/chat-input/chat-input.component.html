@@ -1,0 +1,37 @@
+<form class="chat-input" (submit)="$event.preventDefault(); submit()">
+  <label class="chat-input__label" for="chat-input-field">{{ 'chat.input.label' | translate }}</label>
+  <div class="chat-input__row">
+    <textarea
+      #field
+      id="chat-input-field"
+      pTextarea
+      class="chat-input__field"
+      rows="2"
+      [placeholder]="'chat.input.placeholder' | translate"
+      [attr.aria-invalid]="remaining() < 0"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+    ></textarea>
+    @if (busy()) {
+      <p-button
+        type="button"
+        icon="pi pi-stop-circle"
+        severity="secondary"
+        [rounded]="true"
+        [ariaLabel]="'chat.input.stop' | translate"
+        (onClick)="stop.emit()"
+      />
+    } @else {
+      <p-button
+        type="submit"
+        icon="pi pi-send"
+        [rounded]="true"
+        [disabled]="!sendable()"
+        [ariaLabel]="'chat.input.send' | translate"
+      />
+    }
+  </div>
+  <span class="chat-input__counter" [class.chat-input__counter--over]="remaining() < 0">
+    {{ 'chat.input.remaining' | translate: { count: remaining() } }}
+  </span>
+</form>

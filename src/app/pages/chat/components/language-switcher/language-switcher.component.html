@@ -1,0 +1,9 @@
+<label class="language">
+  <i class="pi pi-language" aria-hidden="true"></i>
+  <span class="sr-only">{{ 'chat.language.label' | translate }}</span>
+  <select class="language__select" (change)="change($event)">
+    @for (lang of languages; track lang) {
+      <option [value]="lang" [selected]="lang === current()">{{ 'chat.language.' + lang | translate }}</option>
+    }
+  </select>
+</label>

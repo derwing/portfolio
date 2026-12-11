@@ -1,77 +1,221 @@
 {
-    "navbar": {
-        "lets-talk": "let's talk",
-        "menu": {
-            "home": "home",
-            "projects": "projects",
-            "education": "education",
-            "language": "language"
-        }
+  "navbar": {
+    "lets-talk": "let's talk",
+    "menu": {
+      "home": "home",
+      "projects": "projects",
+      "education": "education",
+      "language": "language"
+    }
+  },
+  "home": {
+    "hero-section": {
+      "iam": "I am",
+      "personality": "Personality",
+      "curius": "curius",
+      "reliability": "reliability:",
+      "commonsense": "commonSense:",
+      "highworkethics": "highWorkEthics:",
+      "non-negotiable": "Non Negotiable.",
+      "behavior": "behavior",
+      "value": "value",
+      "using-for": "Using for building things.",
+      "focus-business": "My focus is to quickly gain business insight to add value.",
+      "common-sense-info": "It's more necessary than you might think in the IT world.",
+      "most-important": "theMostImportantThing:",
+      "family": "Family",
+      "call-method": "// Call method life purpose."
     },
+    "presentation": "I am a Full Stack developer with over 25 years of experience in the IT world. I have a passion for technology and a commitment to continuous learning. I am always looking for new challenges, I love solving problems and seeking new ideas to improve my work.",
+    "presentations": {
+      "title": "Presentations",
+      "subtitle": "In this section you can see some of my presentations.",
+      "iesa-presentation": "IESA Presentation",
+      "cuidatos-presentation": "Cuidatos Presentation TV"
+    }
+  },
+  "section2": {
+    "title": "What Can I Do For You?",
+    "subtitle": "With more than 20 years of experience managing support, infrastructure, networks and servers. And the last years immersed in the world of software development I have accumulated the knowledge in technologies and processes needed to support your technical processes. And after having formed 2 companies and having participated in business rounds for entrepreneurs I have enough experience in team management to make a positive impact on the business.",
+    "stack": "Stack:",
+    "web-app-programming": "Web Application Programing",
+    "mobile-app-programming": "Mobile Application Programing",
+    "iot-programming": "IoT Programing",
+    "devops": "DevOps"
+  },
+  "section3": {
+    "title": "Work Experience",
+    "since": "Since:",
+    "to": "to:",
+    "read-more": "About this company",
+    "aidpass-info": "Emergency medical care services and online medical consultations company.",
+    "aidpass-rol": "Full Stack Developer",
+    "conexven-info": "Company of services and sale of computer items.",
+    "conexven-rol": "Founder & Chief Operating Officer",
+    "dbaccess-info": "Provider of off-shore development and startup innovation management services.",
+    "dbaccess-rol": "Infraestructure Lead",
+    "umc-info": "University Institute of the Merchant Marine of Venezuela.",
+    "umc-rol": "Technical Support Manager"
+  },
+  "section4": {
+    "title": "My Lates Projects",
+    "subtitle": "In this section you can see some of my web, mobile and other interesting development projects (click to learn more about them)."
+  },
+  "section5": {
+    "title": "My Lates Courses and Certifies",
+    "subtitle": "Continuous growth with a focus on software development"
+  },
+  "section6": {
+    "title": "Other Recomendations",
+    "close": "Close"
+  },
+  "section8": {
+    "title": "My Setup"
+  },
+  "footer": {
+    "create-using": "created using:"
+  },
+  "seo": {
     "home": {
-        "hero-section": {
-            "iam": "I am",
-            "personality": "Personality",
-            "curius": "curius",
-            "reliability": "reliability:",
-            "commonsense": "commonSense:",
-            "highworkethics": "highWorkEthics:",
-            "non-negotiable": "Non Negotiable.",
-            "behavior": "behavior",
-            "value": "value",
-            "using-for": "Using for building things.",
-            "focus-business": "My focus is to quickly gain business insight to add value.",
-            "common-sense-info": "It's more necessary than you might think in the IT world.",
-            "most-important": "theMostImportantThing:",
-            "family": "Family",
-            "call-method": "// Call method life purpose."
-        },
-        "presentation": "I am a software developer with over 20 years of experience in the IT world. I have a passion for technology and a commitment to continuous learning. I am always looking for new challenges, I love solving problems and seeking new ideas to improve my work.",
-        "presentations": {
-            "title": "Presentations",
-            "subtitle": "In this section you can see some of my presentations.",
-            "iesa-presentation": "IESA Presentation",
-            "cuidatos-presentation": "Cuidatos Presentation TV"
-        }
+      "title": "Derwing Medina | Full Stack Developer Portfolio",
+      "description": "Portfolio of Derwing Medina, Full Stack developer with 25+ years in IT and experience in Angular, Node.js, Flutter and Firebase. Projects, experience, courses and recommendations."
     },
-    "section2": {
-        "title": "What Can I Do For You?",
-        "subtitle": "With more than 20 years of experience managing support, infrastructure, networks and servers. And the last years immersed in the world of software development I have accumulated the knowledge in technologies and processes needed to support your technical processes. And after having formed 2 companies and having participated in business rounds for entrepreneurs I have enough experience in team management to make a positive impact on the business.",
-        "stack": "Stack:",
-        "web-app-programming": "Web Application Programing",
-        "mobile-app-programming": "Mobile Application Programing",
-        "iot-programming": "IoT Programing",
-        "devops": "DevOps"
+    "education": {
+      "title": "Education | Derwing Medina",
+      "description": "Education, courses and certifications of Derwing Medina, Full Stack developer."
     },
-    "section3": {
-        "title": "Work Experience",
-        "since": "Since:",
-        "to": "to:",
-        "read-more": "About this company",
-        "aidpass-info": "Emergency medical care services and online medical consultations company.",
-        "aidpass-rol": "Technical leader & Developer",
-        "conexven-info": "Company of services and sale of computer items.",
-        "conexven-rol": "Chief Operating Officer",
-        "dbaccess-info": "Provider of off-shore development and startup innovation management services.",
-        "dbaccess-rol": "Infraestructure Lead",
-        "umc-info": "University Institute of the Merchant Marine of Venezuela.",
-        "umc-rol": "Technical Support Manager"
+    "projects": {
+      "title": "Projects | Derwing Medina",
+      "description": "Selected software projects by Derwing Medina, Full Stack developer."
     },
-    "section4": {
-        "title": "My Lates Projects",
-        "subtitle": "In this section you can see some of my web, mobile and other interesting development projects (click to learn more about them)."
+    "chat": {
+      "title": "Derwing Medina | Portfolio AI assistant",
+      "description": "Chat with the AI assistant of Derwing Medina, Full Stack developer: ask about his experience, projects and studies, or download his CV."
+    }
+  },
+  "a11y": {
+    "skip-to-content": "Skip to content",
+    "toggle-theme": "Toggle light/dark theme",
+    "whatsapp": "Chat on WhatsApp (opens in a new tab)",
+    "external-link": "opens in a new tab",
+    "logo": "Derwing Medina logo",
+    "profile-photo": "Photo of Derwing Medina",
+    "github": "GitHub profile (opens in a new tab)",
+    "linkedin": "LinkedIn profile (opens in a new tab)",
+    "twitter": "Twitter profile (opens in a new tab)",
+    "previous": "Previous",
+    "next": "Next",
+    "web-icon": "Web application icon",
+    "mobile-icon": "Mobile developer icon",
+    "iot-icon": "IoT developer icon",
+    "devops-icon": "DevOps icon",
+    "typescript-logo": "TypeScript logo",
+    "setup": "Developer workstation setup",
+    "linkedin-logo": "LinkedIn logo"
+  },
+  "chat": {
+    "header": {
+      "name": "Derwing Medina",
+      "role": "Full Stack Developer"
     },
-    "section5": {
-        "title": "My Lates Courses and Certifies",
-        "subtitle": "Continuous growth with a focus on software development"
+    "welcome": "Hi, I'm Derwing Medina (well, my cloned brain inside an AI assistant). Ask me about my experience, the jobs I've had, my education, or ask me for my updated resume.",
+    "chips": {
+      "0": "What's your most complex Angular project?",
+      "1": "What are your main technologies?",
+      "2": "How do you manage state in Angular?",
+      "3": "I'd like to download your CV"
     },
-    "section6": {
-        "title": "Other Recomendations"
+    "input": {
+      "label": "Type your question",
+      "placeholder": "Ask me about my experience",
+      "remaining": "{{count}} characters left",
+      "send": "Send message",
+      "stop": "Stop response"
     },
-    "section8": {
-        "title": "My Setup"
+    "actions": {
+      "regenerate": "Regenerate response",
+      "new": "New conversation"
+    },
+    "feedback": {
+      "up": "Helpful response",
+      "down": "Unhelpful response"
+    },
+    "thinking": "Thinking…",
+    "remaining": "You have {{count}} messages left today",
+    "cards": {
+      "cv": {
+        "title": "My CV",
+        "download": "Download CV"
+      },
+      "contact": {
+        "title": "Contact",
+        "email": "Send an email",
+        "linkedin": "LinkedIn profile",
+        "github": "GitHub profile"
+      },
+      "project": {
+        "open": "Open"
+      }
+    },
+    "projects": {
+      "aidpass-web": {
+        "name": "AidPass (web platform)",
+        "description": "Web platform where users build their medical record and grant access to it with a QR code and a PIN, even in an emergency.",
+        "stack": ["Angular", "Angular Material"]
+      },
+      "aidpass-alert": {
+        "name": "AidPass Alert",
+        "description": "Mobile app with nearly 9 types of emergency alerts (medical, earthquake, kidnapping) to notify loved ones.",
+        "stack": ["Flutter", "Dart", "Firebase"]
+      },
+      "aidpass-alert-watch": {
+        "name": "AidPass Alert for Watch",
+        "description": "Smartwatch version of AidPass Alert, synced with mobile and web on Android and Apple.",
+        "stack": ["Flutter", "Dart", "Firebase"]
+      },
+      "laes": {
+        "name": "LAES",
+        "description": "Web app to manage an English teacher’s online classes and student schedules.",
+        "stack": ["Angular 18", "TailwindCSS", "NgRx"]
+      },
+      "consentimiento-informado": {
+        "name": "Consentimiento Informado",
+        "description": "Web app that lets patients of a Colombian healthcare provider fill in their informed consent forms before their appointment. Over 34,000 registered patients.",
+        "stack": ["Angular 18", "PrimeNG 18", "Firebase"]
+      },
+      "portfolio-ai": {
+        "name": "Portfolio with an AI assistant",
+        "description": "This site: a portfolio with an AI assistant that streams answers and shows cards, built with Angular 21, Netlify Functions and Gemini.",
+        "stack": ["Angular 21", "PrimeNG 21", "Node.js", "Netlify Functions", "Gemini API"]
+      }
+    },
+    "errors": {
+      "rate-limit": "You've sent many messages in a row. Please wait a moment and try again.",
+      "rate-limit-wait": "You've sent many messages in a row. Please try again in {{seconds}} s.",
+      "unavailable": "The assistant isn't available right now. You can browse my classic portfolio in the meantime.",
+      "disabled": "The assistant is temporarily turned off. You can browse my classic portfolio.",
+      "cap-reached": "The assistant has reached its usage limit for today. Come back later or browse my classic portfolio.",
+      "forbidden": "The request origin couldn't be validated. Reload the page or browse my classic portfolio.",
+      "network": "Can't reach the assistant. Check your connection and try again.",
+      "interrupted": "The response was interrupted before it finished. You can regenerate it.",
+      "upstream": "The assistant had a problem answering. Please try again in a few moments.",
+      "blocked": "I can't answer that. Try rephrasing, or ask about my experience, projects or studies.",
+      "invalid": "I couldn't process that message. Make sure it isn't empty or longer than 500 characters.",
+      "retry": "Retry"
     },
     "footer": {
-        "create-using": "created using:"
+      "classic": "See the classic portfolio"
+    },
+    "privacy": "I'm an AI. I keep an anonymous sample of some questions to improve the assistant. Your messages (500 characters max) are sent to Google (Gemini API, free tier), which may use them to improve its products, and human reviewers may read them. Please don't write personal data.",
+    "a11y": {
+      "skip": "Skip to chat",
+      "new-tab": "(opens in a new tab)"
+    },
+    "language": {
+      "label": "Language",
+      "es": "Español",
+      "en": "English",
+      "fr": "Français"
     }
+  }
 }

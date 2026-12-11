@@ -1,0 +1,110 @@
+:host {
+  display: block;
+}
+
+.chat-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-sizing: border-box;
+  max-width: 48rem;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 1rem;
+  color: var(--p-text-color);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  &__tools {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  &__role {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--p-text-muted-color);
+  }
+
+  &__main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  &__about {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--p-text-muted-color);
+  }
+
+  &__welcome {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  &__composer {
+    position: sticky;
+    bottom: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--p-content-border-color);
+    border-radius: 1.25rem;
+    background: var(--p-content-background);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 6%);
+  }
+
+  &__remaining {
+    margin: 0.25rem 0 0;
+    font-size: 0.75rem;
+    color: var(--p-text-muted-color);
+  }
+
+  &__disabled {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border: 1px solid var(--p-content-border-color);
+    border-radius: var(--p-content-border-radius);
+    background: var(--p-content-background);
+  }
+
+  &__cta {
+    align-self: flex-start;
+    padding: 0.5rem 1rem;
+    border-radius: var(--p-content-border-radius);
+    background: var(--p-primary-color);
+    color: var(--p-primary-contrast-color);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  &__footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__classic {
+    font-size: 0.875rem;
+    color: var(--p-primary-color);
+  }
+}
