@@ -41,6 +41,13 @@ function buildAction(data: JsonObject): StreamEvent | null {
         ? { type: 'action', data: { name: 'show_contact', args: { email, linkedin, github } } }
         : null;
     }
+    case 'show_learning': {
+      const codingChallenges = args['codingChallenges'];
+      const hackerrank = args['hackerrank'];
+      return isString(codingChallenges) && isString(hackerrank)
+        ? { type: 'action', data: { name: 'show_learning', args: { codingChallenges, hackerrank } } }
+        : null;
+    }
     default:
       return null;
   }

@@ -135,7 +135,7 @@
 - **Cómo funciona:**
   - El frontend es una SPA en Angular 21 con componentes standalone, signals y OnPush. Las respuestas llegan en streaming (Server-Sent Events) y se muestran mientras se generan.
   - El backend son funciones serverless en Netlify. Llaman a Gemini con unas instrucciones fijas y una base de conocimiento en Markdown, que es la única fuente de datos del asistente para no inventar información.
-  - El modelo usa function calling para mostrar tarjetas (CV, proyectos, contacto). Los enlaces salen de una tabla fija del servidor, nunca del modelo.
+  - El modelo usa function calling para mostrar tarjetas (CV, proyectos, contacto, aprendizaje). Los enlaces salen de una tabla fija del servidor, nunca del modelo.
   - Cuando el asistente no tiene un dato, lo registra de forma anónima para que yo pueda completar la base de conocimiento.
   - Seguridad y costo: la clave de la IA solo vive en el servidor, hay límites de uso por visitante y un tope diario, y el Markdown se pinta con un parser propio sin HTML. Funciona dentro de los niveles gratuitos de Netlify y Gemini.
   - Calidad: TypeScript estricto, pruebas unitarias y de propiedades (Karma, Vitest y fast-check), ESLint y Prettier, y despliegue automático con previews por PR en Netlify.
@@ -227,6 +227,9 @@ Solo se mencionan si el visitante pregunta por ellas o por un proyecto concreto 
 - `[COMPLETAR: plataforma/año de cada uno si quieres que el asistente lo diga; hoy solo constan los nombres]`
 
 **Formación en curso:** `[COMPLETAR, si aplica]`
+**Cómo me mantengo aprendiendo** (para preguntas como "¿cómo te actualizas?"):
+- Siempre estoy haciendo cursos. Mis cursos más recientes se muestran en una tarjeta (herramienta `show_learning`); el asistente no enumera fechas ni plataformas que no estén escritas aquí.
+- Además tengo el hábito de completar ejercicios de programación con frecuencia. Mis badges se ven en mis perfiles de Coding Challenges y de HackerRank, que se entregan con la misma tarjeta. No se afirman cantidades de badges ni niveles.
 
 <!-- internal: La página /education del portafolio solo muestra el título (sin contenido); los cursos y certificados se muestran en el home como imágenes (sin enlaces ni fechas). Los enlaces verificables son los de freeCodeCamp y HackerRank de la sección 10. -->
 
@@ -297,7 +300,8 @@ Son testimonios de terceros visibles en el portafolio. El asistente los menciona
 - **Blog (Hashnode):** https://derwing.hashnode.dev/
 - **Workana:** perfil freelance `[CONFIRMAR si sigue activo]`
 - **freeCodeCamp:** https://www.freecodecamp.org/certification/derwing/responsive-web-design
-- **HackerRank:** `[COMPLETAR URL]`
+- **HackerRank (perfil con badges):** https://www.hackerrank.com/profile/DerwingMedina
+- **Coding Challenges (perfil con badges):** https://coding-challenges.dev/profile/derwingmedina
 - **Twitter/X:** https://twitter.com/derwing (enlazado en el home) `[CONFIRMAR si sigue activo]`
 - **Portafolio:** https://derwing-portfolio.netlify.app/
 - **Rutas de la versión clásica del portafolio:** `/home` (presentación, áreas de trabajo, experiencia, proyectos, cursos, recomendaciones y presentaciones), `/education` (sin contenido todavía) y `/projects` (marcador de posición sin contenido).

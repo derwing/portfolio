@@ -1,0 +1,33 @@
+<section class="chat-card" [attr.aria-label]="'chat.cards.learning.title' | translate">
+  <i class="pi pi-book chat-card__icon" aria-hidden="true"></i>
+  <div class="chat-card__body">
+    <h3 class="chat-card__title">{{ 'chat.cards.learning.title' | translate }}</h3>
+    <p class="chat-card__text">{{ 'chat.cards.learning.courses' | translate }}</p>
+    <ul class="chat-card__tags">
+      @for (course of courses; track course.name) {
+        <li class="chat-card__tag">{{ course.name }}</li>
+      }
+    </ul>
+    @if (codingChallenges() || hackerrank()) {
+      <p class="chat-card__text">{{ 'chat.cards.learning.profiles' | translate }}</p>
+      <ul class="chat-card__links">
+        @if (codingChallenges(); as url) {
+          <li>
+            <a class="chat-card__link" [href]="url" target="_blank" rel="noopener noreferrer">
+              {{ 'chat.cards.learning.codingChallenges' | translate }}
+              <span class="chat-card__sr">{{ 'chat.a11y.new-tab' | translate }}</span>
+            </a>
+          </li>
+        }
+        @if (hackerrank(); as url) {
+          <li>
+            <a class="chat-card__link" [href]="url" target="_blank" rel="noopener noreferrer">
+              {{ 'chat.cards.learning.hackerrank' | translate }}
+              <span class="chat-card__sr">{{ 'chat.a11y.new-tab' | translate }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</section>

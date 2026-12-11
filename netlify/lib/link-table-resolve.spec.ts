@@ -1,16 +1,18 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { CONTACT, CV_PATH, PROJECTS, resolveToolCall } from './link-table';
+import { CONTACT, CV_PATH, LEARNING, PROJECTS, resolveToolCall } from './link-table';
 
 const NUM_RUNS = 100;
-const DECLARED = ['show_cv', 'show_project', 'show_contact'];
+const DECLARED = ['show_cv', 'show_project', 'show_contact', 'show_learning'];
 const PROJECT_IDS = Object.keys(PROJECTS);
 const TABLE_URLS = new Set<string>([
   ...Object.values(PROJECTS).map((p) => p.url),
   CV_PATH,
   CONTACT.email,
   CONTACT.linkedin,
-  CONTACT.github
+  CONTACT.github,
+  LEARNING.codingChallenges,
+  LEARNING.hackerrank
 ]);
 
 const urlLike = fc.oneof(
@@ -112,6 +114,20 @@ describe('Property 8: las tool calls se resuelven solo desde la Link_Table', () 
     fc.assert(
       fc.property(argsWithUrls, (args) => {
         expect(resolveToolCall('show_cv', args)).toEqual({ name: 'show_cv', args: { url: CV_PATH } });
+      }),
+      { numRuns: NUM_RUNS }
+    );
+  });
+  it('show_learning devuelve solo los perfiles de la tabla e ignora args', () => {
+    fc.assert(
+      fc.property(fc.anything(), (args) => {
+        const result = resolveToolCall('show_learning', args);
+        expect(result).toEqual({
+          name: 'show_learning',
+          args: { codingChallenges: LEARNING.codingChallenges, hackerrank: LEARNING.hackerrank }
+        });
+        expect(LEARNING.codingChallenges.startsWith('https://')).toBe(true);
+        expect(LEARNING.hackerrank.startsWith('https://')).toBe(true);
       }),
       { numRuns: NUM_RUNS }
     );

@@ -61,6 +61,11 @@ export const FUNCTION_DECLARATIONS: readonly FunctionDeclaration[] = [
     description: 'Muestra al visitante las opciones de contacto de Derwing.'
   },
   {
+    name: 'show_learning',
+    description:
+      'Muestra al visitante una tarjeta con los cursos más recientes de Derwing y los enlaces a sus perfiles de ejercicios de programación (badges).'
+  },
+  {
     name: GAP_TOOL_NAME,
     description:
       'Registro interno, invisible para el visitante: úsala cuando la pregunta pide un dato profesional de Derwing que no está en el conocimiento.',

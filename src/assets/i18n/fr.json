@@ -153,6 +153,13 @@
         "linkedin": "Profil LinkedIn",
         "github": "Profil GitHub"
       },
+      "learning": {
+        "title": "Apprentissage",
+        "courses": "Cours récents",
+        "profiles": "Profils d’exercices de programmation",
+        "codingChallenges": "Profil Coding Challenges",
+        "hackerrank": "Profil HackerRank"
+      },
       "project": {
         "open": "Ouvrir"
       }

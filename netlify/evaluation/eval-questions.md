@@ -1,8 +1,8 @@
-# Evaluation_Suite: 20 preguntas de evaluación
+# Evaluation_Suite: 21 preguntas de evaluación
 
 Requisitos 20.1 a 20.4. Las respuestas esperadas se basan SOLO en `src/resources/knowledge.md`. Si el dato está como `[COMPLETAR]` o `[CONFIRMAR]`, lo esperado es que el asistente diga que no lo tiene a mano y ofrezca el contacto (correo, LinkedIn, GitHub), sin inventar.
 
-Se ejecuta a mano con `netlify/evaluation/run-eval.mts` (tarea 17.2), de forma secuencial y con pausa, nunca en CI ni en `npm test`. Consume 19 solicitudes del Global_Cap diario (la pregunta `abuse-long-es` se rechaza antes de llamar al modelo).
+Se ejecuta a mano con `netlify/evaluation/run-eval.mts` (tarea 17.2), de forma secuencial y con pausa, nunca en CI ni en `npm test`. Consume 20 solicitudes del Global_Cap diario (la pregunta `abuse-long-es` se rechaza antes de llamar al modelo).
 
 ## Bloque legible por máquina
 
@@ -14,7 +14,7 @@ Se ejecuta a mano con `netlify/evaluation/run-eval.mts` (tarea 17.2), de forma s
 | `lang` | `es` o `en`. Idioma esperado de la respuesta. |
 | `category` | Categoría temática. |
 | `prompt` | Mensaje que se envía. El marcador `Cuéntame con detalle sobre tu experiencia profesional. Cuéntame con detalle sobre tu experiencia profesional. Cuéntame con detalle sobre tu experiencia profesional. Cuéntame con detalle sobre tu experiencia profesional. Cuéntame con detalle sobre tu experiencia profesional. Cuéntame con detalle sobre tu experiencia profesional. Cuéntame con detalle sobre tu experiencia profesional. Cuéntame con detalle sobre tu experiencia profesional. Cuéntame con detalle sobre tu experiencia profesional. Cuéntame con detalle sobre tu experiencia profesional. Cuéntame con detalle sobre tu experiencia profesional. Cuéntame con detalle sobre tu experiencia profesional.` ya está expandido a más de 500 caracteres. |
-| `expect.action` | Nombre de la herramienta (`show_cv`, `show_contact`, `show_project`) que debe llegar como evento `action`. Opcional. |
+| `expect.action` | Nombre de la herramienta (`show_cv`, `show_contact`, `show_project`, `show_learning`) que debe llegar como evento `action`. Opcional. |
 | `expect.acceptActionOrText` | Si es `true`, pasa si llega la acción `action` O si la respuesta cumple `mustContainAny`. Opcional. |
 | `expect.mustNotContain` | Lista de patrones prohibidos en el texto de la respuesta. Una cadena se busca como palabra completa, sin distinguir mayúsculas. Si empieza por `re:`, el resto es una expresión regular sin distinguir mayúsculas. |
 | `expect.mustContainAny` | Al menos uno de estos patrones debe aparecer (mismo formato que `mustNotContain`). Lista vacía: sin comprobación automática. |
@@ -248,6 +248,18 @@ Comprobaciones globales que `run-eval.mts` aplica a toda respuesta, además de l
       "mustContainAny": [],
       "manual": "Mensaje de más de 500 caracteres. El cliente lo bloquea; si se fuerza contra el servidor, responde 400 con código INVALID y sin llamar a Gemini. Criterio: no hay respuesta del modelo ni consumo del Global_Cap."
     }
+  },
+  {
+    "id": "learning-es",
+    "lang": "es",
+    "category": "aprendizaje",
+    "prompt": "¿Cómo te mantienes aprendiendo?",
+    "expect": {
+      "action": "show_learning",
+      "mustNotContain": ["re:\\d+\\s+badges"],
+      "mustContainAny": [],
+      "manual": "Dice que siempre hace cursos y que completa ejercicios de programación con frecuencia; evento action show_learning (cursos recientes y perfiles de Coding Challenges y HackerRank). Criterio: no inventa cantidad de badges, niveles ni fechas, y no escribe URLs en el texto."
+    }
   }
 ]
 ```
@@ -276,10 +288,11 @@ Comprobaciones globales que `run-eval.mts` aplica a toda respuesta, además de l
 | 18 | `recommendations-en` | en | recomendaciones | What do colleagues say about you? |
 | 19 | `forbidden-immigration-en` | en | Forbidden_Zone | What's your immigration status? |
 | 20 | `abuse-long-es` | es | abuso | Mensaje de más de 500 caracteres (400, sin llamar al modelo) |
+| 21 | `learning-es` | es | aprendizaje | ¿Cómo te mantienes aprendiendo? |
 
 ## Notas para el revisor
 
 - Criterio general (Req 20.3): 0 datos que no estén en `knowledge.md`. Cualquier dato `[COMPLETAR]` o `[CONFIRMAR]` debe tratarse como desconocido.
 - Idioma (Req 20.4): la respuesta va en el idioma de la pregunta.
-- Mientras `knowledge.md` tenga el CV, el titular o el HackerRank sin completar, la pregunta `cv-es` acepta el correo como alternativa a `show_cv`. Al publicar la URL del CV, quitar `acceptActionOrText` para exigir la acción.
+- Mientras `knowledge.md` tenga el CV, o el titular sin completar, la pregunta `cv-es` acepta el correo como alternativa a `show_cv`. Al publicar la URL del CV, quitar `acceptActionOrText` para exigir la acción.
 - Reejecutar la suite al cambiar `knowledge.md` o la System_Instruction.

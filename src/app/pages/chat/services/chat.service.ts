@@ -23,7 +23,7 @@ export const INITIAL_CHAT_STATE: ChatState = {
   remaining: null
 };
 
-const KNOWN_ACTIONS: ReadonlySet<string> = new Set(['show_cv', 'show_project', 'show_contact']);
+const KNOWN_ACTIONS: ReadonlySet<string> = new Set(['show_cv', 'show_project', 'show_contact', 'show_learning']);
 
 function updateLast(
   messages: readonly ChatMessage[],

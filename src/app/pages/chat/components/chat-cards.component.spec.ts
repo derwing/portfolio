@@ -1,8 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslateService } from '@ngx-translate/core';
 import { TESTING_IMPORTS, TESTING_PROVIDERS } from '../../../../testing/testing-providers';
+import { LATEST_COURSES } from '../../latest-courses/latest-courses.data';
 import { ContactCardComponent } from './contact-card.component';
 import { CvDownloadCardComponent } from './cv-download-card.component';
+import { LearningCardComponent } from './learning-card.component';
 import { ProjectCardComponent } from './project-card.component';
 
 function setup<T>(type: new () => T): ComponentFixture<T> {
@@ -81,6 +83,31 @@ describe('Chat action cards', () => {
     });
   });
 
+  describe('LearningCard', () => {
+    const args = {
+      codingChallenges: 'https://coding-challenges.dev/profile/x',
+      hackerrank: 'https://www.hackerrank.com/profile/x'
+    };
+    it('pinta los cursos del home y los perfiles con rel seguro', () => {
+      const f = setup(LearningCardComponent);
+      f.componentRef.setInput('args', args);
+      f.detectChanges();
+      const el = f.nativeElement as HTMLElement;
+      expect(el.querySelectorAll('.chat-card__tag').length).toBe(6);
+      expect(el.textContent).toContain(LATEST_COURSES[0].name);
+      expect(anchors(f).map((a) => a.getAttribute('href'))).toEqual([args.codingChallenges, args.hackerrank]);
+      anchors(f).forEach((a) => {
+        expect(a.target).toBe('_blank');
+        expect(a.rel).toBe('noopener noreferrer');
+      });
+    });
+    it('omite enlaces inseguros', () => {
+      const f = setup(LearningCardComponent);
+      f.componentRef.setInput('args', { codingChallenges: 'javascript:x', hackerrank: 'http://h.com' });
+      f.detectChanges();
+      expect(anchors(f).length).toBe(0);
+    });
+  });
   describe('ContactCard', () => {
     const args = {
       email: 'mailto:a@b.com',

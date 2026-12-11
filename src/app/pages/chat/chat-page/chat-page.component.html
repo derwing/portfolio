@@ -74,6 +74,9 @@
       @case ('show_contact') {
         <app-contact-card [args]="action.args" />
       }
+      @case ('show_learning') {
+        <app-learning-card [args]="action.args" />
+      }
     }
   }
 </ng-template>

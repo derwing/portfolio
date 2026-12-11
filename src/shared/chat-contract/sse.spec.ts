@@ -18,6 +18,10 @@ const streamEvent: fc.Arbitrary<StreamEvent> = fc.oneof(
     type: 'action',
     data: { name: 'show_contact', args: { email, linkedin, github } }
   })),
+  fc.tuple(shortText, shortText).map(([codingChallenges, hackerrank]): StreamEvent => ({
+    type: 'action',
+    data: { name: 'show_learning', args: { codingChallenges, hackerrank } }
+  })),
   fc.constant<StreamEvent>({ type: 'done', data: {} }),
   fc.nat({ max: 1000 }).map((remaining): StreamEvent => ({ type: 'done', data: { remaining } })),
   errorCode.map((code): StreamEvent => ({ type: 'error', data: { code } }))

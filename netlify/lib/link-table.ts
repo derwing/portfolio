@@ -1,4 +1,9 @@
-import type { ContactActionArgs, CvActionArgs, ProjectActionArgs } from '../../src/shared/chat-contract/types';
+import type {
+  ContactActionArgs,
+  CvActionArgs,
+  LearningActionArgs,
+  ProjectActionArgs
+} from '../../src/shared/chat-contract/types';
 
 /**
  * Link_Table: única fuente de URLs que el asistente puede entregar.
@@ -66,6 +71,11 @@ export const CONTACT: ContactActionArgs = {
   github: 'https://github.com/derwing'
 };
 
+/** Perfiles de práctica de programación (badges). */
+export const LEARNING: LearningActionArgs = {
+  codingChallenges: 'https://coding-challenges.dev/profile/derwingmedina',
+  hackerrank: 'https://www.hackerrank.com/profile/DerwingMedina'
+};
 /**
  * URL del CV: ruta interna del mismo origen. Angular copia `src/resources/CV.pdf` a
  * `assets/cv/CV.pdf` en el build (angular.json), así funciona igual en producción y en previews.
@@ -77,7 +87,8 @@ export const CV: { readonly url: string | null } = { url: CV_PATH };
 export type ResolvedAction =
   | { readonly name: 'show_cv'; readonly args: CvActionArgs }
   | { readonly name: 'show_project'; readonly args: ProjectActionArgs }
-  | { readonly name: 'show_contact'; readonly args: ContactActionArgs };
+  | { readonly name: 'show_contact'; readonly args: ContactActionArgs }
+  | { readonly name: 'show_learning'; readonly args: LearningActionArgs };
 
 function isProjectId(id: unknown): id is ProjectId {
   return typeof id === 'string' && Object.hasOwn(PROJECTS, id);
@@ -98,6 +109,8 @@ export function resolveToolCall(name: string, args: unknown): ResolvedAction | n
     }
     case 'show_contact':
       return { name: 'show_contact', args: { ...CONTACT } };
+    case 'show_learning':
+      return { name: 'show_learning', args: { ...LEARNING } };
     default:
       return null;
   }
