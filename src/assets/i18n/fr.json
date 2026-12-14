@@ -226,7 +226,11 @@
       "classic": "Voir le portfolio classique",
       "owner": "Derwing Medina · Développeur Full Stack"
     },
-    "privacy": "Je suis une IA. Je conserve un échantillon anonyme de certaines questions pour améliorer l'assistant. Vos messages (500 caractères maximum) sont envoyés à Google (API Gemini), qui peut les utiliser pour améliorer ses produits, et des réviseurs humains peuvent les lire. N'écrivez pas de données personnelles. L'assistant répond en espagnol ou en anglais.",
+    "privacy": {
+      "intro": "Je suis une IA. Je conserve un échantillon anonyme de certaines questions pour améliorer l'assistant.",
+      "data": "Vos messages (500 caractères maximum) sont envoyés à Google (API Gemini), qui peut les utiliser pour améliorer ses produits, et des réviseurs humains peuvent les lire. L'assistant répond en espagnol ou en anglais.",
+      "warning": "N'écrivez pas de données personnelles."
+    },
     "a11y": {
       "skip": "Aller au chat",
       "new-tab": "(s'ouvre dans un nouvel onglet)"
