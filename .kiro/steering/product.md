@@ -10,7 +10,7 @@ Sitio web estático (SPA) que presenta experiencia laboral, estudios, proyectos,
 - Líderes técnicos que revisan calidad del código y del sitio.
 
 ## Contenido actual (rutas)
-`/` es el asistente de IA (portada, chat sin navbar). `/home` es el sitio clásico (hero, áreas de trabajo, experiencia, últimos proyectos y cursos, recomendaciones), `/education`, `/projects` (hoy es un placeholder "projects works!"). Textos en 3 idiomas: en, es, fr (`src/assets/i18n/*.json`). Tema claro/oscuro (lara-light / lara-dark).
+`/` es el asistente de IA (portada, chat sin navbar). `/how-it-works` explica la arquitectura del asistente. `/home` es el sitio clásico (hero, áreas de trabajo, experiencia, últimos proyectos y cursos, recomendaciones), `/education`, `/projects` (hoy es un placeholder "projects works!"). Textos en 3 idiomas: en, es, fr (`src/assets/i18n/*.json`). Tema claro/oscuro (lara-light / lara-dark).
 
 ## Asistente de IA
 - El chat responde solo en español e inglés; el resto del sitio mantiene en/es/fr. Las cadenas del chat van en `chat.*` de los tres JSON.

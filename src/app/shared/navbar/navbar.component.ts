@@ -1,4 +1,3 @@
-import { StorageService } from './../../services/storage.service';
 import { ThemeService } from './../../services/theme.service';
 import { Component, DoCheck, OnInit } from '@angular/core';
 import { MenuItem } from 'primeng/api';
@@ -22,8 +21,7 @@ export class NavbarComponent implements OnInit, DoCheck {
   constructor(
     public translate: TranslateService,
     private titleCasePipe: TitleCasePipe,
-    private themeService: ThemeService,
-    private storageService: StorageService
+    private themeService: ThemeService
   ) {}
 
   ngOnInit(): void {
@@ -129,23 +127,9 @@ export class NavbarComponent implements OnInit, DoCheck {
   }
 
   darkMode() {
-    this.darkModeStatus = !this.darkModeStatus;
-
-    if (this.darkModeStatus) {
-      this.theme = 'lara-dark';
-      this.themeService.switchTheme(this.theme, this.darkModeStatus);
-      const element = document.getElementById('body') as HTMLElement;
-      element.classList.add('dark-mode');
-      this.storageService.saveData('themeMode', 'lara-dark');
-    } else {
-      this.theme = 'lara-light';
-      this.themeService.switchTheme(this.theme, this.darkModeStatus);
-      const element = document.getElementById('body') as HTMLElement;
-      element.classList.remove('dark-mode');
-      this.storageService.saveData('themeMode', 'lara-light');
-    }
+    this.darkModeStatus = this.themeService.toggleDarkMode();
+    this.theme = this.darkModeStatus ? 'lara-dark' : 'lara-light';
   }
-
   changeIcon(event: Event) {
     if (event.type === 'mouseover') {
       if (!this.darkModeStatus) {

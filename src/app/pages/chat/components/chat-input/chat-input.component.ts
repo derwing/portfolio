@@ -9,14 +9,12 @@ import {
   viewChild
 } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
-import { ButtonModule } from 'primeng/button';
-import { TextareaModule } from 'primeng/textarea';
 import { CHAT_LIMITS } from '../../../../../shared/chat-contract';
 import { canSend } from '../../utils/request-builder';
 
 @Component({
   selector: 'app-chat-input',
-  imports: [TranslateModule, ButtonModule, TextareaModule],
+  imports: [TranslateModule],
   templateUrl: './chat-input.component.html',
   styleUrl: './chat-input.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

@@ -13,6 +13,7 @@ export class SuggestionChipsComponent {
 
   protected readonly chipKeys = ['chat.chips.0', 'chat.chips.1', 'chat.chips.2', 'chat.chips.3'] as const;
 
+  protected readonly icons = ['pi-star', 'pi-code', 'pi-briefcase', 'pi-download'] as const;
   private readonly translate = inject(TranslateService);
 
   protected select(key: string): void {

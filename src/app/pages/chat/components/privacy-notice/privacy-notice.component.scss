@@ -1,6 +1,15 @@
 .privacy-notice {
-  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
   font-size: 0.75rem;
   line-height: 1.4;
-  color: var(--p-text-muted-color);
+  color: var(--app-on-surface-variant);
+}
+.privacy-notice__line {
+  margin: 0;
+}
+.privacy-notice__warning {
+  font-weight: 600;
+  color: var(--app-on-surface);
 }

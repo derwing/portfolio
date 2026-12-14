@@ -2,7 +2,7 @@
   "navbar": {
     "lets-talk": "Parlons",
     "menu": {
-      "home": "domicile",
+      "home": "accueil",
       "projects": "projets",
       "education": "éducation",
       "language": "langues"
@@ -13,14 +13,14 @@
       "iam": "Je suis",
       "personality": "Personnalité",
       "behavior": "comportement",
-      "value": "valeur",
-      "curius": "curius",
+      "value": "valeurs",
+      "curius": "curiosité:",
       "commonsense": "sensCommun:",
       "reliability": "fiabilité:",
       "highworkethics": "éthiqueTravailÉlevée:",
       "non-negotiable": "Non négociable.",
-      "using-for": "Utilisation pour la construction d'objets.",
-      "focus-business": "Je me concentre sur l'acquisition rapide d'informations sur l'entreprise afin d'ajouter de la valeur.",
+      "using-for": "Utilisée pour construire des choses.",
+      "focus-business": "Mon objectif est de comprendre rapidement le métier pour apporter de la valeur.",
       "common-sense-info": "C'est plus nécessaire que vous ne le pensez dans le monde de l'informatique.",
       "most-important": "lePlusImportant:",
       "family": "Famille",
@@ -36,7 +36,7 @@
   },
   "section2": {
     "title": "Que puis-je faire pour vous ?",
-    "subtitle": "Avec plus de 20 ans d'expérience dans la gestion du support, de l'infrastructure, des réseaux et des serveurs. Et les dernières années immergées dans le monde du développement de logiciels, j'ai accumulé les connaissances en technologies et processus nécessaires pour soutenir vos processus techniques. Et après avoir créé 2 entreprises et avoir participé à des tours de table pour des entrepreneurs, j'ai suffisamment d'expérience dans la gestion d'équipe pour avoir un impact positif sur l'entreprise.",
+    "subtitle": "J'ai plus de 20 ans d'expérience dans le support, l'infrastructure, les réseaux et les serveurs, et ces dernières années je me suis consacré entièrement au développement logiciel. J'ai ainsi acquis les connaissances en technologies et en processus nécessaires pour soutenir vos processus techniques. Et après avoir fondé 2 entreprises et participé à des rencontres d'affaires pour entrepreneurs, j'ai l'expérience en gestion d'équipe nécessaire pour avoir un impact positif sur l'entreprise.",
     "stack": "Technologies :",
     "web-app-programming": "Programmation d'applications Web",
     "mobile-app-programming": "Programmation d'applications mobiles",
@@ -45,35 +45,35 @@
   },
   "section3": {
     "title": "Expérience professionnelle",
-    "since": "Depuis:",
-    "to": "à:",
-    "read-more": "à propos de cette société",
+    "since": "Depuis :",
+    "to": "Jusqu'à :",
+    "read-more": "À propos de cette entreprise",
     "aidpass-info": "Société de services de soins médicaux d'urgence et de consultation médicale en ligne",
     "aidpass-rol": "Développeur Full Stack",
     "conexven-info": "Société de vente et de services informatiques",
     "conexven-rol": "Fondateur et responsable des opérations",
     "dbaccess-info": "Fournisseur de services de développement off-shore et de gestion de l'innovation des startups",
     "dbaccess-rol": "Chef de l'infrastructure",
-    "umc-info": "Instituto Universitario de la Marina Mercante de Venezuela",
-    "umc-rol": "Head of Technical Support"
+    "umc-info": "Institut universitaire de la Marine marchande du Venezuela",
+    "umc-rol": "Responsable du support technique"
   },
   "section4": {
-    "title": "Mes Derniers Projets",
+    "title": "Mes derniers projets",
     "subtitle": "Dans cette section, vous pouvez voir certains de mes projets de développement web, mobile et autres projets intéressants (cliquez pour en savoir plus)."
   },
   "section5": {
     "title": "Mes derniers cours et certificats",
-    "subtitle": "Croissance continue avec accent sur le développement de logiciels"
+    "subtitle": "Apprentissage continu axé sur le développement logiciel"
   },
   "section6": {
-    "title": "Autres Recommandations",
+    "title": "Autres recommandations",
     "close": "Fermer"
   },
   "section8": {
     "title": "Ma station de travail"
   },
   "footer": {
-    "create-using": "créé en utilisant:"
+    "create-using": "créé avec :"
   },
   "seo": {
     "home": {
@@ -91,6 +91,10 @@
     "chat": {
       "title": "Derwing Medina | Assistant IA du portfolio",
       "description": "Discutez avec l'assistant IA de Derwing Medina, développeur Full Stack : expérience, projets, études ou téléchargement de son CV."
+    },
+    "howItWorks": {
+      "title": "Comment fonctionne l’assistant IA | Derwing Medina",
+      "description": "Architecture de l’assistant IA du portfolio de Derwing Medina : Angular, Netlify Functions, Gemini, traitement des données, sécurité et qualité."
     }
   },
   "a11y": {
@@ -116,25 +120,28 @@
   "chat": {
     "header": {
       "name": "Derwing Medina",
-      "role": "Développeur Full Stack"
+      "role": "Développeur Full Stack",
+      "stack": "Angular · Node.js · Flutter · Firebase"
     },
-    "welcome": "Bonjour, je suis Derwing Medina (enfin, mon cerveau cloné dans un assistant IA). Interrogez-moi sur mon expérience, mes emplois précédents, mes études, ou demandez-moi mon CV à jour.",
+    "welcome": "(enfin, mon cerveau cloné dans un assistant IA). Interrogez-moi sur mon expérience, mes emplois précédents, mes projets, ou demandez-moi mon CV à jour.",
     "chips": {
-      "0": "Quel est ton projet Angular le plus complexe ?",
+      "0": "De quel projet êtes-vous le plus fier ?",
       "1": "Quelles sont tes principales technologies ?",
-      "2": "Comment gères-tu l'état dans Angular ?",
+      "2": "Où avez-vous travaillé et qu'y faisiez-vous ?",
       "3": "Je voudrais télécharger ton CV"
     },
     "input": {
       "label": "Écrivez votre question",
-      "placeholder": "Interrogez-moi sur mon expérience",
+      "placeholder": "N'hésitez pas à me poser des questions sur mon expérience, mon parcours, mes cours ou tout ce que vous voulez.",
       "remaining": "{{count}} caractères restants",
       "send": "Envoyer le message",
       "stop": "Arrêter la réponse"
     },
     "actions": {
       "regenerate": "Régénérer la réponse",
-      "new": "Nouvelle conversation"
+      "new": "Nouvelle conversation",
+      "copy": "Copier",
+      "copied": "Copié"
     },
     "feedback": {
       "up": "Réponse utile",
@@ -153,8 +160,20 @@
         "linkedin": "Profil LinkedIn",
         "github": "Profil GitHub"
       },
+      "learning": {
+        "title": "Apprentissage",
+        "courses": "Cours récents",
+        "profiles": "Profils d’exercices de programmation",
+        "codingChallenges": "Profil Coding Challenges",
+        "hackerrank": "Profil HackerRank",
+        "all": "Voir tous mes cours"
+      },
       "project": {
         "open": "Ouvrir"
+      },
+      "recommendations": {
+        "title": "Recommandations",
+        "all": "Voir les recommandations complètes"
       }
     },
     "projects": {
@@ -204,9 +223,14 @@
       "retry": "Réessayer"
     },
     "footer": {
-      "classic": "Voir le portfolio classique"
+      "classic": "Voir le portfolio classique",
+      "owner": "Derwing Medina · Développeur Full Stack"
     },
-    "privacy": "Je suis une IA. Je conserve un échantillon anonyme de certaines questions pour améliorer l'assistant. Vos messages (500 caractères maximum) sont envoyés à Google (API Gemini, niveau gratuit), qui peut les utiliser pour améliorer ses produits, et des réviseurs humains peuvent les lire. N'écrivez pas de données personnelles. L'assistant répond en espagnol ou en anglais.",
+    "privacy": {
+      "intro": "Je suis une IA. Je conserve un échantillon anonyme de certaines questions pour améliorer l'assistant.",
+      "data": "Vos messages (500 caractères maximum) sont envoyés à Google (API Gemini), qui peut les utiliser pour améliorer ses produits, et des réviseurs humains peuvent les lire. L'assistant répond en espagnol ou en anglais.",
+      "warning": "N'écrivez pas de données personnelles."
+    },
     "a11y": {
       "skip": "Aller au chat",
       "new-tab": "(s'ouvre dans un nouvel onglet)"
@@ -216,6 +240,66 @@
       "es": "Español",
       "en": "English",
       "fr": "Français"
+    },
+    "greeting": {
+      "badge": "Assistant professionnel IA",
+      "title": "Bonjour, je suis Derwing Medina"
+    },
+    "reply": {
+      "title": "Réponse de l'assistant"
+    },
+    "chipsLabel": "Questions suggérées",
+    "howItWorks": {
+      "title": "Comment fonctionne cet assistant ?",
+      "body": "Il répond à partir de mon propre CV et de mes projets. Découvrez ce qui se passe entre votre question et la réponse.",
+      "steps": {
+        "0": "Question",
+        "1": "Netlify Functions",
+        "2": "Gemini + knowledge.md",
+        "3": "Streaming SSE"
+      },
+      "cta": "Voir les infos techniques et schémas"
+    }
+  },
+  "howItWorks": {
+    "back": "Retour au chat",
+    "title": "Comment fonctionne cet assistant",
+    "intro": "Un bref tour technique de l’assistant : avec quoi il est construit, d’où viennent ses réponses et comment les données du visiteur sont traitées.",
+    "diagram": {
+      "alt": "Schéma d’architecture : l’application Angular envoie la question aux Netlify Functions, qui vérifient les limites, appellent Gemini avec le fichier de connaissances et renvoient la réponse en streaming au visiteur.",
+      "open": "Ouvrir en taille réelle"
+    },
+    "cardsLabel": "Détails techniques",
+    "cards": {
+      "frontend": {
+        "title": "Frontend",
+        "body": "Angular 21 avec des composants standalone, des signals et la détection de changements OnPush. C’est une application monopage statique, sans rendu côté serveur. La réponse arrive en streaming et s’affiche grâce à un analyseur Markdown qui construit son propre arbre, sans HTML brut."
+      },
+      "backend": {
+        "title": "Backend",
+        "body": "Netlify Functions sous Node 22. Quatre points d’accès : chat, status, feedback et un nettoyage planifié. Le navigateur ne communique qu’avec sa propre origine, jamais directement avec Google."
+      },
+      "ai": {
+        "title": "IA",
+        "body": "Google Gemini, avec un modèle configurable. Les instructions utilisent un seul fichier de connaissances comme source d’information. L’appel de fonctions résout les liens à partir d’une table fixe : le modèle ne fournit donc jamais d’URL, et un outil signale les questions auxquelles le fichier n’a pas pu répondre."
+      },
+      "data": {
+        "title": "Données",
+        "body": "Netlify Blobs conserve des compteurs, les avis et un échantillon limité de questions. L’adresse IP n’est gardée que sous forme de hachage salé, et un nettoyage quotidien supprime les anciennes données après une durée de conservation fixe."
+      },
+      "security": {
+        "title": "Sécurité",
+        "body": "Les secrets restent uniquement côté serveur. Il y a une limite par IP, un plafond global quotidien et un interrupteur d’arrêt. Les réponses s’affichent sans HTML et chaque build est analysé à la recherche de clés par une vérification du bundle."
+      },
+      "quality": {
+        "title": "Qualité",
+        "body": "TypeScript strict, tests unitaires avec Karma et Vitest, tests par propriétés avec fast-check, ESLint et Prettier, et un déploiement de prévisualisation pour chaque pull request."
+      }
+    },
+    "repo": {
+      "title": "Code source",
+      "body": "Tout le projet est consultable sur GitHub.",
+      "link": "Voir le dépôt sur GitHub"
     }
   }
 }

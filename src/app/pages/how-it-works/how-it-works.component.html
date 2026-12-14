@@ -1,0 +1,54 @@
+<app-shell>
+  <app-site-header [identity]="false">
+    <a headerStart class="back" routerLink="/">
+      <i class="pi pi-arrow-left" aria-hidden="true"></i>
+      {{ 'howItWorks.back' | translate }}
+    </a>
+  </app-site-header>
+  <section class="page" aria-labelledby="how-title">
+    <div class="page__intro">
+      <h1 class="page__title" id="how-title">{{ 'howItWorks.title' | translate }}</h1>
+      <p class="page__text">{{ 'howItWorks.intro' | translate }}</p>
+    </div>
+    <figure class="diagram">
+      <picture>
+        <source type="image/webp" [srcset]="diagram().webp" />
+        <img
+          class="diagram__img"
+          [src]="diagram().png"
+          [width]="width"
+          [height]="height"
+          [alt]="'howItWorks.diagram.alt' | translate"
+        />
+      </picture>
+      <figcaption>
+        <a class="diagram__link" [href]="diagram().svg" target="_blank" rel="noopener noreferrer">
+          {{ 'howItWorks.diagram.open' | translate }}
+          <i class="pi pi-external-link" aria-hidden="true"></i>
+        </a>
+      </figcaption>
+    </figure>
+    <ul class="cards" [attr.aria-label]="'howItWorks.cardsLabel' | translate">
+      @for (card of cards; track card.key) {
+        <li class="card">
+          <h2 class="card__title">
+            <i class="pi" [class]="card.icon" aria-hidden="true"></i>
+            {{ 'howItWorks.cards.' + card.key + '.title' | translate }}
+          </h2>
+          <p class="card__body">{{ 'howItWorks.cards.' + card.key + '.body' | translate }}</p>
+        </li>
+      }
+      <li class="card card--repo">
+        <h2 class="card__title">
+          <i class="pi pi-github" aria-hidden="true"></i>
+          {{ 'howItWorks.repo.title' | translate }}
+        </h2>
+        <p class="card__body">{{ 'howItWorks.repo.body' | translate }}</p>
+        <a class="card__link" [href]="repoUrl" target="_blank" rel="noopener noreferrer">
+          {{ 'howItWorks.repo.link' | translate }}
+          <i class="pi pi-external-link" aria-hidden="true"></i>
+        </a>
+      </li>
+    </ul>
+  </section>
+</app-shell>

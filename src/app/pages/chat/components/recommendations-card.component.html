@@ -1,0 +1,24 @@
+<section class="chat-card" [attr.aria-label]="'chat.cards.recommendations.title' | translate">
+  <i class="pi pi-users chat-card__icon" aria-hidden="true"></i>
+  <div class="chat-card__body">
+    <h3 class="chat-card__title">{{ 'chat.cards.recommendations.title' | translate }}</h3>
+    <ul class="chat-card__list">
+      @for (person of people; track person.name) {
+        <li>
+          @if (person.linkedin; as url) {
+            <a class="chat-card__link" [href]="url" target="_blank" rel="noopener noreferrer">
+              {{ person.name }}
+              <span class="chat-card__sr">{{ 'chat.a11y.new-tab' | translate }}</span>
+            </a>
+          } @else {
+            {{ person.name }}
+          }
+          <span class="chat-card__muted">· {{ person.charge }}</span>
+        </li>
+      }
+    </ul>
+    <a class="chat-card__link" routerLink="/home" fragment="section6">{{
+      'chat.cards.recommendations.all' | translate
+    }}</a>
+  </div>
+</section>

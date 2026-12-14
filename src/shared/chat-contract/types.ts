@@ -35,7 +35,7 @@ export interface PreStreamError {
   readonly error: PreStreamErrorCode;
 }
 
-export type ActionName = 'show_cv' | 'show_project' | 'show_contact';
+export type ActionName = 'show_cv' | 'show_project' | 'show_contact' | 'show_learning' | 'show_recommendations';
 
 export interface CvActionArgs {
   readonly url: string;
@@ -52,6 +52,13 @@ export interface ContactActionArgs {
   readonly github: string;
 }
 
+export interface LearningActionArgs {
+  readonly codingChallenges: string;
+  readonly hackerrank: string;
+}
+
+/** Sin argumentos: la tarjeta usa los datos públicos de recomendaciones del portafolio. */
+export type RecommendationsActionArgs = Readonly<Record<string, never>>;
 export type StreamEvent =
   | { readonly type: 'token'; readonly data: { readonly t: string } }
   | {
@@ -65,6 +72,14 @@ export type StreamEvent =
   | {
       readonly type: 'action';
       readonly data: { readonly name: 'show_contact'; readonly args: ContactActionArgs };
+    }
+  | {
+      readonly type: 'action';
+      readonly data: { readonly name: 'show_learning'; readonly args: LearningActionArgs };
+    }
+  | {
+      readonly type: 'action';
+      readonly data: { readonly name: 'show_recommendations'; readonly args: RecommendationsActionArgs };
     }
   | { readonly type: 'done'; readonly data: { readonly remaining?: number } }
   | { readonly type: 'error'; readonly data: { readonly code: StreamErrorCode } };

@@ -1,7 +1,13 @@
-<ul class="chips">
-  @for (key of chipKeys; track key) {
-    <li>
-      <button type="button" class="chip" (click)="select(key)">{{ key | translate }}</button>
-    </li>
-  }
-</ul>
+<section aria-labelledby="chips-label">
+  <p class="chips-label" id="chips-label">{{ 'chat.chipsLabel' | translate }}</p>
+  <ul class="chips">
+    @for (key of chipKeys; track key; let i = $index) {
+      <li>
+        <button type="button" class="chip" [class.chip--accent]="i === 3" (click)="select(key)">
+          <i class="pi chip__icon" [class]="icons[i]" aria-hidden="true"></i>
+          <span>{{ key | translate }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+</section>

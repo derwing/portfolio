@@ -1,0 +1,10 @@
+{
+  "task_id": "task-chat-redesign",
+  "task_description": "Rediseñar la portada de chat según docs/design/chat-mock.md con datos reales y crear la página /how-it-works (standalone, lazy), fuentes Outfit/Geist/Geist Mono, modo oscuro con toggle en el header, SEO/sitemap, i18n es/en/fr. Sin commits ni push; sin tocar netlify/.",
+  "status": "pending",
+  "feature_order": [
+    "FEAT-001",
+    "FEAT-002"
+  ],
+  "blocked_reason": null
+}

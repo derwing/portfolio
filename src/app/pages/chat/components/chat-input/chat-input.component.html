@@ -1,10 +1,10 @@
 <form class="chat-input" (submit)="$event.preventDefault(); submit()">
   <label class="chat-input__label" for="chat-input-field">{{ 'chat.input.label' | translate }}</label>
   <div class="chat-input__row">
+    <i class="pi pi-sparkles chat-input__icon" aria-hidden="true"></i>
     <textarea
       #field
       id="chat-input-field"
-      pTextarea
       class="chat-input__field"
       rows="2"
       [placeholder]="'chat.input.placeholder' | translate"
@@ -13,22 +13,23 @@
       (keydown)="onKeydown($event)"
     ></textarea>
     @if (busy()) {
-      <p-button
+      <button
         type="button"
-        icon="pi pi-stop-circle"
-        severity="secondary"
-        [rounded]="true"
-        [ariaLabel]="'chat.input.stop' | translate"
-        (onClick)="stop.emit()"
-      />
+        class="chat-input__button chat-input__button--stop"
+        [attr.aria-label]="'chat.input.stop' | translate"
+        (click)="stop.emit()"
+      >
+        <i class="pi pi-stop-circle" aria-hidden="true"></i>
+      </button>
     } @else {
-      <p-button
+      <button
         type="submit"
-        icon="pi pi-send"
-        [rounded]="true"
+        class="chat-input__button"
         [disabled]="!sendable()"
-        [ariaLabel]="'chat.input.send' | translate"
-      />
+        [attr.aria-label]="'chat.input.send' | translate"
+      >
+        <i class="pi pi-arrow-up" aria-hidden="true"></i>
+      </button>
     }
   </div>
   <span class="chat-input__counter" [class.chat-input__counter--over]="remaining() < 0">

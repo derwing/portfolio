@@ -61,7 +61,14 @@ describe('GeminiClient', () => {
     expect(config.thinkingConfig).not.toHaveProperty('thinkingBudget');
     expect(config.abortSignal).toBeInstanceOf(AbortSignal);
     const decls = (config.tools![0] as { functionDeclarations: typeof FUNCTION_DECLARATIONS }).functionDeclarations;
-    expect(decls.map((d) => d.name)).toEqual(['show_cv', 'show_project', 'show_contact', 'report_missing_info']);
+    expect(decls.map((d) => d.name)).toEqual([
+      'show_cv',
+      'show_project',
+      'show_contact',
+      'show_learning',
+      'show_recommendations',
+      'report_missing_info'
+    ]);
     expect(decls[1]!.parameters!.properties!['id']!.enum).toEqual(Object.keys(PROJECTS));
   });
 

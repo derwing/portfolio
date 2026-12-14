@@ -1,0 +1,33 @@
+<header class="site-header">
+  <div class="site-header__inner">
+    <div class="site-header__start">
+      <ng-content select="[headerStart]" />
+      @if (identity()) {
+        <div class="site-header__identity">
+          <div class="site-header__line">
+            <p class="site-header__name">{{ 'chat.header.name' | translate }}</p>
+            <span class="site-header__role">{{ 'chat.header.role' | translate }}</span>
+          </div>
+          <p class="site-header__stack">{{ 'chat.header.stack' | translate }}</p>
+        </div>
+      }
+    </div>
+    <div class="site-header__tools">
+      <ng-content select="[headerActions]" />
+      <app-language-switcher />
+      <button
+        type="button"
+        class="site-header__icon-button"
+        [attr.aria-label]="'a11y.toggle-theme' | translate"
+        [attr.aria-pressed]="dark()"
+        (click)="toggleTheme()"
+      >
+        <i class="pi" [class.pi-moon]="!dark()" [class.pi-sun]="dark()" aria-hidden="true"></i>
+      </button>
+      <a class="site-header__classic" routerLink="/home">
+        <i class="pi pi-desktop" aria-hidden="true"></i>
+        <span class="site-header__classic-label">{{ 'chat.footer.classic' | translate }}</span>
+      </a>
+    </div>
+  </div>
+</header>
