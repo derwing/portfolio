@@ -9,21 +9,24 @@ const routes: Routes = [CHAT_ROUTE, HOME_ROUTE, EDUCATION_ROUTE, PROJECTS_ROUTE]
 
 @NgModule({
   imports: [
-    RouterModule.forRoot([
-      // {
-      //   path: 'admin',
-      //   data: {
-      //     authorities: [Authority.ADMIN],
-      //   },
-      //   canActivate: [UserRouteAccessService],
-      //   loadChildren: () => import('./admin/admin-routing.module').then(m => m.AdminRoutingModule),
-      // },
-      // {
-      //   path: 'account',
-      //   loadChildren: () => import('./account/account.module').then(m => m.AccountModule),
-      // },
-      ...routes
-    ])
+    RouterModule.forRoot(
+      [
+        // {
+        //   path: 'admin',
+        //   data: {
+        //     authorities: [Authority.ADMIN],
+        //   },
+        //   canActivate: [UserRouteAccessService],
+        //   loadChildren: () => import('./admin/admin-routing.module').then(m => m.AdminRoutingModule),
+        // },
+        // {
+        //   path: 'account',
+        //   loadChildren: () => import('./account/account.module').then(m => m.AccountModule),
+        // },
+        ...routes
+      ],
+      { anchorScrolling: 'enabled' }
+    )
   ],
   exports: [RouterModule]
 })

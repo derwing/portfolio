@@ -4,7 +4,8 @@ import type {
   CvActionArgs,
   FeedbackVote,
   LearningActionArgs,
-  ProjectActionArgs
+  ProjectActionArgs,
+  RecommendationsActionArgs
 } from '../../../../shared/chat-contract';
 
 export type MessageStatus = 'streaming' | 'complete' | 'aborted' | 'error';
@@ -13,7 +14,8 @@ export type ChatAction =
   | { readonly name: 'show_cv'; readonly args: CvActionArgs }
   | { readonly name: 'show_project'; readonly args: ProjectActionArgs }
   | { readonly name: 'show_contact'; readonly args: ContactActionArgs }
-  | { readonly name: 'show_learning'; readonly args: LearningActionArgs };
+  | { readonly name: 'show_learning'; readonly args: LearningActionArgs }
+  | { readonly name: 'show_recommendations'; readonly args: RecommendationsActionArgs };
 
 export interface ChatMessage {
   readonly id: string;

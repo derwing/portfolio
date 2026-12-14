@@ -66,6 +66,7 @@ describe('GeminiClient', () => {
       'show_project',
       'show_contact',
       'show_learning',
+      'show_recommendations',
       'report_missing_info'
     ]);
     expect(decls[1]!.parameters!.properties!['id']!.enum).toEqual(Object.keys(PROJECTS));

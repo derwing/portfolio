@@ -6,6 +6,8 @@ import { ContactCardComponent } from './contact-card.component';
 import { CvDownloadCardComponent } from './cv-download-card.component';
 import { LearningCardComponent } from './learning-card.component';
 import { ProjectCardComponent } from './project-card.component';
+import { RecommendationsCardComponent } from './recommendations-card.component';
+import { RECOMMENDATIONS } from '../../recomendations/recomendations.data';
 
 function setup<T>(type: new () => T): ComponentFixture<T> {
   TestBed.configureTestingModule({ imports: [type, ...TESTING_IMPORTS], providers: TESTING_PROVIDERS });
@@ -95,17 +97,41 @@ describe('Chat action cards', () => {
       const el = f.nativeElement as HTMLElement;
       expect(el.querySelectorAll('.chat-card__tag').length).toBe(6);
       expect(el.textContent).toContain(LATEST_COURSES[0].name);
-      expect(anchors(f).map((a) => a.getAttribute('href'))).toEqual([args.codingChallenges, args.hackerrank]);
-      anchors(f).forEach((a) => {
-        expect(a.target).toBe('_blank');
-        expect(a.rel).toBe('noopener noreferrer');
-      });
+      const external = anchors(f).filter((a) => a.target === '_blank');
+      expect(external.map((a) => a.getAttribute('href'))).toEqual([args.codingChallenges, args.hackerrank]);
+      external.forEach((a) => expect(a.rel).toBe('noopener noreferrer'));
+      // El primer curso tiene plataforma conocida y se muestra junto al nombre.
+      expect(el.textContent).toContain('freeCodeCamp');
+    });
+    it('enlaza a la lista completa de cursos del sitio clásico en la misma pestaña', () => {
+      const f = setup(LearningCardComponent);
+      f.componentRef.setInput('args', args);
+      f.detectChanges();
+      const all = anchors(f).find((a) => a.getAttribute('href') === '/home#section5');
+      expect(all).toBeDefined();
+      expect(all?.target).toBe('');
     });
     it('omite enlaces inseguros', () => {
       const f = setup(LearningCardComponent);
       f.componentRef.setInput('args', { codingChallenges: 'javascript:x', hackerrank: 'http://h.com' });
       f.detectChanges();
-      expect(anchors(f).length).toBe(0);
+      expect(anchors(f).filter((a) => a.target === '_blank').length).toBe(0);
+    });
+  });
+  describe('RecommendationsCard', () => {
+    it('lista a quienes recomiendan con su LinkedIn y enlaza a los testimonios del home', () => {
+      const f = setup(RecommendationsCardComponent);
+      f.detectChanges();
+      const el = f.nativeElement as HTMLElement;
+      expect(el.querySelectorAll('.chat-card__list li').length).toBe(RECOMMENDATIONS.length);
+      for (const r of RECOMMENDATIONS) {
+        expect(el.textContent).toContain(r.name);
+        expect(el.textContent).toContain(r.charge);
+      }
+      const external = anchors(f).filter((a) => a.target === '_blank');
+      expect(external.length).toBe(RECOMMENDATIONS.length);
+      external.forEach((a) => expect(a.rel).toBe('noopener noreferrer'));
+      expect(anchors(f).some((a) => a.getAttribute('href') === '/home#section6')).toBe(true);
     });
   });
   describe('ContactCard', () => {

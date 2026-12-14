@@ -12,61 +12,61 @@
     "hero-section": {
       "iam": "I am",
       "personality": "Personality",
-      "curius": "curius",
+      "curius": "curious:",
       "reliability": "reliability:",
       "commonsense": "commonSense:",
       "highworkethics": "highWorkEthics:",
-      "non-negotiable": "Non Negotiable.",
+      "non-negotiable": "Non-negotiable.",
       "behavior": "behavior",
       "value": "value",
-      "using-for": "Using for building things.",
+      "using-for": "Used to build things.",
       "focus-business": "My focus is to quickly gain business insight to add value.",
       "common-sense-info": "It's more necessary than you might think in the IT world.",
       "most-important": "theMostImportantThing:",
       "family": "Family",
-      "call-method": "// Call method life purpose."
+      "call-method": "// Call the life purpose method."
     },
-    "presentation": "I am a Full Stack developer with over 25 years of experience in the IT world. I have a passion for technology and a commitment to continuous learning. I am always looking for new challenges, I love solving problems and seeking new ideas to improve my work.",
+    "presentation": "I am a Full Stack developer with over 25 years of experience in the IT world. I have a passion for technology and a commitment to continuous learning. I am always looking for new challenges: I love solving problems and finding new ideas to improve my work.",
     "presentations": {
       "title": "Presentations",
       "subtitle": "In this section you can see some of my presentations.",
       "iesa-presentation": "IESA Presentation",
-      "cuidatos-presentation": "Cuidatos Presentation TV"
+      "cuidatos-presentation": "Cuidatos TV Presentation"
     }
   },
   "section2": {
     "title": "What Can I Do For You?",
-    "subtitle": "With more than 20 years of experience managing support, infrastructure, networks and servers. And the last years immersed in the world of software development I have accumulated the knowledge in technologies and processes needed to support your technical processes. And after having formed 2 companies and having participated in business rounds for entrepreneurs I have enough experience in team management to make a positive impact on the business.",
+    "subtitle": "I have more than 20 years of experience in support, infrastructure, networks and servers, and in recent years I have focused fully on software development. Along the way I have built the knowledge of technologies and processes needed to support your technical processes. And after founding 2 companies and taking part in business rounds for entrepreneurs, I have the team management experience to make a positive impact on the business.",
     "stack": "Stack:",
-    "web-app-programming": "Web Application Programing",
-    "mobile-app-programming": "Mobile Application Programing",
-    "iot-programming": "IoT Programing",
+    "web-app-programming": "Web Application Programming",
+    "mobile-app-programming": "Mobile Application Programming",
+    "iot-programming": "IoT Programming",
     "devops": "DevOps"
   },
   "section3": {
     "title": "Work Experience",
     "since": "Since:",
-    "to": "to:",
+    "to": "To:",
     "read-more": "About this company",
     "aidpass-info": "Emergency medical care services and online medical consultations company.",
     "aidpass-rol": "Full Stack Developer",
-    "conexven-info": "Company of services and sale of computer items.",
+    "conexven-info": "IT services and computer equipment sales company.",
     "conexven-rol": "Founder & Chief Operating Officer",
     "dbaccess-info": "Provider of off-shore development and startup innovation management services.",
-    "dbaccess-rol": "Infraestructure Lead",
+    "dbaccess-rol": "Infrastructure Lead",
     "umc-info": "University Institute of the Merchant Marine of Venezuela.",
     "umc-rol": "Technical Support Manager"
   },
   "section4": {
-    "title": "My Lates Projects",
+    "title": "My Latest Projects",
     "subtitle": "In this section you can see some of my web, mobile and other interesting development projects (click to learn more about them)."
   },
   "section5": {
-    "title": "My Lates Courses and Certifies",
+    "title": "My Latest Courses and Certificates",
     "subtitle": "Continuous growth with a focus on software development"
   },
   "section6": {
-    "title": "Other Recomendations",
+    "title": "Other Recommendations",
     "close": "Close"
   },
   "section8": {
@@ -118,7 +118,7 @@
       "name": "Derwing Medina",
       "role": "Full Stack Developer"
     },
-    "welcome": "Hi, I'm Derwing Medina (well, my cloned brain inside an AI assistant). Ask me about my experience, the jobs I've had, my education, or ask me for my updated resume.",
+    "welcome": "Hi, I'm Derwing Medina (well, my cloned brain inside an AI assistant). Ask me about my experience, the jobs I've had, my education, or ask me for my up-to-date CV.",
     "chips": {
       "0": "What's your most complex Angular project?",
       "1": "What are your main technologies?",
@@ -127,7 +127,7 @@
     },
     "input": {
       "label": "Type your question",
-      "placeholder": "Ask me about my experience",
+      "placeholder": "Ask me anything about my experience, background, courses, or whatever you'd like.",
       "remaining": "{{count}} characters left",
       "send": "Send message",
       "stop": "Stop response"
@@ -158,10 +158,15 @@
         "courses": "Recent courses",
         "profiles": "Coding challenge profiles",
         "codingChallenges": "Coding Challenges profile",
-        "hackerrank": "HackerRank profile"
+        "hackerrank": "HackerRank profile",
+        "all": "See all my courses"
       },
       "project": {
         "open": "Open"
+      },
+      "recommendations": {
+        "title": "Recommendations",
+        "all": "See full recommendations"
       }
     },
     "projects": {

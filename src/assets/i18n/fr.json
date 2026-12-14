@@ -2,7 +2,7 @@
   "navbar": {
     "lets-talk": "Parlons",
     "menu": {
-      "home": "domicile",
+      "home": "accueil",
       "projects": "projets",
       "education": "éducation",
       "language": "langues"
@@ -13,14 +13,14 @@
       "iam": "Je suis",
       "personality": "Personnalité",
       "behavior": "comportement",
-      "value": "valeur",
-      "curius": "curius",
+      "value": "valeurs",
+      "curius": "curiosité:",
       "commonsense": "sensCommun:",
       "reliability": "fiabilité:",
       "highworkethics": "éthiqueTravailÉlevée:",
       "non-negotiable": "Non négociable.",
-      "using-for": "Utilisation pour la construction d'objets.",
-      "focus-business": "Je me concentre sur l'acquisition rapide d'informations sur l'entreprise afin d'ajouter de la valeur.",
+      "using-for": "Utilisée pour construire des choses.",
+      "focus-business": "Mon objectif est de comprendre rapidement le métier pour apporter de la valeur.",
       "common-sense-info": "C'est plus nécessaire que vous ne le pensez dans le monde de l'informatique.",
       "most-important": "lePlusImportant:",
       "family": "Famille",
@@ -36,7 +36,7 @@
   },
   "section2": {
     "title": "Que puis-je faire pour vous ?",
-    "subtitle": "Avec plus de 20 ans d'expérience dans la gestion du support, de l'infrastructure, des réseaux et des serveurs. Et les dernières années immergées dans le monde du développement de logiciels, j'ai accumulé les connaissances en technologies et processus nécessaires pour soutenir vos processus techniques. Et après avoir créé 2 entreprises et avoir participé à des tours de table pour des entrepreneurs, j'ai suffisamment d'expérience dans la gestion d'équipe pour avoir un impact positif sur l'entreprise.",
+    "subtitle": "J'ai plus de 20 ans d'expérience dans le support, l'infrastructure, les réseaux et les serveurs, et ces dernières années je me suis consacré entièrement au développement logiciel. J'ai ainsi acquis les connaissances en technologies et en processus nécessaires pour soutenir vos processus techniques. Et après avoir fondé 2 entreprises et participé à des rencontres d'affaires pour entrepreneurs, j'ai l'expérience en gestion d'équipe nécessaire pour avoir un impact positif sur l'entreprise.",
     "stack": "Technologies :",
     "web-app-programming": "Programmation d'applications Web",
     "mobile-app-programming": "Programmation d'applications mobiles",
@@ -45,35 +45,35 @@
   },
   "section3": {
     "title": "Expérience professionnelle",
-    "since": "Depuis:",
-    "to": "à:",
-    "read-more": "à propos de cette société",
+    "since": "Depuis :",
+    "to": "Jusqu'à :",
+    "read-more": "À propos de cette entreprise",
     "aidpass-info": "Société de services de soins médicaux d'urgence et de consultation médicale en ligne",
     "aidpass-rol": "Développeur Full Stack",
     "conexven-info": "Société de vente et de services informatiques",
     "conexven-rol": "Fondateur et responsable des opérations",
     "dbaccess-info": "Fournisseur de services de développement off-shore et de gestion de l'innovation des startups",
     "dbaccess-rol": "Chef de l'infrastructure",
-    "umc-info": "Instituto Universitario de la Marina Mercante de Venezuela",
-    "umc-rol": "Head of Technical Support"
+    "umc-info": "Institut universitaire de la Marine marchande du Venezuela",
+    "umc-rol": "Responsable du support technique"
   },
   "section4": {
-    "title": "Mes Derniers Projets",
+    "title": "Mes derniers projets",
     "subtitle": "Dans cette section, vous pouvez voir certains de mes projets de développement web, mobile et autres projets intéressants (cliquez pour en savoir plus)."
   },
   "section5": {
     "title": "Mes derniers cours et certificats",
-    "subtitle": "Croissance continue avec accent sur le développement de logiciels"
+    "subtitle": "Apprentissage continu axé sur le développement logiciel"
   },
   "section6": {
-    "title": "Autres Recommandations",
+    "title": "Autres recommandations",
     "close": "Fermer"
   },
   "section8": {
     "title": "Ma station de travail"
   },
   "footer": {
-    "create-using": "créé en utilisant:"
+    "create-using": "créé avec :"
   },
   "seo": {
     "home": {
@@ -127,7 +127,7 @@
     },
     "input": {
       "label": "Écrivez votre question",
-      "placeholder": "Interrogez-moi sur mon expérience",
+      "placeholder": "N'hésitez pas à me poser des questions sur mon expérience, mon parcours, mes cours ou tout ce que vous voulez.",
       "remaining": "{{count}} caractères restants",
       "send": "Envoyer le message",
       "stop": "Arrêter la réponse"
@@ -158,10 +158,15 @@
         "courses": "Cours récents",
         "profiles": "Profils d’exercices de programmation",
         "codingChallenges": "Profil Coding Challenges",
-        "hackerrank": "Profil HackerRank"
+        "hackerrank": "Profil HackerRank",
+        "all": "Voir tous mes cours"
       },
       "project": {
         "open": "Ouvrir"
+      },
+      "recommendations": {
+        "title": "Recommandations",
+        "all": "Voir les recommandations complètes"
       }
     },
     "projects": {

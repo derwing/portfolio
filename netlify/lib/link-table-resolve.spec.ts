@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { CONTACT, CV_PATH, LEARNING, PROJECTS, resolveToolCall } from './link-table';
 
 const NUM_RUNS = 100;
-const DECLARED = ['show_cv', 'show_project', 'show_contact', 'show_learning'];
+const DECLARED = ['show_cv', 'show_project', 'show_contact', 'show_learning', 'show_recommendations'];
 const PROJECT_IDS = Object.keys(PROJECTS);
 const TABLE_URLS = new Set<string>([
   ...Object.values(PROJECTS).map((p) => p.url),
@@ -128,6 +128,14 @@ describe('Property 8: las tool calls se resuelven solo desde la Link_Table', () 
         });
         expect(LEARNING.codingChallenges.startsWith('https://')).toBe(true);
         expect(LEARNING.hackerrank.startsWith('https://')).toBe(true);
+      }),
+      { numRuns: NUM_RUNS }
+    );
+  });
+  it('show_recommendations no lleva datos del modelo', () => {
+    fc.assert(
+      fc.property(fc.anything(), (args) => {
+        expect(resolveToolCall('show_recommendations', args)).toEqual({ name: 'show_recommendations', args: {} });
       }),
       { numRuns: NUM_RUNS }
     );

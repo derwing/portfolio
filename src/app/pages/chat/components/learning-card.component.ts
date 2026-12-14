@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import type { LearningActionArgs } from '../../../../shared/chat-contract';
 import { LATEST_COURSES } from '../../latest-courses/latest-courses.data';
@@ -8,7 +9,7 @@ const VISIBLE_COURSES = 6;
 
 @Component({
   selector: 'app-learning-card',
-  imports: [TranslateModule],
+  imports: [RouterLink, TranslateModule],
   templateUrl: './learning-card.component.html',
   styleUrl: './chat-card.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

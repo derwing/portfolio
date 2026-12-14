@@ -66,6 +66,11 @@ export const FUNCTION_DECLARATIONS: readonly FunctionDeclaration[] = [
       'Muestra al visitante una tarjeta con los cursos más recientes de Derwing y los enlaces a sus perfiles de ejercicios de programación (badges).'
   },
   {
+    name: 'show_recommendations',
+    description:
+      'Muestra al visitante una tarjeta con las recomendaciones públicas de colegas de Derwing y un enlace a la sección de recomendaciones del portafolio.'
+  },
+  {
     name: GAP_TOOL_NAME,
     description:
       'Registro interno, invisible para el visitante: úsala cuando la pregunta pide un dato profesional de Derwing que no está en el conocimiento.',

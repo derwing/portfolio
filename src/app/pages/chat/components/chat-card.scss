@@ -68,3 +68,12 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+.chat-card__muted {
+  opacity: 0.75;
+}
+.chat-card__list {
+  margin: 0 0 0.5rem;
+  padding-left: 1.1rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}

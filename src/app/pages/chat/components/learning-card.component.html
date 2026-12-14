@@ -5,9 +5,15 @@
     <p class="chat-card__text">{{ 'chat.cards.learning.courses' | translate }}</p>
     <ul class="chat-card__tags">
       @for (course of courses; track course.name) {
-        <li class="chat-card__tag">{{ course.name }}</li>
+        <li class="chat-card__tag">
+          {{ course.name }}
+          @if (course.platform) {
+            <span class="chat-card__muted">· {{ course.platform }}</span>
+          }
+        </li>
       }
     </ul>
+    <a class="chat-card__link" routerLink="/home" fragment="section5">{{ 'chat.cards.learning.all' | translate }}</a>
     @if (codingChallenges() || hackerrank()) {
       <p class="chat-card__text">{{ 'chat.cards.learning.profiles' | translate }}</p>
       <ul class="chat-card__links">

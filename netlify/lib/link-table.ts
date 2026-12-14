@@ -2,6 +2,7 @@ import type {
   ContactActionArgs,
   CvActionArgs,
   LearningActionArgs,
+  RecommendationsActionArgs,
   ProjectActionArgs
 } from '../../src/shared/chat-contract/types';
 
@@ -88,7 +89,8 @@ export type ResolvedAction =
   | { readonly name: 'show_cv'; readonly args: CvActionArgs }
   | { readonly name: 'show_project'; readonly args: ProjectActionArgs }
   | { readonly name: 'show_contact'; readonly args: ContactActionArgs }
-  | { readonly name: 'show_learning'; readonly args: LearningActionArgs };
+  | { readonly name: 'show_learning'; readonly args: LearningActionArgs }
+  | { readonly name: 'show_recommendations'; readonly args: RecommendationsActionArgs };
 
 function isProjectId(id: unknown): id is ProjectId {
   return typeof id === 'string' && Object.hasOwn(PROJECTS, id);
@@ -111,6 +113,8 @@ export function resolveToolCall(name: string, args: unknown): ResolvedAction | n
       return { name: 'show_contact', args: { ...CONTACT } };
     case 'show_learning':
       return { name: 'show_learning', args: { ...LEARNING } };
+    case 'show_recommendations':
+      return { name: 'show_recommendations', args: {} };
     default:
       return null;
   }
