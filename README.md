@@ -40,6 +40,10 @@ Los textos visibles van en `src/assets/i18n/*.json` (en, es y fr siempre juntos)
 `/` es un chat con un asistente que responde sobre el perfil de Derwing (experiencia, proyectos, estudios, contacto, CV). `/home` es el sitio clásico (hero, experiencia, proyectos, cursos, recomendaciones); `/education` y `/projects` siguen igual. El chat está en un chunk lazy y no sube el presupuesto `initial`.
 
 ### Arquitectura
+![Diagrama de arquitectura del asistente de IA](src/assets/images/ai-assistant-architecture.png)
+
+[English version](src/assets/images/ai-assistant-architecture.en.png)
+
 ```
 Navegador (Angular SPA, src/app/pages/chat, contrato en src/shared/chat-contract)
    │  fetch + SSE
