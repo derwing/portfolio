@@ -49,15 +49,19 @@ describe('ChatPageComponent', () => {
     expect(el.querySelector('header')).not.toBeNull();
     expect(el.querySelector('footer')).not.toBeNull();
     expect(el.querySelector('main')).toBeNull();
-    expect(el.querySelector('footer a[href="/home"]')).not.toBeNull();
+    expect(el.querySelector('header a[href="/home"]')).not.toBeNull();
+    expect(el.querySelector('header img')).toBeNull();
   });
 
   it('oculta el estado inicial tras enviar un mensaje', () => {
     expect(el.querySelector('app-typewriter-text')).not.toBeNull();
+    expect(el.querySelector('app-how-it-works-card')).not.toBeNull();
     el.querySelector<HTMLButtonElement>('app-suggestion-chips button')?.click();
     fixture.detectChanges();
     expect(chatMock.send).toHaveBeenCalled();
     expect(el.querySelector('app-typewriter-text')).toBeNull();
+    expect(el.querySelector('app-how-it-works-card')).toBeNull();
+    expect(el.querySelectorAll('h1').length).toBe(1);
     expect(el.querySelector('app-message-list')).not.toBeNull();
   });
 

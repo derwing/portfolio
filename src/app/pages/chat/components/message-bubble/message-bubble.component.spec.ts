@@ -48,14 +48,20 @@ describe('MessageBubbleComponent', () => {
 
   it('ofrece regenerar solo en la última respuesta completada y emite el evento', () => {
     const el = render(msg({}), true);
-    const button = el.querySelector('button');
+    const button = el.querySelector('.bubble-regenerate');
     expect(button).not.toBeNull();
     let emitted = 0;
     fixture.componentInstance.regenerate.subscribe(() => emitted++);
-    button?.click();
+    (button as HTMLButtonElement).click();
     expect(emitted).toBe(1);
 
-    expect(render(msg({}), false).querySelector('button')).toBeNull();
-    expect(render(msg({ status: 'streaming', text: 'x' }), true).querySelector('button')).toBeNull();
+    expect(render(msg({}), false).querySelector('.bubble-regenerate')).toBeNull();
+    expect(render(msg({ status: 'streaming', text: 'x' }), true).querySelector('.bubble-regenerate')).toBeNull();
+  });
+  it('muestra Copiar solo con la respuesta completa y con texto', () => {
+    expect(render(msg({})).querySelector('app-copy-button')).not.toBeNull();
+    expect(render(msg({ status: 'streaming', text: 'x' })).querySelector('app-copy-button')).toBeNull();
+    expect(render(msg({ text: '' })).querySelector('app-copy-button')).toBeNull();
+    expect(render(msg({ role: 'user' })).querySelector('app-copy-button')).toBeNull();
   });
 });

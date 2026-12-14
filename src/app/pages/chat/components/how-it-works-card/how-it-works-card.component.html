@@ -1,0 +1,23 @@
+<section class="how" aria-labelledby="how-title">
+  <div class="how__text">
+    <div class="how__heading">
+      <i class="pi pi-share-alt how__icon" aria-hidden="true"></i>
+      <h2 class="how__title" id="how-title">{{ 'chat.howItWorks.title' | translate }}</h2>
+    </div>
+    <p class="how__body">{{ 'chat.howItWorks.body' | translate }}</p>
+    <ol class="how__steps">
+      @for (step of steps; track step; let last = $last) {
+        <li class="how__step">
+          <span class="how__chip">{{ 'chat.howItWorks.steps.' + step | translate }}</span>
+          @if (!last) {
+            <i class="pi pi-arrow-right how__arrow" aria-hidden="true"></i>
+          }
+        </li>
+      }
+    </ol>
+  </div>
+  <a class="how__cta" routerLink="/how-it-works">
+    {{ 'chat.howItWorks.cta' | translate }}
+    <i class="pi pi-arrow-right" aria-hidden="true"></i>
+  </a>
+</section>

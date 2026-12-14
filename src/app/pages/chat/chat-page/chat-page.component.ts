@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { ButtonModule } from 'primeng/button';
 import type { FeedbackVote } from '../../../../shared/chat-contract';
+import { AppShellComponent } from '../components/app-shell/app-shell.component';
 import { ChatInputComponent } from '../components/chat-input/chat-input.component';
 import { ContactCardComponent } from '../components/contact-card.component';
 import { LearningCardComponent } from '../components/learning-card.component';
@@ -10,10 +11,11 @@ import { RecommendationsCardComponent } from '../components/recommendations-card
 import { CvDownloadCardComponent } from '../components/cv-download-card.component';
 import { ErrorBannerComponent } from '../components/error-banner/error-banner.component';
 import { FeedbackButtonsComponent } from '../components/feedback-buttons/feedback-buttons.component';
-import { LanguageSwitcherComponent } from '../components/language-switcher/language-switcher.component';
+import { HowItWorksCardComponent } from '../components/how-it-works-card/how-it-works-card.component';
 import { MessageListComponent } from '../components/message-list/message-list.component';
 import { PrivacyNoticeComponent } from '../components/privacy-notice/privacy-notice.component';
 import { ProjectCardComponent } from '../components/project-card.component';
+import { SiteHeaderComponent } from '../components/site-header/site-header.component';
 import { SuggestionChipsComponent } from '../components/suggestion-chips/suggestion-chips.component';
 import { TypewriterTextComponent } from '../components/typewriter-text/typewriter-text.component';
 import { ChatAvailabilityService } from '../services/chat-availability.service';
@@ -29,6 +31,7 @@ import { ChatService } from '../services/chat.service';
     RouterLink,
     TranslateModule,
     ButtonModule,
+    AppShellComponent,
     ChatInputComponent,
     ContactCardComponent,
     LearningCardComponent,
@@ -36,10 +39,11 @@ import { ChatService } from '../services/chat.service';
     CvDownloadCardComponent,
     ErrorBannerComponent,
     FeedbackButtonsComponent,
-    LanguageSwitcherComponent,
+    HowItWorksCardComponent,
     MessageListComponent,
     PrivacyNoticeComponent,
     ProjectCardComponent,
+    SiteHeaderComponent,
     SuggestionChipsComponent,
     TypewriterTextComponent
   ],

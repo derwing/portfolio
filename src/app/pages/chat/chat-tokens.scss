@@ -1,0 +1,84 @@
+// Tokens --app-* del rediseño (docs/design/chat-mock.md, docs/design/palette.md).
+// Uso: `@include tokens.light;` en el contenedor `.app-shell` y
+// `:host-context(.dark-mode) .app-shell { @include tokens.dark; }` para el modo oscuro.
+@mixin base {
+  --app-radius-sm: 6px;
+  --app-radius-md: 12px;
+  --app-radius-lg: 16px;
+  --app-radius-xl: 20px;
+  --app-radius-full: 9999px;
+  --app-space-1: 4px;
+  --app-space-2: 8px;
+  --app-space-3: 16px;
+  --app-space-4: 24px;
+  --app-space-5: 32px;
+  --app-space-section: 48px;
+  --app-ease-state: 120ms ease-out;
+  --app-ease-enter: 240ms cubic-bezier(0.2, 0, 0, 1);
+  --app-ease-exit: 160ms cubic-bezier(0.3, 0, 1, 1);
+  --app-font-display: 'Outfit', 'Geist', system-ui, sans-serif;
+  --app-font-body: 'Geist', system-ui, sans-serif;
+  --app-font-mono: 'Geist Mono', ui-monospace, monospace;
+  font-family: var(--app-font-body);
+  background: var(--app-background);
+  color: var(--app-on-surface);
+}
+
+@mixin light {
+  --app-primary: #0f766e;
+  --app-on-primary: #fff;
+  --app-primary-hover: #115e59;
+  --app-accent: #c2410c;
+  --app-background: #f8fafc;
+  --app-surface: #fff;
+  --app-surface-low: #f1f5f9;
+  --app-surface-high: #e2e8f0;
+  --app-surface-variant: #f0fdfa;
+  --app-on-surface: #334155;
+  --app-on-surface-variant: #475569;
+  --app-outline: #64748b;
+  --app-outline-variant: #e2e8f0;
+  --app-error: #ba1a1a;
+  --app-shadow: 0 1px 3px rgb(15 23 42 / 8%);
+  --app-ring: rgb(15 118 110 / 20%);
+  @include base;
+}
+
+@mixin dark {
+  --app-primary: #2dd4bf;
+  --app-on-primary: #0f172a;
+  --app-primary-hover: #5eead4;
+  --app-accent: #fb923c;
+  --app-background: #020617;
+  --app-surface: #0f172a;
+  --app-surface-low: #1e293b;
+  --app-surface-high: #334155;
+  --app-surface-variant: #042f2e;
+  --app-on-surface: #f8fafc;
+  --app-on-surface-variant: #94a3b8;
+  --app-outline: #64748b;
+  --app-outline-variant: #334155;
+  --app-error: #ffb4ab;
+  --app-shadow: 0 1px 3px rgb(0 0 0 / 40%);
+  --app-ring: rgb(45 212 191 / 20%);
+  @include base;
+}
+
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@mixin reduced-motion($selectors...) {
+  @media (prefers-reduced-motion: reduce) {
+    #{$selectors} {
+      transition: none;
+      animation: none;
+    }
+  }
+}

@@ -22,6 +22,7 @@ describe('SeoService', () => {
       providers: [
         provideRouter([
           { path: '', pathMatch: 'full', component: DummyComponent, data: { seoKey: 'chat' } },
+          { path: 'how-it-works', component: DummyComponent, data: { seoKey: 'howItWorks' } },
           { path: 'home', component: DummyComponent, data: { seoKey: 'home' } },
           { path: 'education', component: DummyComponent, data: { seoKey: 'education' } },
           { path: 'projects', component: DummyComponent, data: { seoKey: 'projects' } }
@@ -32,6 +33,7 @@ describe('SeoService', () => {
     translate.setTranslation('en', {
       seo: {
         chat: { title: 'Chat EN', description: 'Chat description EN' },
+        howItWorks: { title: 'How EN', description: 'How description EN' },
         home: { title: 'Home EN', description: 'Home description EN' },
         education: { title: 'Education EN', description: 'Education description EN' },
         projects: { title: 'Projects EN', description: 'Projects description EN' }
@@ -66,6 +68,11 @@ describe('SeoService', () => {
     expect(meta('meta[name="twitter:title"]')).toBe('Chat EN');
   });
 
+  it('sets title and canonical "/how-it-works" for the how-it-works route', async () => {
+    await router.navigateByUrl('/how-it-works');
+    expect(document.title).toBe('How EN');
+    expect(canonical()).toBe(`${SITE_URL}/how-it-works`);
+  });
   it('sets title, og:url and canonical "/home" for the home route', async () => {
     await router.navigateByUrl('/home');
     expect(document.title).toBe('Home EN');

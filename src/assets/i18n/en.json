@@ -91,6 +91,10 @@
     "chat": {
       "title": "Derwing Medina | Portfolio AI assistant",
       "description": "Chat with the AI assistant of Derwing Medina, Full Stack developer: ask about his experience, projects and studies, or download his CV."
+    },
+    "howItWorks": {
+      "title": "How the AI assistant works | Derwing Medina",
+      "description": "Architecture of the portfolio AI assistant by Derwing Medina: Angular, Netlify Functions, Gemini, data handling, security and quality."
     }
   },
   "a11y": {
@@ -116,13 +120,14 @@
   "chat": {
     "header": {
       "name": "Derwing Medina",
-      "role": "Full Stack Developer"
+      "role": "Full Stack Developer",
+      "stack": "Angular · Node.js · Flutter · Firebase"
     },
-    "welcome": "Hi, I'm Derwing Medina (well, my cloned brain inside an AI assistant). Ask me about my experience, the jobs I've had, my education, or ask me for my up-to-date CV.",
+    "welcome": "(well, my cloned brain inside an AI assistant). Ask me about my experience, the jobs I've had, my projects, or ask me for my up-to-date CV.",
     "chips": {
-      "0": "What's your most complex Angular project?",
+      "0": "Which project are you most proud of?",
       "1": "What are your main technologies?",
-      "2": "How do you manage state in Angular?",
+      "2": "Where have you worked and what did you do?",
       "3": "I'd like to download your CV"
     },
     "input": {
@@ -134,7 +139,9 @@
     },
     "actions": {
       "regenerate": "Regenerate response",
-      "new": "New conversation"
+      "new": "New conversation",
+      "copy": "Copy",
+      "copied": "Copied"
     },
     "feedback": {
       "up": "Helpful response",
@@ -216,7 +223,8 @@
       "retry": "Retry"
     },
     "footer": {
-      "classic": "See the classic portfolio"
+      "classic": "See the classic portfolio",
+      "owner": "Derwing Medina · Full Stack Developer"
     },
     "privacy": "I'm an AI. I keep an anonymous sample of some questions to improve the assistant. Your messages (500 characters max) are sent to Google (Gemini API, free tier), which may use them to improve its products, and human reviewers may read them. Please don't write personal data.",
     "a11y": {
@@ -228,6 +236,66 @@
       "es": "Español",
       "en": "English",
       "fr": "Français"
+    },
+    "greeting": {
+      "badge": "AI professional assistant",
+      "title": "Hi, I'm Derwing Medina"
+    },
+    "reply": {
+      "title": "Assistant reply"
+    },
+    "chipsLabel": "Suggested questions",
+    "howItWorks": {
+      "title": "How does this assistant work?",
+      "body": "It answers from my own CV and projects. See what happens between your question and the answer.",
+      "steps": {
+        "0": "Question",
+        "1": "Netlify Functions",
+        "2": "Gemini + knowledge.md",
+        "3": "Streaming SSE"
+      },
+      "cta": "See technical info and diagrams"
+    }
+  },
+  "howItWorks": {
+    "back": "Back to chat",
+    "title": "How this assistant works",
+    "intro": "A short technical tour of the assistant: what it is built with, where its answers come from and how visitor data is handled.",
+    "diagram": {
+      "alt": "Architecture diagram: the Angular app sends the question to Netlify Functions, which check limits, call Gemini with the knowledge file and stream the answer back to the visitor.",
+      "open": "Open full size"
+    },
+    "cardsLabel": "Technical details",
+    "cards": {
+      "frontend": {
+        "title": "Frontend",
+        "body": "Angular 21 with standalone components, signals and OnPush change detection. It is a static single-page app with no server-side rendering. The answer arrives as a stream and is rendered from a Markdown parser that builds its own tree, with no raw HTML."
+      },
+      "backend": {
+        "title": "Backend",
+        "body": "Netlify Functions on Node 22. Four endpoints: chat, status, feedback and a scheduled cleanup. The browser only talks to the same origin, never to Google directly."
+      },
+      "ai": {
+        "title": "AI",
+        "body": "Google Gemini, with a configurable model. The instructions use one knowledge file as the only source of facts. Function calling resolves links from a fixed table, so the model never provides URLs, and a tool reports questions the file could not answer."
+      },
+      "data": {
+        "title": "Data",
+        "body": "Netlify Blobs stores counters, feedback and a limited sample of questions. The IP address is kept only as a salted hash, and a daily cleanup deletes old data after a fixed retention period."
+      },
+      "security": {
+        "title": "Security",
+        "body": "Secrets live only on the server. There is a limit per IP, a daily global cap and a kill switch. Answers are rendered without HTML, and every build is scanned for keys with a bundle check."
+      },
+      "quality": {
+        "title": "Quality",
+        "body": "Strict TypeScript, unit tests with Karma and Vitest, property-based tests with fast-check, ESLint and Prettier, and a preview deploy for every pull request."
+      }
+    },
+    "repo": {
+      "title": "Source code",
+      "body": "The whole project is open to read on GitHub.",
+      "link": "View repository on GitHub"
     }
   }
 }

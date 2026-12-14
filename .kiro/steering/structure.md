@@ -14,10 +14,11 @@ src/app/
     pages.route.ts
     <feature>/<feature>.component.{ts,html,scss,spec.ts}
     <feature>/<feature>.route.ts   # exporta const X_ROUTE: Route
+src/app/pages/how-it-works/ # /how-it-works (standalone lazy, HOW_IT_WORKS_ROUTE): diagrama por idioma y tarjetas técnicas
 src/app/pages/chat/        # asistente de IA (standalone, OnPush, signals); ruta `/`
   chat.route.ts            # CHAT_ROUTE, loadComponent lazy
   chat-page/               # ChatPageComponent
-  components/              # chat-input, message-list, message-bubble, markdown-view, suggestion-chips, feedback-buttons, error-banner, privacy-notice, typewriter-text, tarjetas (contact, project, cv-download)
+  components/              # app-shell (tokens --app-*, fuentes Outfit/Geist), site-header, how-it-works-card, copy-button, chat-input, message-list, message-bubble, markdown-view, suggestion-chips, feedback-buttons, error-banner, privacy-notice, typewriter-text, tarjetas (contact, project, cv-download)
   services/                # chat.service, chat-api.client, chat-availability.service
   utils/                   # markdown-parser (AST propio), link-sanitizer, request-builder, error-mapper
   models/                  # chat-view.models.ts

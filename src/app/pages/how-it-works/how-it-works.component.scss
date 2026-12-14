@@ -1,0 +1,127 @@
+@use '../chat/chat-tokens' as tokens;
+
+:host {
+  display: block;
+}
+
+.back,
+.diagram__link,
+.card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--app-space-2);
+  color: var(--app-primary);
+  font: 500 14px/20px var(--app-font-body);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--app-primary);
+    outline-offset: 2px;
+  }
+}
+
+.back {
+  padding: var(--app-space-1) var(--app-space-3);
+  border: 1px solid var(--app-outline-variant);
+  border-radius: var(--app-radius-full);
+}
+
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--app-space-5);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--app-space-5) var(--app-space-3);
+  color: var(--app-on-surface);
+
+  &__title {
+    margin: 0 0 var(--app-space-2);
+    font: 600 28px/36px var(--app-font-display);
+    letter-spacing: -0.5px;
+
+    @media (min-width: 640px) {
+      font-size: 40px;
+      line-height: 48px;
+    }
+  }
+
+  &__text {
+    max-width: 48rem;
+    margin: 0;
+    color: var(--app-on-surface-variant);
+    font-size: 16px;
+    line-height: 26px;
+  }
+}
+
+.diagram {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  align-items: flex-start;
+  margin: 0;
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--app-outline-variant);
+    border-radius: var(--app-radius-lg);
+    background: #fff;
+  }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--app-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-space-2);
+  padding: var(--app-space-4);
+  border: 1px solid var(--app-outline-variant);
+  border-radius: var(--app-radius-lg);
+  background: var(--app-surface);
+  box-shadow: var(--app-shadow);
+
+  &--repo {
+    background: var(--app-surface-low);
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-2);
+    margin: 0;
+    font: 600 18px/24px var(--app-font-display);
+
+    .pi {
+      color: var(--app-accent);
+    }
+  }
+
+  &__body {
+    margin: 0;
+    color: var(--app-on-surface-variant);
+    font-size: 14px;
+    line-height: 22px;
+  }
+}

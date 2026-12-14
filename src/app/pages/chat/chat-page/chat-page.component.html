@@ -1,40 +1,42 @@
-<div class="chat-page">
-  <header class="chat-page__header">
-    <div class="chat-page__identity">
-      <h1 class="chat-page__title" id="chat-title">{{ 'chat.header.name' | translate }}</h1>
-      <p class="chat-page__role">{{ 'chat.header.role' | translate }}</p>
-    </div>
-    <div class="chat-page__tools">
-      @if (chat.hasStarted()) {
-        <p-button
-          type="button"
-          icon="pi pi-plus"
-          size="small"
-          severity="secondary"
-          [text]="true"
-          [label]="'chat.actions.new' | translate"
-          (onClick)="chat.reset()"
-        />
+<app-shell>
+  <app-site-header>
+    @if (chat.hasStarted()) {
+      <p-button
+        headerActions
+        type="button"
+        icon="pi pi-plus"
+        size="small"
+        severity="secondary"
+        [text]="true"
+        [label]="'chat.actions.new' | translate"
+        (onClick)="chat.reset()"
+      />
+    }
+  </app-site-header>
+  <section class="chat-page" aria-labelledby="chat-title">
+    <div class="chat-page__greeting">
+      @if (!chat.hasStarted()) {
+        <p class="chat-page__badge">
+          <i class="pi pi-sparkles" aria-hidden="true"></i>
+          {{ 'chat.greeting.badge' | translate }}
+        </p>
       }
-      <app-language-switcher />
+      <h1 class="chat-page__title" id="chat-title" [class.chat-page__title--hidden]="chat.hasStarted()">
+        {{ 'chat.greeting.title' | translate }}
+      </h1>
+      @if (!chat.hasStarted()) {
+        <div class="chat-page__welcome">
+          <app-typewriter-text [text]="'chat.welcome' | translate" />
+        </div>
+      }
     </div>
-  </header>
-
-  <section class="chat-page__main" aria-labelledby="chat-title">
-    <!-- <p class="chat-page__about">{{ 'chat.about' | translate }}</p> -->
-
     @if (disabledKey(); as key) {
       <div class="chat-page__disabled" role="status">
         <p>{{ key | translate }}</p>
         <a class="chat-page__cta" routerLink="/home">{{ 'chat.footer.classic' | translate }}</a>
       </div>
     } @else {
-      @if (!chat.hasStarted()) {
-        <div class="chat-page__welcome">
-          <app-typewriter-text [text]="'chat.welcome' | translate" />
-          <app-suggestion-chips (chipSelected)="send($event)" />
-        </div>
-      } @else {
+      @if (chat.hasStarted()) {
         <app-message-list
           [messages]="chat.messages()"
           [actionsTemplate]="actions"
@@ -42,26 +44,26 @@
           (regenerate)="retry()"
         />
       }
-
       @if (chat.error(); as error) {
         <app-error-banner [error]="error" (retry)="retry()" />
       }
-
       <div class="chat-page__composer">
         <app-chat-input [busy]="busy()" (send)="send($event)" (stop)="chat.stop()" />
         @if (chat.remaining(); as remaining) {
           <p class="chat-page__remaining">{{ 'chat.remaining' | translate: { count: remaining } }}</p>
         }
       </div>
+      @if (!chat.hasStarted()) {
+        <app-suggestion-chips (chipSelected)="send($event)" />
+        <app-how-it-works-card />
+      }
     }
   </section>
-
   <footer class="chat-page__footer">
     <app-privacy-notice />
-    <a class="chat-page__classic" routerLink="/home">{{ 'chat.footer.classic' | translate }}</a>
+    <p class="chat-page__owner">{{ 'chat.footer.owner' | translate }}</p>
   </footer>
-</div>
-
+</app-shell>
 <ng-template #actions let-message>
   @for (action of message.actions; track $index) {
     @switch (action.name) {

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonModule } from 'primeng/button';
 import type { ChatMessage } from '../../models/chat-view.models';
+import { CopyButtonComponent } from '../copy-button/copy-button.component';
 import { MarkdownViewComponent } from '../markdown-view/markdown-view.component';
 
 /**
@@ -11,7 +11,7 @@ import { MarkdownViewComponent } from '../markdown-view/markdown-view.component'
  */
 @Component({
   selector: 'app-message-bubble',
-  imports: [MarkdownViewComponent, TranslatePipe, ButtonModule],
+  imports: [MarkdownViewComponent, CopyButtonComponent, TranslatePipe],
   templateUrl: './message-bubble.component.html',
   styleUrl: './message-bubble.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -23,6 +23,7 @@ export class MessageBubbleComponent {
 
   protected readonly isUser = computed(() => this.message().role === 'user');
   protected readonly isThinking = computed(() => this.message().status === 'streaming' && this.message().text === '');
+  protected readonly canCopy = computed(() => this.message().status !== 'streaming' && this.message().text !== '');
   protected readonly canRegenerate = computed(
     () => this.isLast() && !this.isUser() && this.message().status !== 'streaming'
   );

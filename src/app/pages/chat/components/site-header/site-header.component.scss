@@ -1,0 +1,121 @@
+@use '../../chat-tokens' as tokens;
+
+:host {
+  display: block;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--app-outline-variant);
+  background: var(--app-background);
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--app-space-2) var(--app-space-3);
+    box-sizing: border-box;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: var(--app-space-2) var(--app-space-3);
+  }
+
+  &__start,
+  &__tools,
+  &__line {
+    display: flex;
+    align-items: center;
+    gap: var(--app-space-2);
+  }
+
+  &__start {
+    min-width: 0;
+  }
+
+  &__tools {
+    flex-wrap: wrap;
+  }
+
+  &__line {
+    flex-wrap: wrap;
+  }
+
+  &__name {
+    margin: 0;
+    font: 600 18px/24px var(--app-font-display);
+    color: var(--app-on-surface);
+  }
+
+  &__role {
+    padding: 2px var(--app-space-2);
+    border-radius: var(--app-radius-sm);
+    background: var(--app-surface-variant);
+    color: var(--app-primary);
+    font: 500 12px/16px var(--app-font-mono);
+  }
+
+  &__stack {
+    margin: 0;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--app-on-surface-variant);
+  }
+
+  &__icon-button,
+  &__classic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--app-space-2);
+    border: 1px solid var(--app-outline-variant);
+    background: var(--app-surface);
+    color: var(--app-on-surface);
+    font: 500 14px/20px var(--app-font-body);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      border-color var(--app-ease-state),
+      background-color var(--app-ease-state);
+
+    &:hover {
+      border-color: var(--app-primary);
+      background: var(--app-surface-variant);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--app-primary);
+      outline-offset: 2px;
+    }
+  }
+
+  &__icon-button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: var(--app-radius-full);
+  }
+
+  &__classic {
+    min-height: 36px;
+    padding: 0 var(--app-space-3);
+    border-radius: var(--app-radius-full);
+  }
+
+  &__classic-label {
+    @media (max-width: 599px) {
+      @include tokens.sr-only;
+    }
+  }
+
+  @media (max-width: 599px) {
+    &__classic {
+      width: 36px;
+      padding: 0;
+    }
+  }
+}
+
+@include tokens.reduced-motion('.site-header__icon-button', '.site-header__classic');

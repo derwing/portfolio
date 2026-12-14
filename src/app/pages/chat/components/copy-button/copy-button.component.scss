@@ -1,0 +1,37 @@
+@use '../../chat-tokens' as tokens;
+
+:host {
+  display: inline-flex;
+}
+
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--app-space-2);
+  padding: var(--app-space-1) var(--app-space-3);
+  border: 1px solid var(--app-outline-variant);
+  border-radius: var(--app-radius-full);
+  background: transparent;
+  color: var(--app-on-surface-variant);
+  font: 500 14px/20px var(--app-font-body);
+  cursor: pointer;
+  transition:
+    border-color var(--app-ease-state),
+    color var(--app-ease-state);
+
+  &:hover {
+    border-color: var(--app-primary);
+    color: var(--app-primary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--app-primary);
+    outline-offset: 2px;
+  }
+
+  &__status {
+    @include tokens.sr-only;
+  }
+}
+
+@include tokens.reduced-motion('.copy');

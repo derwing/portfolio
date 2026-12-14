@@ -91,6 +91,10 @@
     "chat": {
       "title": "Derwing Medina | Asistente de IA del portafolio",
       "description": "Habla con el asistente de IA de Derwing Medina, desarrollador Full Stack: pregunta por su experiencia, proyectos y estudios, o descarga su CV."
+    },
+    "howItWorks": {
+      "title": "Cómo funciona el asistente de IA | Derwing Medina",
+      "description": "Arquitectura del asistente de IA del portafolio de Derwing Medina: Angular, Netlify Functions, Gemini, tratamiento de datos, seguridad y calidad."
     }
   },
   "a11y": {
@@ -116,13 +120,14 @@
   "chat": {
     "header": {
       "name": "Derwing Medina",
-      "role": "Desarrollador Full Stack"
+      "role": "Desarrollador Full Stack",
+      "stack": "Angular · Node.js · Flutter · Firebase"
     },
-    "welcome": "Hola, soy Derwing Medina (bueno, mi cerebro clonado dentro de un asistente de IA). Pregúntame por mi experiencia, los trabajos que he tenido, mis estudios, o pídeme mi CV actualizado.",
+    "welcome": "(bueno, mi cerebro clonado dentro de un asistente de IA). Pregúntame por mi experiencia, los trabajos que he tenido, mis proyectos, o pídeme mi CV actualizado.",
     "chips": {
-      "0": "¿Cuál es tu proyecto más complejo con Angular?",
+      "0": "¿De qué proyecto estás más orgulloso?",
       "1": "¿Cuáles son tus tecnologías principales?",
-      "2": "¿Cómo manejas el estado en Angular?",
+      "2": "¿Dónde has trabajado y qué hacías?",
       "3": "Quiero descargar tu CV"
     },
     "input": {
@@ -134,7 +139,9 @@
     },
     "actions": {
       "regenerate": "Regenerar respuesta",
-      "new": "Nueva conversación"
+      "new": "Nueva conversación",
+      "copy": "Copiar",
+      "copied": "Copiado"
     },
     "feedback": {
       "up": "Respuesta útil",
@@ -216,9 +223,10 @@
       "retry": "Reintentar"
     },
     "footer": {
-      "classic": "Ver el portafolio clásico"
+      "classic": "Ver el portafolio clásico",
+      "owner": "Derwing Medina · Desarrollador Full Stack"
     },
-    "privacy": "Soy una IA. Guardo una muestra anónima de algunas preguntas para mejorar el asistente. Tus mensajes (máximo 500 caracteres) se envían a Google (Gemini API, nivel gratuito), que puede usarlos para mejorar sus productos, y revisores humanos pueden leerlos. No escribas datos personales.",
+    "privacy": "Soy una IA. Guardo una muestra anónima de algunas preguntas para mejorar el asistente. Tus mensajes (máximo 500 caracteres) se envían a Google (Gemini API), que puede usarlos para mejorar sus productos, y revisores humanos pueden leerlos. No escribas datos personales.",
     "a11y": {
       "skip": "Saltar al chat",
       "new-tab": "(se abre en una pestaña nueva)"
@@ -228,6 +236,66 @@
       "es": "Español",
       "en": "English",
       "fr": "Français"
+    },
+    "greeting": {
+      "badge": "Asistente profesional con IA",
+      "title": "Hola, soy Derwing Medina"
+    },
+    "reply": {
+      "title": "Respuesta del asistente"
+    },
+    "chipsLabel": "Preguntas sugeridas",
+    "howItWorks": {
+      "title": "¿Cómo funciona este asistente?",
+      "body": "Responde a partir de mi propio CV y mis proyectos. Mira qué pasa entre tu pregunta y la respuesta.",
+      "steps": {
+        "0": "Pregunta",
+        "1": "Netlify Functions",
+        "2": "Gemini + knowledge.md",
+        "3": "Streaming SSE"
+      },
+      "cta": "Ver info técnica y diagramas"
+    }
+  },
+  "howItWorks": {
+    "back": "Volver al chat",
+    "title": "Cómo funciona este asistente",
+    "intro": "Un recorrido técnico breve por el asistente: con qué está construido, de dónde salen sus respuestas y cómo se tratan los datos del visitante.",
+    "diagram": {
+      "alt": "Diagrama de arquitectura: la aplicación Angular envía la pregunta a las Netlify Functions, que comprueban los límites, llaman a Gemini con el archivo de conocimiento y devuelven la respuesta en streaming al visitante.",
+      "open": "Abrir a tamaño completo"
+    },
+    "cardsLabel": "Detalles técnicos",
+    "cards": {
+      "frontend": {
+        "title": "Frontend",
+        "body": "Angular 21 con componentes standalone, signals y detección de cambios OnPush. Es una aplicación estática de una sola página, sin renderizado en servidor. La respuesta llega en streaming y se pinta con un parser de Markdown que construye su propio árbol, sin HTML en bruto."
+      },
+      "backend": {
+        "title": "Backend",
+        "body": "Netlify Functions sobre Node 22. Cuatro endpoints: chat, status, feedback y una limpieza programada. El navegador solo habla con el mismo origen, nunca directamente con Google."
+      },
+      "ai": {
+        "title": "IA",
+        "body": "Google Gemini, con modelo configurable. Las instrucciones usan un único archivo de conocimiento como fuente de datos. La llamada a funciones resuelve los enlaces desde una tabla fija, así que el modelo nunca aporta URLs, y una herramienta registra las preguntas que el archivo no pudo responder."
+      },
+      "data": {
+        "title": "Datos",
+        "body": "Netlify Blobs guarda contadores, valoraciones y una muestra limitada de preguntas. La IP solo se conserva como hash con sal, y una limpieza diaria borra los datos antiguos tras un periodo de retención fijo."
+      },
+      "security": {
+        "title": "Seguridad",
+        "body": "Los secretos viven solo en el servidor. Hay un límite por IP, un tope global diario y un interruptor de apagado. Las respuestas se pintan sin HTML y cada build se revisa en busca de claves con una comprobación del bundle."
+      },
+      "quality": {
+        "title": "Calidad",
+        "body": "TypeScript estricto, pruebas unitarias con Karma y Vitest, pruebas basadas en propiedades con fast-check, ESLint y Prettier, y un despliegue de vista previa por cada pull request."
+      }
+    },
+    "repo": {
+      "title": "Código fuente",
+      "body": "Todo el proyecto se puede leer en GitHub.",
+      "link": "Ver repositorio en GitHub"
     }
   }
 }
