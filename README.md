@@ -106,6 +106,7 @@ npm run test:server         # Vitest del backend, con cobertura (Node 22)
 npm run build && npm run check:bundle   # falla si el bundle contiene secretos, el SDK o texto de knowledge.md/System_Instruction
 npm run pending:checklist   # lista los Pending_Marker de knowledge.md con línea y sección
 npm run gaps:export         # descarga en un CSV las preguntas que el asistente no supo responder (--preview para previews)
+npm run samples:export      # descarga en un CSV la muestra de preguntas de los visitantes (--preview, --since, --out)
 ```
 ### Preguntas sin respuesta en `knowledge.md`
 Cuando el asistente no encuentra un dato en `knowledge.md`, llama a la herramienta interna `report_missing_info(topic)`. El visitante no la ve. El servidor guarda entonces un registro en la tienda `chat-gaps` de Netlify Blobs: fecha, idioma, pregunta, tema que faltaba y un extracto de la respuesta (sin IP ni cabeceras). Se guardan todas, sin muestreo, y se borran a los 180 días (`RETENTION_GAPS_DAYS`).
@@ -115,6 +116,9 @@ Para descargarlas en un solo CSV (se abre en Excel o Google Sheets):
 2. Ejecuta `nvm use 22 && npm run gaps:export`. Usa `--preview` para los datos de los deploy previews, `--since AAAA-MM-DD` para filtrar por fecha y `--out archivo.csv` para elegir la ruta.
 3. El CSV se guarda en `exports/` (ignorado por git). Las celdas que empiezan por `=`, `+`, `-` o `@` llevan un apóstrofo delante para que Excel o Sheets no las ejecuten como fórmulas.
 
+### Muestra de preguntas de los visitantes
+El servidor guarda una muestra aleatoria (`QUESTION_SAMPLE_RATE`, 20 % por defecto) de la última pregunta de cada petición en la tienda `chat-samples`: fecha, idioma y texto (máx. 500 caracteres), sin IP, hash ni cabeceras. Se borran a los 30 días (`RETENTION_SAMPLES_DAYS`), así que exporta y archiva el CSV antes si quieres conservar el historial. El texto no se filtra: si un visitante escribe datos personales, aparecerán en el CSV.
+Se descarga igual que las preguntas sin respuesta, con las mismas variables de `.env`: `nvm use 22 && npm run samples:export` (acepta `--preview`, `--since AAAA-MM-DD` y `--out archivo.csv`). El CSV se guarda en `exports/samples-AAAA-MM-DD.csv` con la misma protección contra fórmulas.
 ### Mantener `knowledge.md`
 - Es la única fuente del asistente. Se filtra al cargarse: se quitan el bloque de instrucciones de uso, la sección de discrepancias y las notas internas.
 - Notas internas: `<!-- internal: ... -->` o líneas `> [INTERNAL] ...`. Nunca llegan al modelo.

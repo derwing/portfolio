@@ -1,4 +1,5 @@
 import type {
+  ArchitectureActionArgs,
   ChatRole,
   ContactActionArgs,
   CvActionArgs,
@@ -15,7 +16,8 @@ export type ChatAction =
   | { readonly name: 'show_project'; readonly args: ProjectActionArgs }
   | { readonly name: 'show_contact'; readonly args: ContactActionArgs }
   | { readonly name: 'show_learning'; readonly args: LearningActionArgs }
-  | { readonly name: 'show_recommendations'; readonly args: RecommendationsActionArgs };
+  | { readonly name: 'show_recommendations'; readonly args: RecommendationsActionArgs }
+  | { readonly name: 'show_architecture'; readonly args: ArchitectureActionArgs };
 
 export interface ChatMessage {
   readonly id: string;

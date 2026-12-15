@@ -28,7 +28,8 @@ const KNOWN_ACTIONS: ReadonlySet<string> = new Set([
   'show_project',
   'show_contact',
   'show_learning',
-  'show_recommendations'
+  'show_recommendations',
+  'show_architecture'
 ]);
 
 function updateLast(

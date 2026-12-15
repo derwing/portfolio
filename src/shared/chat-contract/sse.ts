@@ -50,6 +50,10 @@ function buildAction(data: JsonObject): StreamEvent | null {
     }
     case 'show_recommendations':
       return { type: 'action', data: { name: 'show_recommendations', args: {} } };
+    case 'show_architecture': {
+      const url = args['url'];
+      return isString(url) ? { type: 'action', data: { name: 'show_architecture', args: { url } } } : null;
+    }
     default:
       return null;
   }

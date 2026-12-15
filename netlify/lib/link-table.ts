@@ -1,4 +1,5 @@
 import type {
+  ArchitectureActionArgs,
   ContactActionArgs,
   CvActionArgs,
   LearningActionArgs,
@@ -85,12 +86,15 @@ export const LEARNING: LearningActionArgs = {
 export const CV_PATH = '/assets/cv/CV.pdf';
 export const CV: { readonly url: string | null } = { url: CV_PATH };
 
+/** Página interna que muestra el diagrama de arquitectura del asistente. */
+export const ARCHITECTURE_PATH = '/how-it-works';
 export type ResolvedAction =
   | { readonly name: 'show_cv'; readonly args: CvActionArgs }
   | { readonly name: 'show_project'; readonly args: ProjectActionArgs }
   | { readonly name: 'show_contact'; readonly args: ContactActionArgs }
   | { readonly name: 'show_learning'; readonly args: LearningActionArgs }
-  | { readonly name: 'show_recommendations'; readonly args: RecommendationsActionArgs };
+  | { readonly name: 'show_recommendations'; readonly args: RecommendationsActionArgs }
+  | { readonly name: 'show_architecture'; readonly args: ArchitectureActionArgs };
 
 function isProjectId(id: unknown): id is ProjectId {
   return typeof id === 'string' && Object.hasOwn(PROJECTS, id);
@@ -115,6 +119,8 @@ export function resolveToolCall(name: string, args: unknown): ResolvedAction | n
       return { name: 'show_learning', args: { ...LEARNING } };
     case 'show_recommendations':
       return { name: 'show_recommendations', args: {} };
+    case 'show_architecture':
+      return { name: 'show_architecture', args: { url: ARCHITECTURE_PATH } };
     default:
       return null;
   }

@@ -82,6 +82,9 @@
       @case ('show_recommendations') {
         <app-recommendations-card />
       }
+      @case ('show_architecture') {
+        <app-architecture-card [args]="action.args" />
+      }
     }
   }
 </ng-template>

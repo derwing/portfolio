@@ -1,0 +1,9 @@
+<section class="chat-card" [attr.aria-label]="'chat.cards.architecture.title' | translate">
+  <i class="pi pi-sitemap chat-card__icon" aria-hidden="true"></i>
+  <div class="chat-card__body">
+    <h3 class="chat-card__title">{{ 'chat.cards.architecture.title' | translate }}</h3>
+    @if (path(); as route) {
+      <a class="chat-card__link" [routerLink]="route">{{ 'chat.cards.architecture.open' | translate }}</a>
+    }
+  </div>
+</section>
