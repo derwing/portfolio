@@ -14,7 +14,8 @@
     "format:check": "prettier --check .",
     "pending:checklist": "node scripts/pending-checklist.mjs",
     "check:bundle": "node scripts/check-bundle-secrets.mjs",
-    "gaps:export": "node scripts/export-gaps.mjs"
+    "gaps:export": "node scripts/export-gaps.mjs",
+    "samples:export": "node scripts/export-samples.mjs"
   },
   "private": true,
   "engines": {

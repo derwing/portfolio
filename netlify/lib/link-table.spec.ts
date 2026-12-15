@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { extractProjectIds } from './knowledge-tools';
-import { CONTACT, CV, PROJECTS } from './link-table';
+import { ARCHITECTURE_PATH, CONTACT, CV, PROJECTS } from './link-table';
 
 const KNOWLEDGE_PATH = path.resolve(__dirname, '../../src/resources/knowledge.md');
 const projectEntries = Object.entries(PROJECTS);
@@ -59,6 +59,15 @@ describe('Link_Table', () => {
     expect(readFileSync(path.resolve(__dirname, '../../angular.json'), 'utf8')).toContain('"output": "assets/cv"');
   });
 
+  it('la ruta de arquitectura es interna, coincide con la ruta del sitio y knowledge.md la documenta', () => {
+    expect(ARCHITECTURE_PATH).toMatch(/^\/(?!\/)/);
+    const route = readFileSync(
+      path.resolve(__dirname, '../../src/app/pages/how-it-works/how-it-works.route.ts'),
+      'utf8'
+    );
+    expect(route).toContain(`path: '${ARCHITECTURE_PATH.slice(1)}'`);
+    expect(readFileSync(KNOWLEDGE_PATH, 'utf8')).toContain(`\`${ARCHITECTURE_PATH}\``);
+  });
   it('los ids coinciden exactamente con los de knowledge.md', () => {
     const knowledgeIds = extractProjectIds(readFileSync(KNOWLEDGE_PATH, 'utf8'));
     expect(knowledgeIds.length).toBeGreaterThan(0);

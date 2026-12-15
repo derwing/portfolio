@@ -5,6 +5,7 @@ import { ButtonModule } from 'primeng/button';
 import type { FeedbackVote } from '../../../../shared/chat-contract';
 import { AppShellComponent } from '../components/app-shell/app-shell.component';
 import { ChatInputComponent } from '../components/chat-input/chat-input.component';
+import { ArchitectureCardComponent } from '../components/architecture-card.component';
 import { ContactCardComponent } from '../components/contact-card.component';
 import { LearningCardComponent } from '../components/learning-card.component';
 import { RecommendationsCardComponent } from '../components/recommendations-card.component';
@@ -33,6 +34,7 @@ import { ChatService } from '../services/chat.service';
     ButtonModule,
     AppShellComponent,
     ChatInputComponent,
+    ArchitectureCardComponent,
     ContactCardComponent,
     LearningCardComponent,
     RecommendationsCardComponent,

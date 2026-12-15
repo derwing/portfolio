@@ -3,6 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { TESTING_IMPORTS, TESTING_PROVIDERS } from '../../../../testing/testing-providers';
 import { LATEST_COURSES } from '../../latest-courses/latest-courses.data';
 import { ContactCardComponent } from './contact-card.component';
+import { ArchitectureCardComponent } from './architecture-card.component';
 import { CvDownloadCardComponent } from './cv-download-card.component';
 import { LearningCardComponent } from './learning-card.component';
 import { ProjectCardComponent } from './project-card.component';
@@ -132,6 +133,22 @@ describe('Chat action cards', () => {
       expect(external.length).toBe(RECOMMENDATIONS.length);
       external.forEach((a) => expect(a.rel).toBe('noopener noreferrer'));
       expect(anchors(f).some((a) => a.getAttribute('href') === '/home#section6')).toBe(true);
+    });
+  });
+  describe('ArchitectureCard', () => {
+    it('enlaza a la ruta interna /how-it-works en la misma pestaña', () => {
+      const f = setup(ArchitectureCardComponent);
+      f.componentRef.setInput('args', { url: '/how-it-works' });
+      f.detectChanges();
+      const [a] = anchors(f);
+      expect(a.getAttribute('href')).toBe('/how-it-works');
+      expect(a.target).toBe('');
+    });
+    it('no pinta enlace con una URL externa o insegura', () => {
+      const f = setup(ArchitectureCardComponent);
+      f.componentRef.setInput('args', { url: 'javascript:alert(1)' });
+      f.detectChanges();
+      expect(anchors(f).length).toBe(0);
     });
   });
   describe('ContactCard', () => {

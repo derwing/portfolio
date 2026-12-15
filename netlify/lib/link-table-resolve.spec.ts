@@ -1,13 +1,21 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { CONTACT, CV_PATH, LEARNING, PROJECTS, resolveToolCall } from './link-table';
+import { ARCHITECTURE_PATH, CONTACT, CV_PATH, LEARNING, PROJECTS, resolveToolCall } from './link-table';
 
 const NUM_RUNS = 100;
-const DECLARED = ['show_cv', 'show_project', 'show_contact', 'show_learning', 'show_recommendations'];
+const DECLARED = [
+  'show_cv',
+  'show_project',
+  'show_contact',
+  'show_learning',
+  'show_recommendations',
+  'show_architecture'
+];
 const PROJECT_IDS = Object.keys(PROJECTS);
 const TABLE_URLS = new Set<string>([
   ...Object.values(PROJECTS).map((p) => p.url),
   CV_PATH,
+  ARCHITECTURE_PATH,
   CONTACT.email,
   CONTACT.linkedin,
   CONTACT.github,
@@ -136,6 +144,17 @@ describe('Property 8: las tool calls se resuelven solo desde la Link_Table', () 
     fc.assert(
       fc.property(fc.anything(), (args) => {
         expect(resolveToolCall('show_recommendations', args)).toEqual({ name: 'show_recommendations', args: {} });
+      }),
+      { numRuns: NUM_RUNS }
+    );
+  });
+  it('show_architecture devuelve siempre la ruta de la tabla e ignora las URLs de los argumentos', () => {
+    fc.assert(
+      fc.property(argsWithUrls, (args) => {
+        expect(resolveToolCall('show_architecture', args)).toEqual({
+          name: 'show_architecture',
+          args: { url: ARCHITECTURE_PATH }
+        });
       }),
       { numRuns: NUM_RUNS }
     );

@@ -35,7 +35,8 @@ export interface PreStreamError {
   readonly error: PreStreamErrorCode;
 }
 
-export type ActionName = 'show_cv' | 'show_project' | 'show_contact' | 'show_learning' | 'show_recommendations';
+export type ActionName =
+  'show_cv' | 'show_project' | 'show_contact' | 'show_learning' | 'show_recommendations' | 'show_architecture';
 
 export interface CvActionArgs {
   readonly url: string;
@@ -59,6 +60,11 @@ export interface LearningActionArgs {
 
 /** Sin argumentos: la tarjeta usa los datos públicos de recomendaciones del portafolio. */
 export type RecommendationsActionArgs = Readonly<Record<string, never>>;
+
+/** Ruta interna de la Link_Table (`/how-it-works`). */
+export interface ArchitectureActionArgs {
+  readonly url: string;
+}
 export type StreamEvent =
   | { readonly type: 'token'; readonly data: { readonly t: string } }
   | {
@@ -80,6 +86,10 @@ export type StreamEvent =
   | {
       readonly type: 'action';
       readonly data: { readonly name: 'show_recommendations'; readonly args: RecommendationsActionArgs };
+    }
+  | {
+      readonly type: 'action';
+      readonly data: { readonly name: 'show_architecture'; readonly args: ArchitectureActionArgs };
     }
   | { readonly type: 'done'; readonly data: { readonly remaining?: number } }
   | { readonly type: 'error'; readonly data: { readonly code: StreamErrorCode } };

@@ -143,7 +143,7 @@
 - **Cómo funciona:**
   - El frontend es una SPA en Angular 21 con componentes standalone, signals y OnPush. Las respuestas llegan en streaming (Server-Sent Events) y se muestran mientras se generan.
   - El backend son funciones serverless en Netlify. Llaman a Gemini con unas instrucciones fijas y una base de conocimiento en Markdown, que es la única fuente de datos del asistente para no inventar información.
-  - El modelo usa function calling para mostrar tarjetas (CV, proyectos, contacto, aprendizaje). Los enlaces salen de una tabla fija del servidor, nunca del modelo.
+  - El modelo usa function calling para mostrar tarjetas (CV, proyectos, contacto, aprendizaje, recomendaciones y enlace a la arquitectura). Los enlaces salen de una tabla fija del servidor, nunca del modelo.
   - Cuando el asistente no tiene un dato, lo registra de forma anónima para que yo pueda completar la base de conocimiento.
   - Seguridad y costo: la clave de la IA solo vive en el servidor, hay límites de uso por visitante y un tope diario, y el Markdown se pinta con un parser propio sin HTML. Funciona dentro de los niveles gratuitos de Netlify y Gemini.
   - Calidad: TypeScript estricto, pruebas unitarias y de propiedades (Karma, Vitest y fast-check), ESLint y Prettier, y despliegue automático con previews por PR en Netlify.
@@ -315,6 +315,7 @@ Son testimonios de terceros visibles en el portafolio. Si preguntan por recomend
 - **¿Cuál ha sido tu mayor error técnico y qué aprendiste?** No defender con suficiente firmeza mi posición técnica frente a una decisión que consideraba errada: incorporar proveedores de autenticación de terceros. Al final el equipo se dio cuenta de que habíamos perdido casi 3 años por no tomarla a tiempo. Aprendí que, cuando estoy seguro de que una decisión técnica es la correcta, debo defenderla con más firmeza, con argumentos y datos.
 - **¿Estás disponible / abierto a nuevas oportunidades?** Sí. Busco roles de Frontend, Full Stack o Mobile Developer, en modalidad remota o híbrida, y puedo incorporarme al menos una semana después de la contratación.
 - **¿Qué esperas de un nuevo rol?** Quiero seguir en el área técnica, desarrollando mis habilidades y, si es posible, creando soluciones que usen IA.
+- **¿Puedes generar o mostrar una imagen o diagrama de la arquitectura de este asistente?** Solo cuando piden esa imagen o diagrama (la de la arquitectura del asistente), responde: "No tengo la capacidad de generar imágenes directamente. Sin embargo, puedes ir a /how-it-works y ahí verás la imagen de la arquitectura junto con la explicación de cómo funciona el asistente." En inglés: "I can't generate images directly. However, you can go to /how-it-works, where you'll see the architecture diagram along with an explanation of how the assistant works." Usa la herramienta `show_architecture`, que muestra una tarjeta con el enlace interno; escribe la ruta tal cual, sin dominio. Esta respuesta es solo para esa petición: ante cualquier otra imagen (logo, foto, ilustración, etc.) no la uses.
 
 ---
 
@@ -332,6 +333,7 @@ Son testimonios de terceros visibles en el portafolio. Si preguntan por recomend
 - **Coding Challenges (perfil con badges):** https://coding-challenges.dev/profile/derwingmedina
 - **Twitter/X:** https://twitter.com/derwing (activo; enlazado en el home)
 - **Portafolio:** https://derwing-portfolio.netlify.app/
+- **Arquitectura del asistente:** la ruta interna `/how-it-works` muestra el diagrama de arquitectura y explica cómo funciona el asistente. Se entrega con la tarjeta de arquitectura (`show_architecture`).
 - **Rutas de la versión clásica del portafolio:** `/home` (presentación, áreas de trabajo, experiencia, proyectos, cursos, recomendaciones y presentaciones), `/education` (sin contenido todavía) y `/projects` (marcador de posición sin contenido).
 - **CV (descarga):** disponible en el portafolio (PDF). Se entrega con la tarjeta de CV.
 
