@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  computed,
+  effect,
+  inject,
+  signal,
+  viewChild
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { ButtonModule } from 'primeng/button';
@@ -70,7 +80,20 @@ export class ChatPageComponent {
     return status.capReached ? 'chat.errors.cap-reached' : null;
   });
 
+  private readonly composer = viewChild<ElementRef<HTMLElement>>('composer');
+  /** Altura actual del composer fijo; la lista de mensajes la reserva como espacio inferior. */
+  protected readonly composerHeight = signal(0);
+
   constructor() {
+    effect((onCleanup) => {
+      const el = this.composer()?.nativeElement;
+      if (!el || typeof ResizeObserver === 'undefined') {
+        return;
+      }
+      const observer = new ResizeObserver(() => this.composerHeight.set(el.offsetHeight));
+      observer.observe(el);
+      onCleanup(() => observer.disconnect());
+    });
     const controller = new AbortController();
     this.destroyRef.onDestroy(() => controller.abort());
     void this.availability.check(controller.signal);

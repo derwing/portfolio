@@ -16,6 +16,7 @@ import { buildLogEvent, metricsForRequest, recordMetrics, type LogContext, type 
 import { isOriginAllowed } from './origin';
 import { buildQuestionSample, sampleKey, shouldSample, type QuestionSample } from './samples';
 import { GAP_ANSWER_MAX, GAP_TOOL_NAME, buildKnowledgeGap, gapKey, gapTopic, type KnowledgeGap } from './gaps';
+import { resolveReplyLanguage } from './reply-language';
 import { buildSystemInstruction } from './system-instruction';
 import { mapUpstreamError } from './upstream-errors';
 
@@ -238,7 +239,11 @@ export function createChatHandler(deps: ChatHandlerDeps) {
     }
     let systemInstruction: string;
     try {
-      systemInstruction = buildSystemInstruction(lang, await deps.loadKnowledge());
+      systemInstruction = buildSystemInstruction(
+        lang,
+        await deps.loadKnowledge(),
+        resolveReplyLanguage(messages, lang)
+      );
     } catch {
       return reject(preStreamError('UNAVAILABLE'), 'UNAVAILABLE', messages.length, 'knowledge-unavailable');
     }

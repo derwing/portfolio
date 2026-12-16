@@ -41,13 +41,14 @@
           [messages]="chat.messages()"
           [actionsTemplate]="actions"
           [feedbackTemplate]="feedback"
+          [bottomInset]="composerHeight()"
           (regenerate)="retry()"
         />
       }
       @if (chat.error(); as error) {
         <app-error-banner [error]="error" (retry)="retry()" />
       }
-      <div class="chat-page__composer">
+      <div #composer class="chat-page__composer">
         <app-chat-input [busy]="busy()" (send)="send($event)" (stop)="chat.stop()" />
         @if (chat.remaining(); as remaining) {
           <p class="chat-page__remaining">{{ 'chat.remaining' | translate: { count: remaining } }}</p>

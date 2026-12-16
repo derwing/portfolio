@@ -20,3 +20,20 @@ describe('buildSystemInstruction: voz', () => {
     expect(buildSystemInstruction('en', 'x')).toContain('en (inglés)');
   });
 });
+
+describe('buildSystemInstruction: idioma de respuesta', () => {
+  it('ordena responder en el idioma indicado aunque la interfaz sea otra', () => {
+    const text = buildSystemInstruction('es', 'x', 'en');
+    expect(text).toContain('Responde SIEMPRE en INGLÉS (ENGLISH)');
+    expect(text).toContain('es (español)');
+    expect(text).toContain('traduce al inglés');
+  });
+
+  it('por defecto responde en el idioma de interfaz', () => {
+    expect(buildSystemInstruction('es', 'x')).toContain('Responde SIEMPRE en ESPAÑOL');
+  });
+
+  it('rechaza un idioma de respuesta no admitido', () => {
+    expect(() => buildSystemInstruction('es', 'x', 'fr' as never)).toThrow(RangeError);
+  });
+});

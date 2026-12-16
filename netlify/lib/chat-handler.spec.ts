@@ -147,6 +147,24 @@ describe('chat handler: flujo feliz', () => {
   });
 });
 
+describe('chat handler: idioma de la respuesta', () => {
+  async function instructionFor(text: string, lang: 'es' | 'en'): Promise<string> {
+    const t = setup({ script: [{ kind: 'text', text: 'ok' }] });
+    await (await t.handle(post({ messages: [{ role: 'user', text }], lang }))).text();
+    return ((t.gemini as FakeGemini).calls[0] as GeminiInput).systemInstruction;
+  }
+  it('responde en inglés a una pregunta en inglés aunque la interfaz esté en español', async () => {
+    const text = await instructionFor('Which project are you most proud of?', 'es');
+    expect(text).toContain('Responde SIEMPRE en INGLÉS (ENGLISH)');
+  });
+  it('responde en español a una pregunta en español aunque la interfaz esté en inglés', async () => {
+    const text = await instructionFor('¿De qué proyecto estás más orgulloso?', 'en');
+    expect(text).toContain('Responde SIEMPRE en ESPAÑOL');
+  });
+  it('usa el idioma de interfaz si la pregunta es ambigua', async () => {
+    expect(await instructionFor('CV?', 'en')).toContain('Responde SIEMPRE en INGLÉS (ENGLISH)');
+  });
+});
 describe('chat handler: errores dentro del stream', () => {
   it('emite error UPSTREAM a mitad del stream y ningún done', async () => {
     const t = setup({ script: [{ kind: 'text', text: 'Parcial' }, new Error('mensaje interno del proveedor')] });
